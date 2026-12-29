@@ -1,0 +1,6 @@
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+dense ready 790 ms ranges=15625 scanning=True
+jump 3155 ms last visible={X=53,Y=99999} current=15625 status=Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
+complete 4482 ms count=2 peakRSS=76107776
+dense 15625 100% AU99977 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
+PASS Test  ·  AX100000 100000 → -99

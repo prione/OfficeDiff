@@ -1,0 +1,105 @@
+﻿ID,製品,左,右,試験,期待,表示,再検索,照合,判定,変更の内容
+doc-doc-base,Word,doc,doc,同一内容,0,0,0,一致,合格,
+doc-doc-space,Word,doc,doc,空白のみ,0,0,0,一致,合格,
+doc-doc-strict,Word,doc,doc,空白も検出,2,2,2,一致,合格,空欄 →  　  / 図形内　承認 → 承　 認
+doc-doc-body,Word,doc,doc,管理番号,1,1,1,一致,合格,A → B
+doc-doc-label,Word,doc,doc,図形内の文字,1,1,1,一致,合格,図形内　承認 → 却下
+doc-doc-color,Word,doc,doc,文字色,1,1,1,一致,合格,図形内　差戻
+doc-doc-fill,Word,doc,doc,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+doc-doc-move,Word,doc,doc,移動,1,1,1,一致,合格,位置・サイズ　再申請
+doc-doc-line,Word,doc,doc,線色,1,1,1,一致,合格,線色　図形 _x0000_s1026
+doc-doc-mix,Word,doc,doc,6種類の変更,6,6,6,一致,合格,A → B / 図形内　承認 → 却下 / 線色　図形 _x0000_s1026 / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+docx-docx-base,Word,docx,docx,同一内容,0,0,0,一致,合格,
+docx-docx-space,Word,docx,docx,空白のみ,0,0,0,一致,合格,
+docx-docx-strict,Word,docx,docx,空白も検出,2,2,2,一致,合格,空欄 →  　  / 図形内　承認 → 承　 認
+docx-docx-body,Word,docx,docx,管理番号,1,1,1,一致,合格,A → B
+docx-docx-label,Word,docx,docx,図形内の文字,1,1,1,一致,合格,図形内　承認 → 却下
+docx-docx-color,Word,docx,docx,文字色,1,1,1,一致,合格,図形内　差戻
+docx-docx-fill,Word,docx,docx,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+docx-docx-move,Word,docx,docx,移動,1,1,1,一致,合格,位置・サイズ　再申請
+docx-docx-line,Word,docx,docx,線色,1,1,1,一致,合格,線色　ruleA
+docx-docx-mix,Word,docx,docx,6種類の変更,6,6,6,一致,合格,A → B / 図形内　承認 → 却下 / 線色　ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+doc-docx-base,Word,doc,docx,同一内容,0,0,0,一致,合格,
+docx-doc-base,Word,docx,doc,同一内容,0,0,0,一致,合格,
+doc-docx-space,Word,doc,docx,空白のみ,0,0,0,一致,合格,
+docx-doc-space,Word,docx,doc,空白のみ,0,0,0,一致,合格,
+doc-docx-mix,Word,doc,docx,6種類の変更,6,6,6,一致,合格,A → B / 図形内　承認 → 却下 / 線色　図形 _x0000_s1026 → ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+docx-doc-mix,Word,docx,doc,6種類の変更,6,6,6,一致,合格,A → B / 図形内　承認 → 却下 / 線色　ruleA → 図形 _x0000_s1026 / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+ppt-ppt-base,PowerPoint,ppt,ppt,同一内容,0,0,0,一致,合格,
+ppt-ppt-space,PowerPoint,ppt,ppt,空白のみ,0,0,0,一致,合格,
+ppt-ppt-strict,PowerPoint,ppt,ppt,空白も検出,2,2,2,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号  　 A42　申請フロー / 図形内　承認 → 承　 認
+ppt-ppt-body,PowerPoint,ppt,ppt,管理番号,1,1,1,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号 B42　申請フロー
+ppt-ppt-label,PowerPoint,ppt,ppt,図形内の文字,1,1,1,一致,合格,図形内　承認 → 却下
+ppt-ppt-color,PowerPoint,ppt,ppt,文字色,1,1,1,一致,合格,図形内　差戻
+ppt-ppt-fill,PowerPoint,ppt,ppt,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+ppt-ppt-move,PowerPoint,ppt,ppt,移動,1,1,1,一致,合格,位置・サイズ　再申請
+ppt-ppt-line,PowerPoint,ppt,ppt,線色,1,1,1,一致,合格,線色　図形 3
+ppt-ppt-mix,PowerPoint,ppt,ppt,6種類の変更,6,6,6,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　図形 3 / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+pptx-pptx-base,PowerPoint,pptx,pptx,同一内容,0,0,0,一致,合格,
+pptx-pptx-space,PowerPoint,pptx,pptx,空白のみ,0,0,0,一致,合格,
+pptx-pptx-strict,PowerPoint,pptx,pptx,空白も検出,2,2,2,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号  　 A42　申請フロー / 図形内　承認 → 承　 認
+pptx-pptx-body,PowerPoint,pptx,pptx,管理番号,1,1,1,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号 B42　申請フロー
+pptx-pptx-label,PowerPoint,pptx,pptx,図形内の文字,1,1,1,一致,合格,図形内　承認 → 却下
+pptx-pptx-color,PowerPoint,pptx,pptx,文字色,1,1,1,一致,合格,図形内　差戻
+pptx-pptx-fill,PowerPoint,pptx,pptx,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+pptx-pptx-move,PowerPoint,pptx,pptx,移動,1,1,1,一致,合格,位置・サイズ　再申請
+pptx-pptx-line,PowerPoint,pptx,pptx,線色,1,1,1,一致,合格,線色　ruleA
+pptx-pptx-mix,PowerPoint,pptx,pptx,6種類の変更,6,6,6,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+ppt-pptx-base,PowerPoint,ppt,pptx,同一内容,0,0,0,一致,合格,
+pptx-ppt-base,PowerPoint,pptx,ppt,同一内容,0,0,0,一致,合格,
+ppt-pptx-space,PowerPoint,ppt,pptx,空白のみ,0,0,0,一致,合格,
+pptx-ppt-space,PowerPoint,pptx,ppt,空白のみ,0,0,0,一致,合格,
+ppt-pptx-mix,PowerPoint,ppt,pptx,6種類の変更,6,6,6,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　図形 3 → ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+pptx-ppt-mix,PowerPoint,pptx,ppt,6種類の変更,6,6,6,一致,合格,図形内　管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　ruleA → 図形 3 / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+xls-xls-base,Excel,xls,xls,同一内容,0,0,0,一致,合格,
+xls-xls-space,Excel,xls,xls,空白のみ,0,0,0,一致,合格,
+xls-xls-strict,Excel,xls,xls,空白も検出,2,2,2,一致,合格,管理番号 A42　申請フロー → 管理番号  　 A42　申請フロー / 図形内　承認 → 承　 認
+xls-xls-body,Excel,xls,xls,管理番号,1,1,1,一致,合格,管理番号 A42　申請フロー → 管理番号 B42　申請フロー
+xls-xls-label,Excel,xls,xls,図形内の文字,1,1,1,一致,合格,図形内　承認 → 却下
+xls-xls-color,Excel,xls,xls,文字色,1,1,1,一致,合格,図形内　差戻
+xls-xls-fill,Excel,xls,xls,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+xls-xls-move,Excel,xls,xls,移動,1,1,1,一致,合格,位置・サイズ　再申請
+xls-xls-line,Excel,xls,xls,線色,1,1,1,一致,合格,線色　ruleA
+xls-xls-mix,Excel,xls,xls,6種類の変更,6,6,6,一致,合格,管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+xlsx-xlsx-base,Excel,xlsx,xlsx,同一内容,0,0,0,一致,合格,
+xlsx-xlsx-space,Excel,xlsx,xlsx,空白のみ,0,0,0,一致,合格,
+xlsx-xlsx-strict,Excel,xlsx,xlsx,空白も検出,2,2,2,一致,合格,管理番号 A42　申請フロー → 管理番号  　 A42　申請フロー / 図形内　承認 → 承　 認
+xlsx-xlsx-body,Excel,xlsx,xlsx,管理番号,1,1,1,一致,合格,管理番号 A42　申請フロー → 管理番号 B42　申請フロー
+xlsx-xlsx-label,Excel,xlsx,xlsx,図形内の文字,1,1,1,一致,合格,図形内　承認 → 却下
+xlsx-xlsx-color,Excel,xlsx,xlsx,文字色,1,1,1,一致,合格,図形内　差戻
+xlsx-xlsx-fill,Excel,xlsx,xlsx,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+xlsx-xlsx-move,Excel,xlsx,xlsx,移動,1,1,1,一致,合格,位置・サイズ　再申請
+xlsx-xlsx-line,Excel,xlsx,xlsx,線色,1,1,1,一致,合格,線色　ruleA
+xlsx-xlsx-mix,Excel,xlsx,xlsx,6種類の変更,6,6,6,一致,合格,管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+xls-xlsx-base,Excel,xls,xlsx,同一内容,0,0,0,一致,合格,
+xlsx-xls-base,Excel,xlsx,xls,同一内容,0,0,0,一致,合格,
+xls-xlsx-space,Excel,xls,xlsx,空白のみ,0,0,0,一致,合格,
+xlsx-xls-space,Excel,xlsx,xls,空白のみ,0,0,0,一致,合格,
+xls-xlsx-mix,Excel,xls,xlsx,6種類の変更,6,6,6,一致,合格,管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+xlsx-xls-mix,Excel,xlsx,xls,6種類の変更,6,6,6,一致,合格,管理番号 A42　申請フロー → 管理番号 B42　申請フロー / 図形内　承認 → 却下 / 線色　ruleA / 図形内　差戻 / 位置・サイズ　再申請 / 塗りつぶし　保存
+vsd-vsd-base,Visio,vsd,vsd,同一内容,0,0,0,一致,合格,
+vsd-vsd-space,Visio,vsd,vsd,空白のみ,0,0,0,一致,合格,
+vsd-vsd-strict,Visio,vsd,vsd,空白も検出,1,1,1,一致,合格,図形内　申請承認        → 申請  承　認    
+vsd-vsd-body,Visio,vsd,vsd,管理番号,1,1,1,一致,合格,図形内　管理番号 A42 → 管理番号 B42
+vsd-vsd-label,Visio,vsd,vsd,図形内の文字,1,1,1,一致,合格,図形内　申請承認        → 申請却下       
+vsd-vsd-color,Visio,vsd,vsd,文字色,1,1,1,一致,合格,図形内　差戻
+vsd-vsd-fill,Visio,vsd,vsd,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+vsd-vsd-move,Visio,vsd,vsd,移動,1,1,1,一致,合格,位置・サイズ　再申請
+vsd-vsd-line,Visio,vsd,vsd,線色,1,1,1,一致,合格,線色　図形 2
+vsd-vsd-mix,Visio,vsd,vsd,6種類の変更,6,6,6,一致,合格,塗りつぶし　保存 / 位置・サイズ　再申請 / 図形内　差戻 / 図形内　申請承認        → 申請却下        / 図形内　管理番号 A42 → 管理番号 B42 / 線色　図形 2
+vsdx-vsdx-base,Visio,vsdx,vsdx,同一内容,0,0,0,一致,合格,
+vsdx-vsdx-space,Visio,vsdx,vsdx,空白のみ,0,0,0,一致,合格,
+vsdx-vsdx-strict,Visio,vsdx,vsdx,空白も検出,1,1,1,一致,合格,図形内　申請承認        → 申請  承　認    
+vsdx-vsdx-body,Visio,vsdx,vsdx,管理番号,1,1,1,一致,合格,図形内　管理番号 A42 → 管理番号 B42
+vsdx-vsdx-label,Visio,vsdx,vsdx,図形内の文字,1,1,1,一致,合格,図形内　申請承認        → 申請却下       
+vsdx-vsdx-color,Visio,vsdx,vsdx,文字色,1,1,1,一致,合格,図形内　差戻
+vsdx-vsdx-fill,Visio,vsdx,vsdx,塗りつぶし,1,1,1,一致,合格,塗りつぶし　保存
+vsdx-vsdx-move,Visio,vsdx,vsdx,移動,1,1,1,一致,合格,位置・サイズ　再申請
+vsdx-vsdx-line,Visio,vsdx,vsdx,線色,1,1,1,一致,合格,線色　図形 2
+vsdx-vsdx-mix,Visio,vsdx,vsdx,6種類の変更,6,6,6,一致,合格,塗りつぶし　保存 / 位置・サイズ　再申請 / 図形内　差戻 / 図形内　申請承認        → 申請却下        / 図形内　管理番号 A42 → 管理番号 B42 / 線色　図形 2
+vsd-vsdx-base,Visio,vsd,vsdx,同一内容,0,0,0,一致,合格,
+vsdx-vsd-base,Visio,vsdx,vsd,同一内容,0,0,0,一致,合格,
+vsd-vsdx-space,Visio,vsd,vsdx,空白のみ,0,0,0,一致,合格,
+vsdx-vsd-space,Visio,vsdx,vsd,空白のみ,0,0,0,一致,合格,
+vsd-vsdx-mix,Visio,vsd,vsdx,6種類の変更,6,6,6,一致,合格,塗りつぶし　保存 / 位置・サイズ　再申請 / 図形内　差戻 / 図形内　申請承認        → 申請却下        / 図形内　管理番号 A42 → 管理番号 B42 / 線色　図形 2
+vsdx-vsd-mix,Visio,vsdx,vsd,6種類の変更,6,6,6,一致,合格,塗りつぶし　保存 / 位置・サイズ　再申請 / 図形内　差戻 / 図形内　申請承認        → 申請却下        / 図形内　管理番号 A42 → 管理番号 B42 / 線色　図形 2

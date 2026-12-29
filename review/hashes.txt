@@ -1,0 +1,2 @@
+77afb76689bd04945c25c5a984f2ec8e41a906eaf2c47c100a3515372f815f21  run/OfficeDiff-4.6.5-Windows-x64.exe
+ce9f1191a843cef8742f85961a0093707f2f14d23ee362e1c121db27740bebc1  run/OfficeDiff-4.6.6-Windows-x64.exe

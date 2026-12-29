@@ -1,0 +1,46 @@
+OK   equal picture pair
+OK   first check reads both image parts
+OK   reusing identical picture parts should not reread their bytes
+OK   new comparison partner with same entry name needs pixel comparison
+OK   byte mismatch never becomes equality
+OK   cached equality respects cancellation
+OK   evicted image is verified again after 129 distinct entries
+OK   in-memory legacy data bypasses archive equality
+OK   first image hit returns entries without a second draw, swapped=False
+OK   scan agrees with displayed image marks
+OK   cached page flag has no stale descriptors
+OK   background results agree with visible marks on page 2
+OK   no stale rows after end
+OK   first image hit returns entries without a second draw, swapped=True
+OK   scan agrees with displayed image marks
+OK   cached page flag has no stale descriptors
+OK   background results agree with visible marks on page 2
+OK   no stale rows after end
+OK   one read for two placements on a visible canvas
+OK   verified picture pair reused at another location 0
+OK   verified picture pair reused at another location 1
+OK   legacy picture data is reusable
+OK   different legacy source still compared
+OK   scan neighbor unchanged
+OK   neighbor contains an actual display surface
+OK   prefetch keeps already rendered neighbor
+OK   scan borrows prefetched pair
+OK   display takes ownership of rendered neighbor
+OK   nonadjacent scan detects replacement and retains no page
+OK   background results agree with visible marks on page 3
+OK   whitespace mode separates neighbors
+OK   swapping separates neighbors
+OK   background results agree with visible marks on page 3
+OK   cancelled scans never borrow a pair
+OK   preserve layer order and image geometry moved.pptx
+OK   background results agree with visible marks on page 3
+OK   preserve layer order and image geometry deleted.pptx
+OK   background results agree with visible marks on page 3
+OK   preserve layer order and image geometry coveredChanged.pptx
+OK   background results agree with visible marks on page 3
+OK   preserve layer order and image geometry front.pptx
+OK   background results agree with visible marks on page 3
+OK   equal malformed data cannot enter the validated picture cache
+OK   foreground finds picture change
+OK   foreground picture search passes its full render to the viewer
+45 passed

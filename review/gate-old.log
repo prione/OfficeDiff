@@ -1,0 +1,28 @@
+OK   worker gate released
+FAIL queued display keeps its original direction
+OK   next read sees new direction
+FAIL one pass returns all cell descriptors, swapped=False
+FAIL one pass returns all cell descriptors, swapped=True
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+FAIL plain initial sheet skips raster allocation
+Queued scroll requests: 121
+FAIL 121 rapid scrolls leave only one queued request
+OK   last scroll wins after cancellation
+OK   swap during comparison refresh preserves position and reverses descriptors
+OK   large filter runs asynchronously
+OK   old asynchronous filter cannot publish into replacement
+FAIL jump takes ownership of already displayed Excel range
+OK   strict whitespace refresh invalidates prior results
+OK   ignore whitespace restores original results
+FAIL page turn reuses visible Word page
+OK   close during scan and scroll then reopen 1
+OK   close during scan and scroll then reopen 2
+OK   close during scan and scroll then reopen 3
+
+Unhandled Exception:
+System.Exception: 7 failed concurrency checks
+  at OfficeDiff.Tests.TestConcurrency () [0x003fd] in <c067f8f8f4864d429432caac272544cf>:0 
+  at OfficeDiff.Tests.Main (System.String[] args) [0x000c7] in <c067f8f8f4864d429432caac272544cf>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.Exception: 7 failed concurrency checks
+  at OfficeDiff.Tests.TestConcurrency () [0x003fd] in <c067f8f8f4864d429432caac272544cf>:0 
+  at OfficeDiff.Tests.Main (System.String[] args) [0x000c7] in <c067f8f8f4864d429432caac272544cf>:0 

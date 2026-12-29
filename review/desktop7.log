@@ -1,0 +1,28 @@
+exe ce9f1191a843cef8742f85961a0093707f2f14d23ee362e1c121db27740bebc1
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+frame (147, 83, 1467, 903)
+PASS open-two-files
+samples (39, 71, 104) (251, 223, 228) (213, 241, 234)
+PASS next-sheet
+PASS previous-sheet
+PASS open-sheet-menu
+PASS dismiss-menu
+PASS wheel-scroll
+PASS return-home
+PASS wheel-zoom
+PASS reset-zoom
+PASS go-to-j24
+PASS pan-back-to-a1
+PASS hide-marks
+PASS restore-marks
+PASS hide-list
+PASS open-list-search
+PASS select-first-match
+PASS next-difference
+PASS previous-difference
+PASS clear-pan
+PASS swap
+PASS swap-back
+PASS back-to-picker
+PASS open-sample
+PASS normal-exit

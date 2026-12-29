@@ -1,0 +1,542 @@
+OK   500 repeated-sequence traces and mapping round trips
+OK   two edits inside one long paragraph forward (2) ページ 1 案 → 変更履歴 | ページ 2 甲 → 乙
+OK   two edits inside one long paragraph reversed (2) ページ 1 変更履歴 → 案 | ページ 2 乙 → 甲
+OK   split paragraph plus edit forward (1) ページ 1 申請 → 依頼
+OK   split paragraph plus edit reversed (1) ページ 1 依頼 → 申請
+OK   split without content change forward (0) 
+OK   split without content change reversed (0) 
+OK   same count with repeated text forward (2) ページ 1 確認 → 空欄 | ページ 1 空欄 → 追記
+OK   same count with repeated text reversed (2) ページ 1 空欄 → 確認 | ページ 1 追記 → 空欄
+OK   ambiguous identical lines count forward (1) ページ 1 確認 → 空欄
+OK   ambiguous identical lines count reversed (1) ページ 1 空欄 → 確認
+OK   long whitespace only forward (0) 
+OK   long whitespace only reversed (0) 
+OK   docx row and column move plus edit forward (3) ページ 1 列を移動 2 → 4　状態 | ページ 1 行を移動 3 → 5　ID2 | ページ 1 表のセル　確認 → 保留
+OK   docx row and column move plus edit reversed (3) ページ 1 列を移動 4 → 2　状態 | ページ 1 行を移動 5 → 3　ID2 | ページ 1 表のセル　保留 → 確認
+OK   pptx row and column move plus edit forward (3) スライド 1 列を移動 2 → 4　状態 | スライド 1 行を移動 3 → 5　ID2 | スライド 1 表のセル　確認 → 保留
+OK   pptx row and column move plus edit reversed (3) スライド 1 列を移動 4 → 2　状態 | スライド 1 行を移動 5 → 3　ID2 | スライド 1 表のセル　保留 → 確認
+OK   xlsx row and column move plus edit forward (3) 表  ·  B1 → D1 列を移動　B → D | 表  ·  A3 → A5 行を移動　3 → 5 | 表  ·  B3 → D5 確認 → 保留
+OK   xlsx row and column move plus edit reversed (3) 表  ·  D1 → B1 列を移動　D → B | 表  ·  A5 → A3 行を移動　5 → 3 | 表  ·  D5 → B3 保留 → 確認
+OK   vsdx row and column move plus edit forward (3) ページ 1 列を移動 2 → 4　状態 | ページ 1 行を移動 3 → 5　ID2 | ページ 1 表のセル　確認 → 保留
+OK   vsdx row and column move plus edit reversed (3) ページ 1 列を移動 4 → 2　状態 | ページ 1 行を移動 5 → 3　ID2 | ページ 1 表のセル　保留 → 確認
+OK   docx merged heading plus insert forward (4) ページ 1 表の行を追加　ID新 | ページ 1 表の行を追加　確認 | ページ 1 表の行を追加　別担当 | ページ 1 表の行を追加　なし
+OK   docx merged heading plus insert reversed (4) ページ 1 表の行を削除　ID新 | ページ 1 表の行を削除　確認 | ページ 1 表の行を削除　別担当 | ページ 1 表の行を削除　なし
+OK   pptx merged heading plus insert forward (4) スライド 1 表の行を追加　ID新 | スライド 1 表の行を追加　確認 | スライド 1 表の行を追加　別担当 | スライド 1 表の行を追加　なし
+OK   pptx merged heading plus insert reversed (4) スライド 1 表の行を削除　ID新 | スライド 1 表の行を削除　確認 | スライド 1 表の行を削除　別担当 | スライド 1 表の行を削除　なし
+OK   xlsx merged heading plus insert forward (4) 表  ·  A4 行を追加　空欄 → ID新 | 表  ·  B4 行を追加　空欄 → 確認 | 表  ·  C4 行を追加　空欄 → 別担当 | 表  ·  D4 行を追加　空欄 → なし
+OK   xlsx merged heading plus insert reversed (4) 表  ·  A4 行を削除　ID新 → 空欄 | 表  ·  B4 行を削除　確認 → 空欄 | 表  ·  C4 行を削除　別担当 → 空欄 | 表  ·  D4 行を削除　なし → 空欄
+OK   Excel merge alone forward (1) 表  ·  A1 セル結合　2×1 → 3×1
+OK   Excel merge alone reversed (1) 表  ·  A1 セル結合　3×1 → 2×1
+OK   nested table forward (4) ページ 1 表の行を追加　新規 | ページ 1 表の行を追加　確認 | ページ 1 表の行を追加　新担当 | ページ 1 表の行を追加　なし
+OK   nested table reversed (4) ページ 1 表の行を削除　新規 | ページ 1 表の行を削除　確認 | ページ 1 表の行を削除　新担当 | ページ 1 表の行を削除　なし
+OK   Word table across three pages forward (4) ページ 1 表の行を追加　共通 | ページ 1 表の行を追加　新規 | ページ 1 表の行を追加　確認 | ページ 3 表のセル　確認 → 保留
+OK   Word table across three pages reversed (4) ページ 1 表の行を削除　共通 | ページ 1 表の行を削除　新規 | ページ 1 表の行を削除　確認 | ページ 3 表のセル　保留 → 確認
+OK   vertical merge plus adjacent change forward (1) ページ 1 表のセル　甲 → 乙
+OK   vertical merge plus adjacent change reversed (1) ページ 1 表のセル　乙 → 甲
+OK   xlsx table row add expected 15 actual 15 行を追加　空欄 → 共通 / 行を追加　空欄 → R1 / 行を追加　空欄 → R2
+OK   xlsx table row add search
+OK   xlsx table row delete expected 15 actual 15 行を削除　共通 → 空欄 / 行を削除　R1 → 空欄 / 行を削除　R2 → 空欄
+OK   xlsx table row delete search
+OK   xlsx table column add expected 35 actual 35 列を追加　空欄 → 共通 / 列を追加　空欄 → C1 / 列を追加　空欄 → C2
+OK   xlsx table column add search
+OK   xlsx table column delete expected 35 actual 35 列を削除　共通 → 空欄 / 列を削除　C1 → 空欄 / 列を削除　C2 → 空欄
+OK   xlsx table column delete search
+OK   xlsx table row column add expected 50 actual 50 列を追加　空欄 → 共通 / 列を追加　空欄 → C1 / 行を追加　空欄 → 共通
+OK   xlsx table row column add search
+OK   xlsx table row column add address
+OK   xlsx table row column delete expected 50 actual 50 列を削除　共通 → 空欄 / 列を削除　C1 → 空欄 / 行を削除　共通 → 空欄
+OK   xlsx table row column delete search
+OK   xlsx table row column delete address
+OK   docx table row add expected 5 actual 5 表の行を追加　R0 / 表の行を追加　R1 / 表の行を追加　R2
+OK   docx table row delete expected 5 actual 5 表の行を削除　R0 / 表の行を削除　R1 / 表の行を削除　R2
+OK   docx table column add expected 6 actual 6 表の列を追加　C0 / 表の列を追加　C1 / 表の列を追加　C2
+OK   docx table column delete expected 6 actual 6 表の列を削除　C0 / 表の列を削除　C1 / 表の列を削除　C2
+OK   docx table row column add expected 11 actual 11 表の列を追加　C0 / 表の列を追加　C1 / 表の行を追加　R0
+OK   docx table row column delete expected 11 actual 11 表の列を削除　C0 / 表の列を削除　C1 / 表の行を削除　R0
+OK   pptx table row add expected 5 actual 5 表の行を追加　R0 / 表の行を追加　R1 / 表の行を追加　R2
+OK   pptx table row delete expected 5 actual 5 表の行を削除　R0 / 表の行を削除　R1 / 表の行を削除　R2
+OK   pptx table column add expected 6 actual 6 表の列を追加　C0 / 表の列を追加　C1 / 表の列を追加　C2
+OK   pptx table column delete expected 6 actual 6 表の列を削除　C0 / 表の列を削除　C1 / 表の列を削除　C2
+OK   pptx table row column add expected 11 actual 11 表の列を追加　C0 / 表の列を追加　C1 / 表の行を追加　R0
+OK   pptx table row column delete expected 11 actual 11 表の列を削除　C0 / 表の列を削除　C1 / 表の行を削除　R0
+OK   vsdx table row add expected 5 actual 5 表の行を追加　R0 / 表の行を追加　R1 / 表の行を追加　R2
+OK   vsdx table row delete expected 5 actual 5 表の行を削除　R0 / 表の行を削除　R1 / 表の行を削除　R2
+OK   vsdx table column add expected 6 actual 6 表の列を追加　C0 / 表の列を追加　C1 / 表の列を追加　C2
+OK   vsdx table column delete expected 6 actual 6 表の列を削除　C0 / 表の列を削除　C1 / 表の列を削除　C2
+OK   vsdx table row column add expected 11 actual 11 表の列を追加　C0 / 表の列を追加　C1 / 表の行を追加　R0
+OK   vsdx table row column delete expected 11 actual 11 表の列を削除　C0 / 表の列を削除　C1 / 表の行を削除　R0
+OK   Excel boundary forward expected 2, got 2 試験  ·  A32 行を追加　空欄 → -32 / 試験  ·  A70 → A71 70 → 555555
+OK   Excel boundary forward search and jumps
+OK   Excel boundary forward physical addresses
+OK   Excel boundary reverse expected 2, got 2 試験  ·  A32 行を削除　-32 → 空欄 / 試験  ·  A71 → A70 555555 → 70
+OK   Excel boundary reverse search and jumps
+OK   Excel boundary reverse physical addresses
+OK   Excel paste forward expected 71, got 71 試験  ·  A5 行を追加　空欄 → -5 / 試験  ·  A6 行を追加　空欄 → -6 / 試験  ·  A7 行を追加　空欄 → -7 / 試験  ·  A8 行を追加　空欄 → -8
+OK   Excel paste forward search and jumps
+OK   Excel paste reverse expected 71, got 71 試験  ·  A5 行を削除　-5 → 空欄 / 試験  ·  A6 行を削除　-6 → 空欄 / 試験  ·  A7 行を削除　-7 → 空欄 / 試験  ·  A8 行を削除　-8 → 空欄
+OK   Excel paste reverse search and jumps
+OK   Word paragraph forward expected 2, got 2 ページ 1 空欄 → 追加した段落 / ページ 3 93 → 改訂
+OK   Word paragraph forward page breaks
+OK   Word paragraph reverse expected 2, got 2 ページ 1 追加した段落 → 空欄 / ページ 3 改訂 → 93
+OK   Word paragraph reverse page breaks
+OK   PowerPoint renumbered forward expected 2, got 2 スライド — → 2 スライドの追加 / スライド 5 → 6 EE → edit
+OK   PowerPoint renumbered forward original slide/page
+OK   PowerPoint renumbered reverse expected 2, got 2 スライド 2 → — スライドの削除 / スライド 6 → 5 edit → EE
+OK   PowerPoint renumbered reverse original slide/page
+OK   PowerPoint renumbered save retains original page
+OK   PowerPoint stable IDs forward expected 2, got 2 スライド — → 2 スライドの追加 / スライド 5 → 6 EE → edit
+OK   PowerPoint stable IDs forward original slide/page
+OK   PowerPoint stable IDs reverse expected 2, got 2 スライド 2 → — スライドの削除 / スライド 6 → 5 edit → EE
+OK   PowerPoint stable IDs reverse original slide/page
+OK   PowerPoint stable IDs save retains original page
+OK   Visio renumbered forward expected 2, got 2 ページ — → 2 ページの追加 / ページ 5 → 6 図形内　EE → edit
+OK   Visio renumbered forward original slide/page
+OK   Visio renumbered reverse expected 2, got 2 ページ 2 → — ページの削除 / ページ 6 → 5 図形内　edit → EE
+OK   Visio renumbered reverse original slide/page
+OK   Visio renumbered save retains original page
+OK   Visio stable IDs forward expected 2, got 2 ページ — → 2 ページの追加 / ページ 5 → 6 図形内　EE → edit
+OK   Visio stable IDs forward original slide/page
+OK   Visio stable IDs reverse expected 2, got 2 ページ 2 → — ページの削除 / ページ 6 → 5 図形内　edit → EE
+OK   Visio stable IDs reverse original slide/page
+OK   Visio stable IDs save retains original page
+OK   Word reflow 0 案 → 空欄 / 甲 → 乙
+OK   Word reflow 4 空欄 → の追記 / 甲 → 乙
+OK   Word reflow 4 案 → 変更履歴 / 甲 → 乙
+OK   Word reflow 13 案 → 追加の単語を含む長い修正文 / 甲 → 乙
+OK   Word insertion, split runs, ignored spaces, image rename and unreferenced media
+OK   whitespace opt-in
+OK   Word image replacement
+OK   one pixel highlight
+OK   date change highlight
+OK   Unicode whitespace
+OK   formula literal spaces
+OK   Excel numbers, rich strings, phonetics, blank cells and formula cache
+OK   formula addition and cell removal
+OK   Excel drawing anchor
+OK   Excel strict comparison
+OK   identical documents
+OK   presentation order, text change and image addition
+OK   image deletion
+OK   slide insertion by ID
+OK   reject DTD
+OK   reject unsupported package
+OK   direct document opens without exporter
+OK   direct color and space normalization
+OK   direct second page table and picture
+OK   old-colors.xls vs r123-colors-xls TC expected TC
+OK   old-colors.xls vs old-colors.xls  expected 
+OK   old-colors.xls vs mixed.xlsx T expected T
+OK   old-images.xls vs r123-images-xls TG expected TG
+OK   old-images.xls vs old-images.xls  expected 
+OK   old-images.xls vs source-images-xls  expected 
+OK   source-images-xls vs old-images.xls  expected 
+OK   source-images-xls vs r123-images-xls TG expected TG
+OK   legacy Excel list picture
+OK   old-text.doc vs r123-text-doc TCG expected TCG
+OK   unchanged final page
+OK   old-text.doc vs old-text.doc  expected 
+OK   unchanged final page
+OK   old-text.doc vs source-text-doc  expected 
+OK   unchanged final page
+OK   source-text-doc vs old-text.doc  expected 
+OK   unchanged final page
+OK   source-text-doc vs r123-text-doc TCG expected TCG
+OK   unchanged final page
+OK   detect mixed formats by file content
+OK   disable mixed format correction
+OK   enable correction with swapped inputs
+OK   legacy whitespace ignored
+OK   legacy whitespace opt-in
+OK   unchanged final page
+OK   old-space.doc vs old-space.doc  expected 
+OK   unchanged final page
+OK   old-slides.ppt vs r123-slides-ppt TG expected TG
+OK   old-slides.ppt vs old-slides.ppt  expected 
+OK   old-slides.ppt vs source-slides-ppt  expected 
+OK   source-slides-ppt vs old-slides.ppt  expected 
+OK   source-slides-ppt vs r123-slides-ppt TG expected TG
+OK   0.vsdx vs 1.vsdx TCG expected TCG
+OK   0.vsdx vs 0.vsdx  expected 
+OK   two-pixel translation and short edge
+OK   original display geometry retained
+OK   small resize
+OK   strict comparison
+OK   larger move
+OK   larger resize
+OK   larger aspect change
+OK   one changed pixel despite shift
+OK   shape recolor despite shift
+OK   deleted picture despite shift
+OK   move0.pptx vs move1.pptx G expected G
+OK   ignore spaces then find formula with equal cached result
+OK   strict search resolves shared strings with identical row XML
+OK   backward search and separate option caches
+OK   background results agree with visible marks on page 4
+OK   background results agree with visible marks on page 2
+OK   formula search agrees with rendered marks
+OK   missing rows remain empty
+OK   preflight 0
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 0
+OK   preflight 1
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 1
+OK   preflight 2
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 2
+OK   preflight 3
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 3
+OK   preflight 4
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 4
+OK   preflight 5
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 5
+OK   preflight 6
+OK   background results agree with visible marks on page 2
+OK   separate borders, fill, text color and images 6
+OK   sparse maximum row and column
+OK   background results agree with visible marks on page 2
+OK   last Excel address
+OK   background results agree with visible marks on page 2
+OK   background results agree with visible marks on page 2
+OK   namespace, omitted addresses, CDATA and comments
+OK   streaming fallback preserves markup as text
+OK   equal picture pair
+OK   first check reads both image parts
+OK   reusing identical picture parts should not reread their bytes
+OK   new comparison partner with same entry name needs pixel comparison
+OK   byte mismatch never becomes equality
+OK   cached equality respects cancellation
+OK   evicted image is verified again after 129 distinct entries
+OK   in-memory legacy data bypasses archive equality
+OK   first image hit returns entries without a second draw, swapped=False
+OK   scan agrees with displayed image marks
+OK   cached page flag has no stale descriptors
+OK   background results agree with visible marks on page 2
+OK   no stale rows after end
+OK   first image hit returns entries without a second draw, swapped=True
+OK   scan agrees with displayed image marks
+OK   cached page flag has no stale descriptors
+OK   background results agree with visible marks on page 2
+OK   no stale rows after end
+OK   one read for two placements on a visible canvas
+OK   verified picture pair reused at another location 0
+OK   verified picture pair reused at another location 1
+OK   legacy picture data is reusable
+OK   different legacy source still compared
+OK   scan neighbor unchanged
+OK   neighbor contains an actual display surface
+OK   prefetch keeps already rendered neighbor
+OK   scan borrows prefetched pair
+OK   display takes ownership of rendered neighbor
+OK   nonadjacent scan detects replacement and retains no page
+OK   background results agree with visible marks on page 3
+OK   whitespace mode separates neighbors
+OK   swapping separates neighbors
+OK   background results agree with visible marks on page 3
+OK   cancelled scans never borrow a pair
+OK   preserve layer order and image geometry moved.pptx
+OK   background results agree with visible marks on page 3
+OK   preserve layer order and image geometry deleted.pptx
+OK   background results agree with visible marks on page 3
+OK   preserve layer order and image geometry coveredChanged.pptx
+OK   background results agree with visible marks on page 3
+OK   preserve layer order and image geometry front.pptx
+OK   background results agree with visible marks on page 3
+OK   equal malformed data cannot enter the validated picture cache
+OK   foreground finds picture change
+OK   foreground picture search passes its full render to the viewer
+OK   block seam indexes each row exactly once
+OK   preview does not require full dimensionless input
+OK   first range before indexing completes
+OK   cancel retains preview
+OK   resume and find last horizontal tile
+OK   revisit cached rows in either direction
+OK   link only search
+OK   link only displayed
+OK   directed target with identical geometry, no duplicate image diff
+OK   list entry points to both connector traces
+OK   rewiring with identical page bitmaps
+OK   reverse connector direction of comparison
+OK   source search
+OK   source displayed
+OK   port search
+OK   port displayed
+OK   disconnect search
+OK   disconnect displayed
+OK   ids remapped search
+OK   ids remapped displayed
+OK   arrowhead search
+OK   arrowhead displayed
+OK   curve search
+OK   curve displayed
+OK   vertical wire search
+OK   vertical wire displayed
+OK   horizontal wire search
+OK   horizontal wire displayed
+OK   z-order search
+OK   z-order displayed
+OK   insert below search
+OK   insert below displayed
+OK   diamond search
+OK   diamond displayed
+OK   ellipse search
+OK   ellipse displayed
+OK   fill search
+OK   fill displayed
+OK   stroke search
+OK   stroke displayed
+OK   weight search
+OK   weight displayed
+OK   dash search
+OK   dash displayed
+OK   flip search
+OK   flip displayed
+OK   rotation search
+OK   rotation displayed
+OK   noise search
+OK   noise displayed
+OK   moved search
+OK   moved displayed
+OK   whitespace search
+OK   whitespace displayed
+OK   strict text search
+OK   strict text displayed
+OK   font color search
+OK   font color displayed
+OK   nested group search
+OK   nested group displayed
+OK   nested group child origin and extent
+OK   multi-sheet navigation with an initial whitespace-only change
+OK   list filters by sheet and kind
+OK   deletion targets left cell only
+OK   two distinct jump indices for one edit
+OK   addition targets right cell only
+OK   reversed change details
+OK   embedded sample without external files
+OK   bounded result cache, out-of-order and duplicate pages
+OK   reload a spilled jump target with its text, type and bounds
+OK   structural label survives spill, filter and reload
+OK   filtered results include new pages
+OK   filtered index skips pages with no matches
+OK   F3 ignores filter and skips gaps
+OK   clearing a filter does not load the entire store
+OK   comparison reset releases result cache
+OK   BIFF OfficeArt shapes, connectors and no duplicate preview
+OK   BIFF arc guide pairs on a rounded terminal
+OK   BIFF multi-path outlines share the same drawing extent
+OK   BIFF inset dividers stay inside the outline
+OK   BIFF freeform diamond, font runs and fill
+OK   BIFF pre-render search 0
+OK   BIFF identical diagrams
+OK   BIFF pre-render search 1
+OK   BIFF fill and text change
+OK   BIFF pre-render search 2
+OK   BIFF connector-only edit with before/after traces
+OK   BIFF pre-render search 3
+OK   BIFF textbox edit
+OK   BIFF pre-render search 4
+OK   BIFF font color alone
+OK   SmartArt search, cached=False case 0
+OK   SmartArt rendering agrees with search 0
+OK   SmartArt search, cached=False case 1
+OK   SmartArt rendering agrees with search 1
+OK   strict SmartArt text
+OK   SmartArt search, cached=False case 2
+OK   SmartArt rendering agrees with search 2
+OK   SmartArt model text wins over stale cache
+OK   SmartArt search, cached=False case 3
+OK   SmartArt rendering agrees with search 3
+OK   SmartArt hierarchy without pixel changes
+OK   SmartArt search, cached=False case 4
+OK   SmartArt rendering agrees with search 4
+OK   SmartArt font color
+OK   SmartArt search, cached=False case 5
+OK   SmartArt rendering agrees with search 5
+OK   SmartArt layout changed
+OK   SmartArt search, cached=False case 6
+OK   SmartArt rendering agrees with search 6
+OK   SmartArt search, cached=True case 0
+OK   SmartArt rendering agrees with search 0
+OK   SmartArt search, cached=True case 1
+OK   SmartArt rendering agrees with search 1
+OK   strict SmartArt text
+OK   SmartArt search, cached=True case 2
+OK   SmartArt rendering agrees with search 2
+OK   SmartArt model text wins over stale cache
+OK   SmartArt search, cached=True case 3
+OK   SmartArt rendering agrees with search 3
+OK   SmartArt hierarchy without pixel changes
+OK   SmartArt search, cached=True case 4
+OK   SmartArt rendering agrees with search 4
+OK   SmartArt font color
+OK   SmartArt search, cached=True case 5
+OK   SmartArt rendering agrees with search 5
+OK   SmartArt layout changed
+OK   SmartArt search, cached=True case 6
+OK   SmartArt rendering agrees with search 6
+OK   3724ba55-cfc6-4a39-bcc7-96564c9eb6f5.docx vs c190b1cb-0683-4c99-b504-3eb9c1e8cba6.docx T expected T
+OK   6e9fc0eb-8d5a-4bfb-9a62-64f0bd0aee4f.pptx vs a25f6fbb-3db3-44f3-802c-5d77c8f33c1e.pptx T expected T
+OK   multi-path fill, stroke, cubic and close
+OK   resolved arc, formula text box and connection point
+OK   custom formula search
+OK   custom formula displayed
+OK   custom arc search
+OK   custom arc displayed
+OK   custom stroke search
+OK   custom stroke displayed
+OK   equivalent formula search
+OK   equivalent formula displayed
+OK   custom rounding search
+OK   custom rounding displayed
+OK   hierarchy puts the child below its own parent
+OK   horizontal list
+OK   vertical list
+OK   process uses arrow shapes
+OK   cycle shape positions
+OK   pyramid steps
+OK   matrix rows
+OK   translucent Venn circles
+OK   Venn label stays outside the intersection without changing document geometry
+OK   definition direction, shape and spacing override the preset
+OK   saved drawing takes precedence
+OK   model and search agree
+OK   Venn label reflow is display only
+OK   model and search agree
+OK   insertion suppresses reflow, not the new node
+OK   model and search agree
+OK   deletion suppresses reflow
+OK   model and search agree
+OK   real order inversion, no automatic move noise
+OK   model and search agree
+OK   one layout edit for the diagram
+OK   model and search agree
+OK   explicit model fill
+OK   model and search agree
+OK   explicit model geometry
+OK   model and search agree
+OK   additional SmartArt relation
+OK   model and search agree
+OK   model and search agree
+OK   tiny adjustment ignored, manual move detected
+OK   large drawing stages its anchor scan
+OK   preview has no late anchors
+OK   late overlapping shape included in final first range
+OK   neighbor prefetch
+OK   prefetch yields visible page
+OK   cancelled filter leaves the list intact
+OK   async filter reads spilled results within the cache bound
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+OK   closing the panel keeps the current search running without pause controls
+OK   toggling the panel never starts a second search
+OK   hidden search finishes beyond 2000 changes with a bounded result cache
+OK   reopening shows completed results immediately
+OK   latest async query wins and includes spilled rows
+OK   clearing async filter restores all jumps
+OK   jump to an evicted page
+OK   F3 continues from a reloaded selection
+OK   opening another document starts the search while hidden
+OK   switching comparisons cancels the old search
+OK   hidden F3 and reopen preserve the jump
+OK   returning home clears background results
+OK   xls Office editor association
+OK   doc Office editor association
+OK   ppt Office editor association
+OK   vsd Office editor association
+OK   block non-documents and samples
+OK   comparison alone launches nothing, SVN base protected
+OK   SVN protection follows swapped file
+OK   edit only the selected working copy
+OK   atomic save retains Excel region, zoom and both pan offsets
+OK   updated data, orientation and filter
+OK   partial write leaves old view intact
+OK   rapid overwrite uses latest save with rail hidden, no relaunch
+OK   stop all watches on home
+OK   ordinary local files editable on both sides
+OK   both local paths passed to editor
+OK   embedded samples cannot be edited
+OK   full cache never publishes an incomplete block
+OK   full cache still supports painting, F3 and selection
+OK   cache recovers without a duplicate
+OK   cache file closed on reset
+OK   sparse sheet retains a changed merge without a cell value
+OK   background results agree with visible marks on page 2
+OK   disposing before Shown cancels startup
+OK   one accessible toolbar without overlaps at 1320x820
+OK   expanded document area at 1320x820
+OK   list and search outside the document at 1320x820
+OK   hiding the list expands the pages to the window width at 1320x820
+OK   one accessible toolbar without overlaps at 894x551
+OK   expanded document area at 894x551
+OK   list and search outside the document at 894x551
+OK   hiding the list expands the pages to the window width at 894x551
+OK   one accessible toolbar without overlaps at 632x433
+OK   expanded document area at 632x433
+OK   list and search outside the document at 632x433
+OK   hiding the list expands the pages to the window width at 632x433
+OK   no branded row in dark mode
+OK   SVN BASE stays protected for a label starting with two dashes
+OK   read-only attribute disables editing on refresh
+OK   restoring write access re-enables editing
+OK   only the working copy is monitored
+OK   missing save target keeps last good display
+OK   renamed replacement triggers one complete refresh
+OK   back arrow returns to the file picker
+OK   home stops monitoring and scanning
+OK   embedded sample can be compared to a local working copy
+OK   discard a superseded save without publishing
+OK   refresh accepts an embedded sample on the opposite side
+OK   opening and closing the list preserves a manually panned view
+OK   pending filter results do not claim no match
+OK   search failure takes priority over an empty filter
+OK   completed empty query is final
+OK   local one-file drop waits for a second file
+OK   two local files compare without SVN, both editable
+OK   Excel opens at readable scale
+OK   Ctrl+PageDown while list hidden
+OK   four ranges straddling column L and row 32
+OK   both wheel axes
+OK   zoom keeps pointed cell under mouse
+OK   right pane zoom shares the same position
+OK   invalid cell addresses rejected
+OK   absolute A1 cell input
+OK   typed address loads correct range
+OK   Excel Ctrl+Home
+OK   Ctrl+PageUp drops cached ranges
+OK   sheet menu selection
+OK   difference list changes sheets and reveals cell
+OK   rapid scrolling cancels stale loads
+OK   multi-page Word document
+OK   both Word pages visible around boundary
+OK   continuous Word scroll promotes page 2
+OK   Word zoom stays on the reading position
+OK   Word scrolls back to start
+OK   PowerPoint wheel changes fitted page
+OK   PowerPoint zoomed page pans in both directions
+OK   PowerPoint returns to previous page at fit
+OK   Visio wheel changes fitted page
+OK   Visio zoomed page pans in both directions
+OK   Visio returns to previous page at fit
+OK   return to picker releases all views
+OK   worker gate released
+OK   queued display keeps its original direction
+OK   next read sees new direction
+OK   one pass returns all cell descriptors, swapped=False
+OK   one pass returns all cell descriptors, swapped=True
+OK   plain initial sheet skips raster allocation
+Queued scroll requests: 1
+OK   121 rapid scrolls leave only one queued request
+OK   last scroll wins after cancellation
+OK   swap during comparison refresh preserves position and reverses descriptors
+OK   large filter runs asynchronously
+OK   old asynchronous filter cannot publish into replacement
+OK   jump takes ownership of already displayed Excel range
+OK   strict whitespace refresh invalidates prior results
+OK   ignore whitespace restores original results
+OK   page turn reuses visible Word page
+OK   close during scan and scroll then reopen 1
+OK   close during scan and scroll then reopen 2
+OK   close during scan and scroll then reopen 3
+539 passed
