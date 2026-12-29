@@ -8,5 +8,5 @@ exit /b %errorlevel%
 :tests
 python tools\package-desktop.py --test
 if errorlevel 1 exit /b 1
-bin\4.6.5\Tests.exe %2
+bin\4.6.6\Tests.exe %2
 exit /b %errorlevel%

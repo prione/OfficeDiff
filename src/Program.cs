@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("OfficeDiff")]
 [assembly: AssemblyProduct("OfficeDiff")]
-[assembly: AssemblyVersion("4.6.5.0")]
+[assembly: AssemblyVersion("4.6.6.0")]
 
 namespace OfficeDiff
 {

@@ -38,7 +38,7 @@ namespace OfficeDiff
                         throw new NotSupportedException("パスワード保護された文書には対応していません。");
                     if (roots.Contains("VisioDocument"))
                     {
-                        var diagram = new Package(null,new Document(path,"Visio"));
+                        var diagram = new Package(null,"Visio");
                         using (var data = reader.GetStream("VisioDocument"))
                             diagram.ReadBinaryVisio(data);
                         return diagram;

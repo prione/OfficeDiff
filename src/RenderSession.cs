@@ -78,6 +78,9 @@ namespace OfficeDiff
         public bool MixedFormats { get; private set; }
         public int Pages { get { return pagePlan==null ? Math.Max(Counts[0], Counts[1]) : pagePlan.Length; } }
         public bool Swapped;
+        // Snapshot the UI choice for each job. Only the worker reads/writes
+        // reverseOrder, including when publishing a prefetched result.
+        bool reverseOrder;
 
         public RenderSession()
         {
@@ -97,7 +100,9 @@ namespace OfficeDiff
         Task<T> Submit<T>(Func<T> job)
         {
             var result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+            bool order=Swapped;
             queue.Add(delegate {
+                reverseOrder=order;
                 try { result.SetResult(job()); }
                 catch (Exception ex) { result.SetException(ex); }
             });
@@ -127,7 +132,7 @@ namespace OfficeDiff
         {
             return Submit(() => {
                 OpenCore(paths,token,true);
-                return ReadCore(1,ignore,token,true);
+                return Acquire(1,ignore,true,token);
             });
         }
 
@@ -216,7 +221,7 @@ namespace OfficeDiff
             var pair = new PagePair();
             try
             {
-                int a = Swapped ? 1 : 0;
+                int a = reverseOrder ? 1 : 0;
                 int b = 1-a;
                 // Keep the same Open XML reference even when the user swaps sides.
                 bool match = align && MixedFormats;

@@ -20,17 +20,17 @@ namespace OfficeDiff
         PagePair Cached(int n,bool ignore)
         {
             PagePair pair;
-            return prefetchIgnore==ignore && prefetchSwap==Swapped && nearby.TryGetValue(n,out pair) ? pair : null;
+            return prefetchIgnore==ignore && prefetchSwap==reverseOrder && nearby.TryGetValue(n,out pair) ? pair : null;
         }
 
         // Transfer ownership only for fully drawn pairs. A scan-only page has
         // no visible images and must never be handed to Display.
         void Remember(int n,bool ignore,PagePair pair)
         {
-            if (prefetchIgnore!=ignore || prefetchSwap!=Swapped || nearby.Count>=2 || nearby.ContainsKey(n))
+            if (prefetchIgnore!=ignore || prefetchSwap!=reverseOrder || nearby.Count>=2 || nearby.ContainsKey(n))
                 ClearPrefetch();
             prefetchIgnore=ignore;
-            prefetchSwap=Swapped;
+            prefetchSwap=reverseOrder;
             if (pair.Left!=null) pair.Left.ReleaseLayer();
             if (pair.Right!=null) pair.Right.ReleaseLayer();
             nearby.Add(n,pair);
@@ -38,7 +38,7 @@ namespace OfficeDiff
 
         void KeepNeighbors(int current,bool ignore)
         {
-            if (prefetchIgnore!=ignore || prefetchSwap!=Swapped) { ClearPrefetch();return; }
+            if (prefetchIgnore!=ignore || prefetchSwap!=reverseOrder) { ClearPrefetch();return; }
             foreach (int n in new List<int>(nearby.Keys))
                 if (Math.Abs(n-current)!=1)
                 {
@@ -83,19 +83,6 @@ namespace OfficeDiff
             });
         }
 
-        public Task<PagePair> Display(int n,bool ignore,CancellationToken token)
-        {
-            return Submit(()=>{
-                token.ThrowIfCancellationRequested();
-                var pair=Cached(n,ignore);
-                if (pair!=null)
-                {
-                    nearby.Remove(n);
-                    return pair;
-                }
-                return ReadCore(n,ignore,token,true);
-            });
-        }
     }
 
     sealed partial class MainWindow
@@ -103,7 +90,8 @@ namespace OfficeDiff
         CancellationTokenSource lookAhead;
         async void WarmNeighbors()
         {
-            if (spread.IsSheet || (session!=null && session.Kind=="Word") || busy || closed || !Viewing || pages<2 || session.PendingRows || lookAhead!=null) return;
+            if (busy || closed || !Viewing || pages<2 || lookAhead!=null) return;
+            if (spread.IsSheet || session.Kind=="Word" || session.PendingRows) return;
             var source=lookAhead=new CancellationTokenSource();
             try
             {
@@ -117,64 +105,6 @@ namespace OfficeDiff
                 if (lookAhead==source) lookAhead=null;
                 source.Dispose();
             }
-        }
-    }
-}
-
-namespace OfficeDiff
-{
-    sealed partial class RenderSession
-    {
-        // Resample only when an unusually large viewport would otherwise
-        // retain too many full-size pairs. Comparison always uses native pixels.
-        internal Task<PagePair> DisplayRange(int n,bool ignore,int divisor,CancellationToken token)
-        {
-            return Submit(()=>{
-                token.ThrowIfCancellationRequested();
-                var pair=Cached(n,ignore);
-                if (pair!=null) nearby.Remove(n);
-                else
-                {
-                    if (tileIndex!=null && !PendingRows)
-                    {
-                        int a=Swapped ? 1 : 0,b=1-a;
-                        int ix=tileIndex[a][n-1],iy=tileIndex[b][n-1];
-                        if (ix!=Int32.MaxValue && iy!=Int32.MaxValue)
-                        {
-                            var x=direct[a].Tiles[ix];var y=direct[b].Tiles[iy];
-                            if (x.Drawings==null && y.Drawings==null && x.Index.Merges==null && y.Index.Merges==null)
-                            {
-                                PrepareJump(x,y,x.Row,token);
-                                var left=direct[a].CellsOnly(x,token);
-                                var right=direct[b].CellsOnly(y,token);
-                                if (left!=null && right!=null)
-                                {
-                                    pair=new PagePair {Left=left,Right=right,Before=new Marks(),After=new Marks()};
-                                    PagePair.CompareCells(left.Cells,right.Cells,ignore,pair.Before,pair.After);
-                                    Package.CompareStructure(x,y,pair);
-                                    matches[SearchKey(n,ignore,true)]=pair.Changed;
-                                    return pair;
-                                }
-                            }
-                        }
-                    }
-                    pair=ReadCore(n,ignore,token,true);
-                }
-                try
-                {
-                    foreach (var frame in new[]{pair.Left,pair.Right})
-                    {
-                        if (frame==null) continue;
-                        frame.ReleaseLayer();
-                        if (divisor==1) continue;
-                        var small=new System.Drawing.Bitmap(frame.Page,Math.Max(1,frame.Page.Width/divisor),Math.Max(1,frame.Page.Height/divisor));
-                        frame.Pool.Return(frame.Page);
-                        frame.Page=small;
-                    }
-                    return pair;
-                }
-                catch { pair.Dispose();throw; }
-            });
         }
     }
 }

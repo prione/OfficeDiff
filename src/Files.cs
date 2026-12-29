@@ -113,7 +113,13 @@ namespace OfficeDiff
                 item.Click+=delegate { apply(n); };
                 menu.Items.Add(item);
             }
-            menu.Closed+=delegate { BeginInvoke((Action)menu.Dispose); };
+            menu.Closed+=delegate {
+                if (closed || !IsHandleCreated) { menu.Dispose();return; }
+                BeginInvoke((Action)delegate {
+                    menu.Dispose();
+                    if (!closed && Viewing && button.Focused) spread.Focus();
+                });
+            };
             menu.Show(button,0,button.Height);
         }
         void ChooseZoom() { MenuFor(zoom,spread.IsSheet ? sheetZoomNames : zoomNames,zoomIndex,SetZoom); }
@@ -130,7 +136,7 @@ namespace OfficeDiff
         }
         void Settings()
         {
-            using (var dialog=new Form { Font=Style.Face(13),AutoScaleMode=AutoScaleMode.None,Text="OfficeDiff  4.6.5",
+            using (var dialog=new Form { Font=Style.Face(13),AutoScaleMode=AutoScaleMode.None,Text="OfficeDiff  4.6.6",
                 FormBorderStyle=FormBorderStyle.FixedDialog,StartPosition=FormStartPosition.CenterParent,MaximizeBox=false,
                 MinimizeBox=false,ShowInTaskbar=false,BackColor=Style.Paper,ForeColor=Style.Ink,ClientSize=new Size(D(594),D(286)) })
             {

@@ -11,7 +11,7 @@ namespace OfficeDiff
         readonly int[] keys;
         readonly Alignment.Map[] rows=new Alignment.Map[2],cols=new Alignment.Map[2];
         internal int Width,Height;
-        internal Point End;
+        internal Point End=Point.Empty;
         internal readonly bool[] Present=new bool[2];
         internal SheetLayout(int start,int count) { Start=start;keys=new int[count]; }
         internal void Add(int n,int side,Package.Tile tile)

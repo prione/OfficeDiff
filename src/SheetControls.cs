@@ -38,7 +38,7 @@ namespace OfficeDiff
         void OnScrollRange(int n)
         {
             current=n;
-            currentRows=session.Entries(n,spread.Pair);
+            currentRows=list.Rows.InMemory(n)??session.Entries(n,spread.Pair);
             if (!spread.IsSheet)
             {
                 if (!number.Focused) number.Text=n.ToString();
@@ -96,6 +96,7 @@ namespace OfficeDiff
             }
             if (spread.IsSheet && (key==(Keys.Control|Keys.PageDown) || key==(Keys.Control|Keys.PageUp)))
             {
+                if (indexJob!=null || session.PendingRows) return true;
                 int index=session.SheetIndex(current)+((key&Keys.KeyCode)==Keys.PageDown ? 1 : -1);
                 SwitchSheet(index);
                 return true;

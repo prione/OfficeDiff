@@ -161,6 +161,14 @@ namespace OfficeDiff
                     status="保存先を確認中です。元のファイルが利用可能になると再比較します";
                     Invalidate();return;
                 }
+                // Do not cancel an index while it is being handed to the UI.
+                // A failed re-open must leave a usable original document.
+                if (indexJob!=null)
+                {
+                    try { await indexJob; }
+                    catch (Exception) { return; } // StartScan reports the index error.
+                    if (closed || busy || session!=owner) return;
+                }
                 await ReloadComparison(targets,stamps,manual);
             }
             finally { checking=false; }
@@ -199,7 +207,7 @@ namespace OfficeDiff
             {
                 int n=await pending.Reopen(paths,current,frame,physicalSide,token);
                 token.ThrowIfCancellationRequested();
-                pair=await pending.Read(n,spaces.Active,token);
+                pair=await pending.DisplayRange(n,spaces.Active,1,token);
                 token.ThrowIfCancellationRequested();
                 // A second save during opening supersedes this result.
                 var after=await Task.Run(()=>Array.ConvertAll(targets,f=>f.Stamp()));
@@ -209,10 +217,8 @@ namespace OfficeDiff
                 var chosen=list.Selection;
                 var selected=chosen==null ? null : rows.FirstOrDefault(r=>r.Type==chosen.Type &&
                     r.Detail==chosen.Detail && r.Area==chosen.Area);
-                CancelFilter();
-                known.Clear(); list.Rows.Clear();
+                ClearResults();
                 if (!placeholder) list.Rows.Filter(search.Text.Trim());
-                through=scanPosition=0;scanFailed=false;
                 current=n;pages=pending.Pages;
                 session=pending;pending=null;indexJob=null;
                 RefreshEditAccess();
@@ -268,17 +274,13 @@ namespace OfficeDiff
             {
                 if (pair!=null) pair.Dispose();
                 if (pending!=null) pending.Dispose();
-                request=null;source.Dispose();busy=false;
-                if (!closed)
+                if (!closed && accept)
                 {
-                    if (accept)
-                    {
-                        for (int i=0;i<targets.Length;i++) targets[i].Accept(stamps[i]);
-                        saveFailures=0;
-                        if (saveTimer!=null) saveTimer.Interval=400;
-                    }
-                    RefreshRows(false);Arrange();spread.SuspendViewport(false);StartScan();WarmNeighbors();
+                    for (int i=0;i<targets.Length;i++) targets[i].Accept(stamps[i]);
+                    saveFailures=0;
+                    if (saveTimer!=null) saveTimer.Interval=400;
                 }
+                FinishNavigation(source,false);
             }
         }
     }

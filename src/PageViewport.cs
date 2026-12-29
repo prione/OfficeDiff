@@ -17,9 +17,7 @@ namespace OfficeDiff
         }
         internal void BindPages(RenderSession owner,int n,bool ignore,Point? saved)
         {
-            EmptyCache();
-            book=owner;ignoreSpaces=ignore;
-            primary=n;followScroll=false;Selection=null;
+            BindViewport(owner,n,ignore);
             // Both Word readers paginate with the first section's page size.
             // Use the taller side as a common continuous scroll coordinate.
             continuous=owner.Kind=="Word";
@@ -78,17 +76,16 @@ namespace OfficeDiff
 
         int VisiblePages()
         {
-            wanted.Clear();
             if (!continuous)
             {
-                divisor=1;wanted.Add(primary);return primary;
+                BeginRanges(1);wanted.Add(primary);return primary;
             }
             int start=Math.Max(1,(ScrollOffset.Y-D(80))/pageStep+1);
             int end=Math.Min(book.Pages,(ScrollOffset.Y+ViewH+D(80))/pageStep+1);
             int anchor=Math.Min(book.Pages,(ScrollOffset.Y+ViewH/2)/pageStep+1);
             int scale=1;
             while (end-start+1>10*scale*scale) scale*=2;
-            if (scale!=divisor) { EmptyCache();divisor=scale; }
+            BeginRanges(scale);
             wanted.Add(anchor);
             for (int n=start;n<=end;n++) if (n!=anchor) wanted.Add(n);
             return anchor;

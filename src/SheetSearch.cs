@@ -8,11 +8,16 @@ namespace OfficeDiff
 {
     internal sealed partial class Package
     {
+        internal bool PlainCells(Tile tile)
+        {
+            return tile.Drawings==null && cellPictures.Count==0;
+        }
+
         internal PageFrame CellsOnly(Tile tile,CancellationToken token)
         {
             // Grid lines and text layout are display-only. Pictures and shapes
             // still go through the normal graphics and connector comparison.
-            if (tile.Drawings!=null || cellPictures.Count!=0) return null;
+            token.ThrowIfCancellationRequested();
             stop=token;
             return new PageFrame { Tile=tile,FirstColumn=tile.Col,FirstRow=tile.Row,Cells=ReadCells(tile) };
         }
@@ -105,25 +110,9 @@ namespace OfficeDiff
                 token.ThrowIfCancellationRequested();
                 var ready=Cached(n,ignore);
                 if (ready!=null) return Entries(n,ready);
-                if (tileIndex!=null)
-                {
-                    int a=Swapped ? 1 : 0,b=1-a;
-                    int x=tileIndex[a][n-1],y=tileIndex[b][n-1];
-                    if (x!=Int32.MaxValue && y!=Int32.MaxValue)
-                    {
-                        var left=direct[a].CellsOnly(direct[a].Tiles[x],token);
-                        var right=direct[b].CellsOnly(direct[b].Tiles[y],token);
-                        if (left!=null && right!=null)
-                        {
-                            using (var pair=new PagePair { Left=left,Right=right,Before=new Marks(),After=new Marks() })
-                            {
-                                PagePair.CompareCells(left.Cells,right.Cells,ignore,pair.Before,pair.After);
-                                Package.CompareStructure(left.Tile,right.Tile,pair);
-                                return Entries(n,pair);
-                            }
-                        }
-                    }
-                }
+                var cells=ReadPlain(n,ignore,false,token);
+                if (cells!=null)
+                    using (cells) return Entries(n,cells);
                 bool keep=current>0 && Math.Abs(n-current)==1 && !PendingRows;
                 var drawn=ReadCore(n,ignore,token,true,!keep);
                 try
@@ -142,10 +131,22 @@ namespace OfficeDiff
             });
         }
 
-        readonly Dictionary<int,bool> matches=new Dictionary<int,bool>();
-        static int SearchKey(int page,bool ignore,bool align)
+        // Style tables do not change during a comparison. Check them
+        // only once, including when a hit yields back to the UI.
+        bool? sameStyles;
+        bool CanCompareRows
         {
-            return page*4+(ignore ? 1 : 0)+(align ? 2 : 0);
+            get
+            {
+                if (!sameStyles.HasValue) sameStyles=direct[0].CanCompareRows(direct[1]);
+                return sameStyles.Value;
+            }
+        }
+
+        readonly Dictionary<int,bool> matches=new Dictionary<int,bool>();
+        int SearchKey(int page,bool ignore,bool align)
+        {
+            return page*8+(reverseOrder ? 4 : 0)+(ignore ? 1 : 0)+(align ? 2 : 0);
         }
 
         internal struct SheetHit
@@ -173,7 +174,7 @@ namespace OfficeDiff
             var hit=new SheetHit();
             if (tileIndex==null || (direction!=1 && direction!=-1))
                 throw new ArgumentException("検索する範囲が不正です。");
-            bool fast=direct[0].CanCompareRows(direct[1]);
+            bool fast=CanCompareRows;
             Package.Tile previous=null;
             bool equal=false;
             var timer=Stopwatch.StartNew();
@@ -203,27 +204,7 @@ namespace OfficeDiff
                             equal=fast && direct[0].SameRows(a,direct[1],b,token);
                             previous=a;
                         }
-                        bool? result=direct[0].CheckTile(a,direct[1],b,ignore,equal,token);
-                        if (result.HasValue) changed=result.Value;
-                        else
-                        {
-                            var pair=ReadCore(n,ignore,token,align);
-                            try
-                            {
-                                changed=pair.Changed;
-                                token.ThrowIfCancellationRequested();
-                                if (changed && includeRows) hit.Rows=Entries(n,pair);
-                                // Reuse the foreground target or an adjacent scan render.
-                                bool neighbor=current>0 && Math.Abs(n-current)==1 && !PendingRows;
-                                if (align && (neighbor || (changed && !includeRows)))
-                                {
-                                    if (neighbor) KeepNeighbors(current,ignore);
-                                    Remember(n,ignore,pair);
-                                    pair=null;
-                                }
-                            }
-                            finally { if (pair!=null) pair.Dispose(); }
-                        }
+                        changed=CheckRange(n,a,b,ignore,align,equal,includeRows,current,token,out hit.Rows);
                     }
                     matches[key]=changed;
                 }
@@ -232,6 +213,41 @@ namespace OfficeDiff
                 if (includeRows && queue.Count!=0) { hit.Resume=n;break; }
             }
             return hit;
+        }
+
+        bool CheckRange(int n,Package.Tile a,Package.Tile b,bool ignore,bool align,bool equal,
+            bool includeRows,int current,CancellationToken token,out List<Difference> rows)
+        {
+            rows=null;
+            // Emit plain-cell marks while the cells are in hand.
+            if (includeRows && !equal && direct[0].PlainCells(a) && direct[1].PlainCells(b))
+            {
+                using (var cells=CompareRange(a,b,ignore,token))
+                {
+                    if (cells.Changed) rows=Entries(n,cells);
+                    return cells.Changed;
+                }
+            }
+            bool? result=direct[0].CheckTile(a,direct[1],b,ignore,equal,token);
+            if (result.HasValue) return result.Value;
+
+            // Different picture encodings require a pixel comparison.
+            var pair=ReadCore(n,ignore,token,align);
+            try
+            {
+                bool changed=pair.Changed;
+                token.ThrowIfCancellationRequested();
+                if (changed && includeRows) rows=Entries(n,pair);
+                bool neighbor=current>0 && Math.Abs(n-current)==1 && !PendingRows;
+                if (align && (neighbor || (changed && !includeRows)))
+                {
+                    if (neighbor) KeepNeighbors(current,ignore);
+                    Remember(n,ignore,pair);
+                    pair=null;
+                }
+                return changed;
+            }
+            finally { if (pair!=null) pair.Dispose(); }
         }
     }
 }

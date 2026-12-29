@@ -7,7 +7,7 @@ import subprocess
 import zlib
 
 os.chdir(Path(__file__).resolve().parents[1])
-out = Path("bin/4.6.5")
+out = Path("bin/4.6.6")
 out.mkdir(parents=True, exist_ok=True)
 parser = argparse.ArgumentParser()
 parser.add_argument("--refs", type=Path, help="Framework 4.8 reference assemblies for cross-builds")
@@ -42,9 +42,8 @@ if args.test:
     resources["tests/legacy.zip"] = "legacy.zip"
     resources["tests/art.xls.zip"] = "art.xls.zip"
 else:
-    exe = Path("bin/OfficeDiff-4.6.5-Windows-x64.exe")
+    exe = Path("bin/OfficeDiff-4.6.6-Windows-x64.exe")
     flags += ["-target:winexe","-main:OfficeDiff.Program","-win32icon:assets/App.ico"]
-    src.remove(Path("src/Preview.cs"))
 subprocess.run(cmd+flags+["-out:"+str(exe)]+["-r:"+str(refs/(lib+".dll")) for lib in libs]+
                ["-resource:"+str(file)+","+name for file,name in resources.items()]+list(map(str,src)),check=True)
 print(exe,exe.stat().st_size,hashlib.sha256(exe.read_bytes()).hexdigest())

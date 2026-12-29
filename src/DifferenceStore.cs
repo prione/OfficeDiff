@@ -126,6 +126,13 @@ namespace OfficeDiff
             return lo;
         }
 
+        // Never cause disk I/O solely because a scroll crosses a boundary.
+        internal List<Difference> InMemory(int page)
+        {
+            int at=LowerBound(page);
+            return at<blocks.Count && blocks[at].Page==page ? blocks[at].Rows : null;
+        }
+
         public void Add(int page,List<Difference> rows)
         {
             if (rows.Count==0) return;

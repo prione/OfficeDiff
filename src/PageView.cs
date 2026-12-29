@@ -12,7 +12,6 @@ namespace OfficeDiff
     sealed partial class MainWindow
     {
         RenderSession session;
-        Task indexJob;
         Launch startup;
         // Start reading command-line inputs while Windows creates the controls.
         internal sealed class Launch
@@ -38,66 +37,11 @@ namespace OfficeDiff
                 },CancellationToken.None,TaskContinuationOptions.ExecuteSynchronously,TaskScheduler.Default);
             }
         }
-        int current=1,pages,through,scanPosition;
-        CancellationTokenSource request,scan;
-        bool scanFailed,swapped;
-        readonly HashSet<int> known=new HashSet<int>();
+        int current=1,pages;
+        CancellationTokenSource request;
+        bool swapped;
         List<Difference> currentRows=new List<Difference>();
 
-        void StopScan()
-        {
-            if (lookAhead!=null) { lookAhead.Cancel();lookAhead=null; }
-            var source=scan;
-            scan=null;
-            if (source!=null) source.Cancel();
-        }
-        CancellationTokenSource filterJob;
-        bool selectFirst;
-        void CancelFilter()
-        {
-            if (filterJob!=null) filterJob.Cancel();
-            filterJob=null;selectFirst=false;
-        }
-        async void ChangeFilter()
-        {
-            CancelFilter();
-            string needle=search.Text.Trim();
-            var source=filterJob=new CancellationTokenSource();
-            try
-            {
-                if (needle.Length!=0 && list.Rows.Total>4096)
-                {
-                    UpdateScanStatus(through);
-                    await Task.Delay(110,source.Token);
-                }
-                await list.Rows.FilterAsync(needle,source.Token);
-                if (closed || source!=filterJob) return;
-                filterJob=null;
-                RefreshRows(true);
-                if (selectFirst && list.Rows.Count!=0) Jump(list.Rows[0]);
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception ex)
-            {
-                if (source==filterJob && !closed) status="絞り込めませんでした　"+ex.GetBaseException().Message;
-            }
-            finally
-            {
-                if (filterJob==source) { filterJob=null;RefreshRows(false); }
-                source.Dispose();
-            }
-        }
-        void ResetSearch()
-        {
-            StopScan();
-            CancelFilter();
-            known.Clear();list.Rows.Clear();currentRows=new List<Difference>();
-            through=scanPosition=0;scanFailed=false;
-            placeholder=true;search.Text="";
-            if (search.Focused) spread.Focus();
-            Hint();list.Selection=null;
-            RefreshRows(true);
-        }
         void ReleasePair()
         {
             spread.CloseViewport();
@@ -188,9 +132,11 @@ namespace OfficeDiff
                 if (direction!=0 && owner.Sheets!=null)
                     n=await owner.FindSheet(n,direction,ignore,true,token,progress);
                 else if (direction!=0) n+=direction;
+                if (!opening && !reset && direction==0 && indexing==null)
+                    pending=spread.TakeRange(n);
                 while (n>0 && n<=pages)
                 {
-                    if (pending==null) pending=await owner.Display(n,ignore,token);
+                    if (pending==null) pending=await owner.DisplayRange(n,ignore,1,token);
                     token.ThrowIfCancellationRequested();
                     if (direction==0 || pending.Changed) break;
                     pending.Dispose();pending=null;
@@ -199,7 +145,7 @@ namespace OfficeDiff
                     n+=direction;
                 }
                 if (pending==null) { status="この方向にほかの差分はありません";return; }
-                var items=owner.Entries(n,pending);
+                var items=(!reset ? list.Rows.InMemory(n) : null)??owner.Entries(n,pending);
                 System.Drawing.Point? keep=reset && Viewing ? (System.Drawing.Point?)spread.ScrollOffset : null;
                 if (reset) ResetSearch();
                 ReleasePair();
@@ -235,150 +181,21 @@ namespace OfficeDiff
             finally
             {
                 if (pending!=null) pending.Dispose();
-                request=null;source.Dispose();busy=false;swapPending=false;
-                if (!closed)
-                {
-                    RefreshRows(false);Arrange();spread.SuspendViewport(false);
-                    if (opening && Viewing) spread.Focus();
-                    StartScan();WarmNeighbors();
-                }
+                swapPending=false;
+                FinishNavigation(source,opening);
             }
         }
 
-        List<Difference> Record(int n,List<Difference> rows)
+        void FinishNavigation(CancellationTokenSource source,bool opening)
         {
-            if (!known.Contains(n))
-            {
-                list.Rows.Add(n,rows);
-                known.Add(n);
-            }
-            while (known.Contains(through+1)) through++;
-            return rows;
-        }
-
-        void UpdateScanStatus(int position)
-        {
-            // FindSheet can inspect thousands of unchanged ranges between hits.
-            // Keep that progress when the panel is toggled or the filter changes.
-            scanPosition=Math.Max(scanPosition,position);
-            scanStatus=scanFailed ? "検索エラー" : filterJob!=null ? "一覧を絞り込んでいます…" : session!=null && session.PendingRows ? "範囲と図形を確認中…" : through>=pages ? "全"+pages.ToString("N0")+(session!=null && session.Sheets!=null ? "範囲" : "ページ")+"を確認済み" :
-                "確認中  "+scanPosition.ToString("N0")+" / "+pages.ToString("N0");
-            if (spread.IsSheet && showRail) Invalidate(new System.Drawing.Rectangle(0,ClientSize.Height-D(StatusHeight),ClientSize.Width,D(StatusHeight)));
-            int left=showRail ? railX : 0;
-            int top=ClientSize.Height-D(showRail ? ScanTop : StatusHeight);
-            Invalidate(new System.Drawing.Rectangle(left,top,ClientSize.Width-left,ClientSize.Height-top-(showRail ? D(StatusHeight) : 0)));
-        }
-        void RefreshRows(bool reset)
-        {
+            request=null;source.Dispose();busy=false;
             if (closed) return;
-            UpdateScanStatus(through);
-            // Hidden panels need no scrolling or list repainting.
-            if (!showRail && !reset) return;
-            string needle=placeholder ? "" : search.Text.Trim();
-            bool done=through>=pages && (session==null || !session.PendingRows);
-            list.EmptyMessage=scanFailed ? "差分を確認できませんでした" :
-                filterJob!=null ? "一覧を絞り込んでいます…" : !done ? "差分を確認しています…" :
-                needle!="" ? "該当する差分がありません" : "差分はありません";
-            list.UpdateRows(reset);
-            Invalidate();
-        }
-        async Task PublishIndex(RenderSession owner,bool ignore,CancellationToken token)
-        {
-            // Return to the message loop before any CPU-heavy indexing.
-            await Task.Yield();
-            token.ThrowIfCancellationRequested();
-            int count=await owner.FinishRows(token);
-            token.ThrowIfCancellationRequested();
-            pages=count;
-            var location=spread.ScrollOffset;
-            if (owner.PreviewArt)
-            {
-                var complete=await owner.Read(1,ignore,token);
-                try
-                {
-                    token.ThrowIfCancellationRequested();
-                    var rows=owner.Entries(1,complete);
-                    ReleasePair();
-                    spread.Pair=complete;complete=null;
-                    AttachView(1,spread.ScrollOffset);
-                    currentRows=Record(1,rows);
-                    Reveal(null);
-                }
-                finally { if (complete!=null) complete.Dispose(); }
-            }
-            else AttachView(1,location);
-            status=GridHint;
             RefreshRows(false);Arrange();
-        }
-
-        async void StartScan()
-        {
-            if (closed || !Viewing || busy || scan!=null || scanFailed || (through>=pages && !session.PendingRows)) return;
-            var source=scan=new CancellationTokenSource();
-            var token=source.Token;
-            var owner=session;
-            bool ignore=spaces.Active;
-            var progress=new Progress<int>(p=>{
-                if (!closed && scan==source) UpdateScanStatus(p);
-            });
-            try
-            {
-                if (owner.PendingRows)
-                {
-                    try { await (indexJob=PublishIndex(owner,ignore,token)); }
-                    finally { if (session==owner) indexJob=null; }
-                    token.ThrowIfCancellationRequested();
-                    if (busy) return;
-                }
-                else await Task.Delay(35,token);
-                var repaint=Stopwatch.StartNew();
-                while (through<pages)
-                {
-                    token.ThrowIfCancellationRequested();
-                    int n=through+1;
-                    List<Difference> rows=null;
-                    if (owner.Sheets!=null)
-                    {
-                        var hit=await owner.FindSheetEntries(through,ignore,token,progress,current);
-                        if (hit.Resume!=0) { through=Math.Max(through,hit.Resume);continue; }
-                        n=hit.Page;
-                        rows=hit.Rows;
-                    }
-                    token.ThrowIfCancellationRequested();
-                    if (n==0) { through=pages;break; }
-                    if (!known.Contains(n))
-                    {
-                        if (rows==null) rows=await owner.ScanForList(n,ignore,token,current);
-                        token.ThrowIfCancellationRequested();
-                        Record(n,rows);
-                    }
-                    through=Math.Max(through,n);
-                    while (known.Contains(through+1)) through++;
-                    if (repaint.ElapsedMilliseconds>=80)
-                    {
-                        RefreshRows(false);
-                        repaint.Restart();
-                    }
-                    await Task.Yield();
-                }
-            }
-            catch (Exception ex)
-            {
-                if (!token.IsCancellationRequested && !closed)
-                {
-                    scanFailed=true;
-                    status="検索を停止しました   "+ex.GetBaseException().Message;
-                }
-            }
-            finally
-            {
-                if (scan==source)
-                {
-                    scan=null;
-                    if (!closed) { RefreshRows(false);WarmNeighbors(); }
-                }
-                source.Dispose();
-            }
+            // The preview's range numbers become obsolete during indexing.
+            spread.SuspendViewport(Viewing && session.PendingRows);
+            if (opening && Viewing) spread.Focus();
+            StartScan();
+            if (scan==null) WarmNeighbors();
         }
 
         void ToggleRail()

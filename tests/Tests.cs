@@ -242,6 +242,7 @@ namespace OfficeDiff
             {
                 if (Array.IndexOf(args,"--pictures")>=0) { TestPictureIO();TestSharedPictures();Console.WriteLine(passed+" passed");return; }
                 if (Array.IndexOf(args,"--stage")>=0) { TestLayouts();TestStaging();return; }
+                if (Array.IndexOf(args,"--concurrency")>=0) { TestConcurrency();Console.WriteLine(passed+" passed");return; }
                 if (Array.IndexOf(args,"--viewport")>=0) { TestViewport();Console.WriteLine(passed+" passed");return; }
                 if (Array.IndexOf(args,"--review")>=0) { TestReview();return; }
                 if (Array.IndexOf(args,"--edit")>=0) { TestEdit();return; }
@@ -270,7 +271,7 @@ namespace OfficeDiff
                 TestArt();
                 TestLayouts();
                 TestStaging();
-                if (Array.IndexOf(args, "--ui") >= 0) { TestBackground();TestEdit();TestReview();TestViewport(); }
+                if (Array.IndexOf(args, "--ui") >= 0) { TestBackground();TestEdit();TestReview();TestViewport();TestConcurrency(); }
                 if (Array.IndexOf(args, "--bench") >= 0) Benchmark();
                 Console.WriteLine(passed + " passed");
             }

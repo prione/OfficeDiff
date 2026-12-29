@@ -47,12 +47,6 @@ class Matrix
       if(visible.Count>0)marked.Add(n);
       direct.AddRange(visible);
       if((bool)Get(pair,"Changed")!=(visible.Count>0))throw new Exception("marks != entries on "+n);
-      if(false){
-       foreach(string side in new[]{"Left","Right"}){
-        var frame=Get(pair,side);
-        if(frame!=null)((Bitmap)Get(frame,"Page")).Save("shots/"+a+"-"+n+"-"+side+".png",ImageFormat.Png);
-       }
-      }
      }
      var indexed=((IEnumerable)Call(s,"ScanEntries",n,ignore,none)).Cast<object>().Select(Entry);
      bg.AddRange(indexed);
@@ -74,7 +68,7 @@ class Matrix
   }catch(Exception ex){Console.WriteLine(id+"\tERROR\t"+Safe(ex.GetBaseException().Message));Console.Error.WriteLine(id+"\n"+ex);}
  }
  static void Main(string[] args){
-  var assembly=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.5-Windows-x64.exe"));
+  var assembly=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.6-Windows-x64.exe"));
   assembly.GetType("OfficeDiff.Program").GetMethod("InstallReader",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,null);
   api=assembly.GetType("OfficeDiff.RenderSession");
   Check("doc","doc","wordfill");
