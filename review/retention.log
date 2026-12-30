@@ -1,6 +1,0 @@
-opens=8 sessionRefs=0 pairRefs=0 managedKiB=4691 rssKiB=73384
-opens=16 sessionRefs=0 pairRefs=0 managedKiB=5409 rssKiB=75768
-opens=24 sessionRefs=0 pairRefs=0 managedKiB=4712 rssKiB=74648
-opens=32 sessionRefs=0 pairRefs=0 managedKiB=4713 rssKiB=74848
-opens=40 sessionRefs=0 pairRefs=0 managedKiB=4714 rssKiB=75084
-PASS release of 40 sessions and first-page pairs

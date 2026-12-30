@@ -1,0 +1,36 @@
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,svn,1,.xlsx,64684,9,6
+opens=2 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,2,.docx,77212,10,6
+opens=4 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,3,.pptx,82008,10,6
+opens=6 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,4,.vsdx,83140,10,6
+opens=8 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,5,.xls,90240,10,6
+PASS,svn,6,.doc,100724,10,6
+PASS,svn,7,.ppt,108268,10,6
+PASS,svn,8,.vsd,114180,11,6
+opens=16 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,9,.xlsx,99496,11,6
+PASS,svn,10,.docx,99608,11,6
+PASS,svn,11,.pptx,100140,11,6
+PASS,svn,12,.vsdx,103780,11,6
+opens=24 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,13,.xls,99616,12,6
+PASS,svn,14,.doc,99968,12,6
+PASS,svn,15,.ppt,104740,12,6
+PASS,svn,16,.vsd,115016,12,6
+opens=32 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,17,.xlsx,100720,12,6
+PASS,svn,18,.docx,100832,12,6
+PASS,svn,19,.pptx,105284,12,6
+PASS,svn,20,.vsdx,109744,12,6
+opens=40 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,21,.xls,100348,12,6
+PASS,svn,22,.doc,106084,12,6
+PASS,svn,23,.ppt,109564,12,6
+PASS,svn,24,.vsd,114412,12,6
+opens=48 sessions=[] pairs=[] frames=[] documents=[]
+opens=48 sessions=[] pairs=[] frames=[] documents=[]
+PASS idle after 24 cycles

@@ -377,8 +377,8 @@ OK   SmartArt rendering agrees with search 5
 OK   SmartArt layout changed
 OK   SmartArt search, cached=True case 6
 OK   SmartArt rendering agrees with search 6
-OK   f47bd2e0-fe12-44ad-a1e0-37dc6ff7b36d.docx vs fb99bf64-568e-41ba-924a-a49deb72bd33.docx T expected T
-OK   bc786eb3-1e88-4805-9392-65d2e5070d0a.pptx vs 7a117177-47f6-4e3f-9556-f0431cbdbec8.pptx T expected T
+OK   522af695-5fb7-4ac1-bd6f-c54bb7d2ee72.docx vs 5e783611-d09b-43e7-9820-9ad6c10776d2.docx T expected T
+OK   b17d3030-31df-4cf4-94b2-962fdbaec75f.pptx vs 3e44f72f-103a-44db-939e-c07b00894ee4.pptx T expected T
 OK   multi-path fill, stroke, cubic and close
 OK   resolved arc, formula text box and connection point
 OK   custom formula search
@@ -522,6 +522,7 @@ OK   Visio returns to previous page at fit
 OK   return to picker releases all views
 OK   worker gate released
 OK   queued display keeps its original direction
+OK   completed display task releases both frames and marks on repeated disposal
 OK   next read sees new direction
 OK   one pass returns all cell descriptors, swapped=False
 OK   one pass returns all cell descriptors, swapped=True
@@ -535,6 +536,10 @@ OK   old asynchronous filter cannot publish into replacement
 OK   jump takes ownership of already displayed Excel range
 OK   strict whitespace refresh invalidates prior results
 OK   ignore whitespace restores original results
+OK   comparison toolbar still supports strict whitespace
+OK   picker hides whitespace and centers the file button
+OK   single-file selection does not show comparison options
+OK   new comparison starts with whitespace ignored after a strict comparison
 OK   page turn reuses visible Word page
 OK   close during scan and scroll then reopen 1
 OK   close during scan and scroll then reopen 2
@@ -565,4 +570,4 @@ OK   first drop into right slot
 OK   local two-step selection works in either order
 OK   revoked edit right rechecked at click
 OK   close clears session, monitors and results
-565 passed
+570 passed

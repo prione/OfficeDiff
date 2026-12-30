@@ -1,8 +1,8 @@
-opens=8 sessionRefs=0 pairRefs=0 managedKiB=4690 rssKiB=69008
-opens=16 sessionRefs=0 pairRefs=1 managedKiB=4948 rssKiB=73772
-opens=24 sessionRefs=0 pairRefs=1 managedKiB=4949 rssKiB=73920
-opens=32 sessionRefs=0 pairRefs=1 managedKiB=4949 rssKiB=74248
-opens=40 sessionRefs=0 pairRefs=1 managedKiB=4950 rssKiB=74620
+opens=8 sessionRefs=0 pairRefs=0 managedKiB=4690 rssKiB=69028
+opens=16 sessionRefs=0 pairRefs=1 managedKiB=4711 rssKiB=69524
+opens=24 sessionRefs=0 pairRefs=1 managedKiB=4783 rssKiB=75376
+opens=32 sessionRefs=0 pairRefs=1 managedKiB=4870 rssKiB=75460
+opens=40 sessionRefs=0 pairRefs=1 managedKiB=4713 rssKiB=75716
 
 Unhandled Exception:
 System.Exception: Reference remains

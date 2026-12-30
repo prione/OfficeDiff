@@ -1,5 +1,3 @@
-OfficeDiff-4.6.6 source lines 11745 repeated 5-line windows 0
-OfficeDiff-4.6.7 source lines 11891 repeated 5-line windows 0
 PASS 62 shipping source files assigned once in 14 groups
 PASS Office process launch OfficeEditor
 PASS Registry access OfficeEditor

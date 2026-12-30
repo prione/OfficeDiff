@@ -1,0 +1,147 @@
+version=4.6.7 mode=svn cycles=3
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,svn,1,.xlsx,65244,11,6
+gc=2 opens=2 targets=3 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=3 opens=2 targets=2 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+opens=2 sessions=[1] pairs=[1] frames=[1,2] documents=[1,2]
+PASS,svn,2,.docx,78076,11,6
+gc=4 opens=4 targets=4 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=5 opens=4 targets=2 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+opens=4 sessions=[1] pairs=[1] frames=[1,2] documents=[1,2]
+PASS,svn,3,.pptx,83452,11,6
+gc=6 opens=6 targets=4 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=7 opens=6 targets=2 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+opens=6 sessions=[1] pairs=[1] frames=[1,2] documents=[1,2]
+gc=8 opens=6 targets=2 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+gc=9 opens=6 targets=2 truncated=0
+PagePair index=1 outgoing=4
+  depth=0 parent=Task`1 offset=72
+  depth=1 parent=Launch offset=32
+  depth=2 GC-root=main-stack
+  depth=2 GC-root=main-stack
+RenderSession index=0 outgoing=10
+  depth=0 parent=Launch offset=16
+  depth=1 GC-root=main-stack
+  depth=1 GC-root=main-stack
+opens=6 sessions=[1] pairs=[1] frames=[1,2] documents=[1,2]
+System.Exception: references remain after returning to picker
+  at Gui.Cycles () [0x002c1] in <68d6b9715afe4cd19dddb55d1dc78f81>:0 
+  at Gui+<Main>c__AnonStorey6.<>m__0 (System.Object , System.EventArgs ) [0x000a6] in <68d6b9715afe4cd19dddb55d1dc78f81>:0 
+gc=10 opens=6 targets=0 truncated=0
+gc=11 opens=6 targets=0 truncated=0

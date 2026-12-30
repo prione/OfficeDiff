@@ -1,0 +1,74 @@
+version=4.6.8 mode=svn cycles=3
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,svn,1,.xlsx,65348,10,6
+gc=2 opens=2 targets=2 truncated=0
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=3 opens=2 targets=0 truncated=0
+opens=2 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,2,.docx,78076,10,6
+gc=4 opens=4 targets=2 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=5 opens=4 targets=0 truncated=0
+opens=4 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,3,.pptx,78804,10,6
+gc=6 opens=6 targets=2 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=7 opens=6 targets=0 truncated=0
+opens=6 sessions=[] pairs=[] frames=[] documents=[]
+gc=8 opens=6 targets=0 truncated=0
+gc=9 opens=6 targets=0 truncated=0
+opens=6 sessions=[] pairs=[] frames=[] documents=[]
+PASS idle after 3 cycles
+gc=10 opens=6 targets=0 truncated=0
+gc=11 opens=6 targets=0 truncated=0

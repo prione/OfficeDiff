@@ -1,0 +1,37 @@
+version=4.6.8 mode=local cycles=24
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,local,1,.xlsx,64880,10,6
+opens=2 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,2,.docx,76928,10,6
+opens=4 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,3,.pptx,77328,10,6
+opens=6 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,4,.vsdx,83056,11,6
+opens=8 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,5,.xls,91432,11,6
+PASS,local,6,.doc,102176,11,6
+PASS,local,7,.ppt,113192,12,6
+PASS,local,8,.vsd,113676,12,6
+opens=16 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,9,.xlsx,103820,12,6
+PASS,local,10,.docx,103928,12,6
+PASS,local,11,.pptx,104532,12,6
+PASS,local,12,.vsdx,108152,12,6
+opens=24 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,13,.xls,103904,12,6
+PASS,local,14,.doc,104076,12,6
+PASS,local,15,.ppt,109488,12,6
+PASS,local,16,.vsd,114064,12,6
+opens=32 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,17,.xlsx,104404,12,6
+PASS,local,18,.docx,104516,12,6
+PASS,local,19,.pptx,109332,13,6
+PASS,local,20,.vsdx,112952,13,6
+opens=40 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,21,.xls,110992,13,6
+PASS,local,22,.doc,111164,13,6
+PASS,local,23,.ppt,115572,13,6
+PASS,local,24,.vsd,120020,13,6
+opens=48 sessions=[] pairs=[] frames=[] documents=[]
+opens=48 sessions=[] pairs=[] frames=[] documents=[]
+PASS idle after 24 cycles

@@ -1,6 +1,6 @@
 Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
-sparse ready 5746 ms ranges=2 scanning=True
-jump 637 ms last visible={X=16383,Y=1048575} current=2 status=Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
-complete 6932 ms count=1 peakRSS=80285696
+sparse ready 3249 ms ranges=2 scanning=True
+jump 521 ms last visible={X=16383,Y=1048575} current=2 status=Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
+complete 4190 ms count=1 peakRSS=79990784
 sparse 2 100% XEX1048553 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
 PASS Test  ·  XFD1048576 1048576 → -99

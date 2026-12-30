@@ -1,2 +1,2 @@
-ce9f1191a843cef8742f85961a0093707f2f14d23ee362e1c121db27740bebc1  run/OfficeDiff-4.6.6-Windows-x64.exe
 c2307f9eabecf552ea3558f3f4b1b9fa5a13f150df3995653559d90ac1469b66  run/OfficeDiff-4.6.7-Windows-x64.exe
+8985cf7343ffbab04bc59ee32959b4db93f4f8297d4c15b75f3a9b173c6ef675  run/OfficeDiff-4.6.8-Windows-x64.exe

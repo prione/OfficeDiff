@@ -1,0 +1,491 @@
+version=4.6.8 mode=svn cycles=24
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,svn,1,.xlsx,65340,10,6
+gc=2 opens=2 targets=2 truncated=0
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=3 opens=2 targets=0 truncated=0
+opens=2 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,2,.docx,78228,10,6
+gc=4 opens=4 targets=2 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=5 opens=4 targets=0 truncated=0
+opens=4 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,3,.pptx,83432,10,6
+gc=6 opens=6 targets=2 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=7 opens=6 targets=0 truncated=0
+opens=6 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,4,.vsdx,90112,10,6
+gc=12 opens=8 targets=2 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=13 opens=8 targets=0 truncated=0
+opens=8 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,5,.xls,93740,10,6
+PASS,svn,6,.doc,102512,10,6
+PASS,svn,7,.ppt,112832,10,6
+PASS,svn,8,.vsd,118504,10,6
+gc=22 opens=16 targets=8 truncated=0
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=23 opens=16 targets=0 truncated=0
+opens=16 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,9,.xlsx,104260,10,6
+PASS,svn,10,.docx,104368,10,6
+PASS,svn,11,.pptx,105000,10,6
+PASS,svn,12,.vsdx,108576,10,6
+gc=30 opens=24 targets=8 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=31 opens=24 targets=0 truncated=0
+opens=24 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,13,.xls,104304,10,6
+PASS,svn,14,.doc,104464,10,6
+PASS,svn,15,.ppt,109588,10,6
+PASS,svn,16,.vsd,114304,10,6
+gc=39 opens=32 targets=8 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=40 opens=32 targets=0 truncated=0
+opens=32 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,17,.xlsx,104924,10,6
+PASS,svn,18,.docx,105032,10,6
+PASS,svn,19,.pptx,109764,10,6
+PASS,svn,20,.vsdx,114408,10,6
+gc=47 opens=40 targets=8 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=48 opens=40 targets=0 truncated=0
+opens=40 sessions=[] pairs=[] frames=[] documents=[]
+PASS,svn,21,.xls,111088,10,6
+PASS,svn,22,.doc,111136,10,6
+PASS,svn,23,.ppt,114100,10,6
+PASS,svn,24,.vsd,118816,10,6
+gc=56 opens=48 targets=8 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=57 opens=48 targets=0 truncated=0
+opens=48 sessions=[] pairs=[] frames=[] documents=[]
+gc=58 opens=48 targets=0 truncated=0
+gc=59 opens=48 targets=0 truncated=0
+opens=48 sessions=[] pairs=[] frames=[] documents=[]
+PASS idle after 24 cycles
+gc=60 opens=48 targets=0 truncated=0
+gc=61 opens=48 targets=0 truncated=0

@@ -1,0 +1,405 @@
+gc=7 opens=8 targets=8 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+gc=8 opens=8 targets=0 truncated=0
+opens=8 sessionRefs=0 pairRefs=0 managedKiB=4690 rssKiB=72784
+gc=15 opens=16 targets=9 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+PagePair index=16 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+gc=16 opens=16 targets=1 truncated=0
+PagePair index=16 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+opens=16 sessionRefs=0 pairRefs=1 managedKiB=4711 rssKiB=76360
+gc=23 opens=24 targets=9 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+PagePair index=24 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+gc=24 opens=24 targets=1 truncated=0
+PagePair index=24 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+opens=24 sessionRefs=0 pairRefs=1 managedKiB=4712 rssKiB=76596
+gc=31 opens=32 targets=9 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+PagePair index=32 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+gc=32 opens=32 targets=1 truncated=0
+PagePair index=32 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+opens=32 sessionRefs=0 pairRefs=1 managedKiB=4712 rssKiB=76900
+gc=39 opens=40 targets=9 truncated=0
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=10
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+RenderSession index=0 outgoing=6
+  depth=0 parent=ThreadStart offset=32
+  depth=1 parent=ThreadHelper offset=16
+  depth=2 parent=ThreadStart offset=32
+  depth=3 parent=Thread offset=40
+  depth=4 GC-root=other
+  depth=4 parent=InternalThread offset=120
+  depth=5 GC-root=other
+  depth=5 parent=Thread offset=16
+PagePair index=40 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+gc=40 opens=40 targets=1 truncated=0
+PagePair index=40 outgoing=0
+  depth=0 parent=Task`1 offset=72
+  depth=1 GC-root=main-stack
+opens=40 sessionRefs=0 pairRefs=1 managedKiB=4713 rssKiB=77204
+
+Unhandled Exception:
+System.Exception: Reference remains
+  at Retention.Main (System.String[] args) [0x001dc] in <954ee6d91ee643a0b4046eb0e6586b69>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.Exception: Reference remains
+  at Retention.Main (System.String[] args) [0x001dc] in <954ee6d91ee643a0b4046eb0e6586b69>:0 

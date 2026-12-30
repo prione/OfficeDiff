@@ -1,11 +1,11 @@
 Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+home 1 100% A1 
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
 stock 1 100% A1 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
 boundary 1 100% J24 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
 smaller 1 70% J24 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
 second-sheet 11 70% A1 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
 menu 11 70% A1 Shift + ホイールで横移動　　Ctrl + ホイールで拡大縮小
-Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
-home 1 100% A1 
 Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
 pages 1 全体を表示 1 この表示範囲に差分があります
 continuous 2 全体を表示 2 このページに差分があります
