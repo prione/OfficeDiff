@@ -175,7 +175,8 @@ namespace OfficeDiff
             svn.SetBounds(theme.Left-D(4)-svnWidth,toolY,svnWidth,toolH);
             sample.SetBounds(D(10),toolY,D(153),toolH);
             sample.Visible=home;
-            open.Visible=spaces.Visible=view || home;
+            open.Visible=view || home;
+            spaces.Visible=view;
             for (int i=0;i<2;i++)
             {
                 cards[i].Text=names[i].Text=FileLabel(i);
@@ -203,7 +204,7 @@ namespace OfficeDiff
             sheets.Visible=view && session!=null && session.Sheets!=null && !session.PendingRows;
             swap.Visible=view || (home && (files[0]!=null || files[1]!=null));
             panel.Active=showRail;
-            open.OnCanvas=spaces.OnCanvas=swap.OnCanvas=cancel.OnCanvas=!view;
+            open.OnCanvas=swap.OnCanvas=cancel.OnCanvas=!view;
             cancel.Visible=busy;
             cancel.SetBounds(w-D(132),h-D(34),D(117),D(29));
             if (view)
@@ -263,8 +264,7 @@ namespace OfficeDiff
                 for (int i=0;i<2;i++) cards[i].SetBounds(i==0 ? center-cw-gap/2 : center+gap/2,y,cw,ch);
                 swap.SetBounds(center-D(20),y+ch/2-D(20),D(40),D(40));
                 open.Text="2ファイルを選択";
-                open.SetBounds(cards[1].Right-D(181),y+ch+D(15),D(177),D(44));
-                spaces.SetBounds(cards[0].Left+D(3),y+ch+D(18),D(125),D(38));
+                open.SetBounds(center-D(177)/2,y+ch+D(15),D(177),D(44));
             }
             foreach (var control in new Control[]{homeButton,open,swap,spaces,back,forward,number,sheets,sample,cards[0],cards[1],names[0],names[1]})
                 control.Enabled=!busy;

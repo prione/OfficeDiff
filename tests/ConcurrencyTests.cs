@@ -48,6 +48,13 @@ namespace OfficeDiff
                 test(gate.Result,"worker gate released");
                 using (var pair=pending.Result)
                     test(s.Entries(7,pair).Any(d=>d.Detail=="777 → 778"),"queued display keeps its original direction");
+                // A consumer may keep the completed Task even after disposing
+                // its result. Neither page nor the diff graph may stay attached.
+                var released=pending.Result;
+                released.Dispose();
+                test(released.Left==null && released.Right==null && released.Before==null &&
+                     released.After==null && released.FlowEdits==null,
+                     "completed display task releases both frames and marks on repeated disposal");
                 using (var pair=s.DisplayRange(7,true,1,None).Result)
                     test(s.Entries(7,pair).Any(d=>d.Detail=="778 → 777"),"next read sees new direction");
             }
@@ -122,6 +129,16 @@ namespace OfficeDiff
             test(list.Rows.Total==4 && !spaces.Active,"strict whitespace refresh invalidates prior results");
             ChangeSpaces();await ViewReady();
             test(list.Rows.Total==3 && spaces.Active,"ignore whitespace restores original results");
+            spaces.PerformClick();await ViewReady();
+            test(!spaces.Active && list.Rows.Total==4,"comparison toolbar still supports strict whitespace");
+            Home();
+            test(!spaces.Visible && open.Visible && Math.Abs(open.Left+open.Width/2-ClientSize.Width/2)<=1,
+                "picker hides whitespace and centers the file button");
+            AcceptFiles(new[]{excel[0]},0);
+            test(!spaces.Visible && !Viewing,"single-file selection does not show comparison options");
+            AcceptFiles(new[]{excel[1]},1);await ViewReady();
+            test(spaces.Visible && spaces.Active && list.Rows.Total==3,
+                "new comparison starts with whitespace ignored after a strict comparison");
             AcceptFiles(word,-1);await ViewReady();
             spread.ScrollToPosition(new Point(0,spread.PageStep-spread.Height/2-30),true);
             await ViewReady();

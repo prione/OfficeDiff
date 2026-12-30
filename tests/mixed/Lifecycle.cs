@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections;
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -16,6 +16,36 @@ class Gui
     static Form window;
 
     static int round;
+    static int cycles;
+    static string version;
+    static readonly List<WeakReference> sessions=new List<WeakReference>();
+    static readonly List<WeakReference> pages=new List<WeakReference>();
+    static readonly List<WeakReference> frames=new List<WeakReference>();
+    static readonly List<WeakReference> documents=new List<WeakReference>();
+    static void Track()
+    {
+        var pair=Get("Pair", Get("spread"));
+        if(pair==null) throw new Exception("Expected loaded pair");
+        pages.Add(new WeakReference(pair));
+        frames.Add(new WeakReference(Get("Left",pair)));
+        frames.Add(new WeakReference(Get("Right",pair)));
+        var owner=Get("session");
+        sessions.Add(new WeakReference(owner));
+        foreach(var x in (Array)Get("direct",owner))documents.Add(new WeakReference(x));
+    }
+    static string Alive(List<WeakReference> refs)
+    {
+        return String.Join(",",Enumerable.Range(0,refs.Count).Where(i=>refs[i].IsAlive).Select(i=>i+1));
+    }
+    // Check only after Test has returned to the message loop and the
+    // background work has stopped. No forced collections in the viewer.
+    static bool CheckReferences()
+    {
+        GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();
+        Console.WriteLine("opens={0} sessions=[{1}] pairs=[{2}] frames=[{3}] documents=[{4}]",
+            pages.Count,Alive(sessions),Alive(pages),Alive(frames),Alive(documents));
+        return !sessions.Concat(pages).Concat(frames).Concat(documents).Any(w=>w.IsAlive);
+    }
 
     static object Get(string key,object instance=null)
     {
@@ -50,6 +80,7 @@ class Gui
     {
         await Wait(Stopwatch.StartNew(),true);
         Verify(Changes()==0 && Get("saveTimer")==null,"initial state");
+        Track();
         var controls=(Control[])Get("edit");
         Verify(controls[0].Enabled==(!svn || round>1) && controls[1].Enabled, "local / SVN access");
         int calls=0;string target="";
@@ -74,6 +105,7 @@ class Gui
         Verify(calls==1 && Changes()==1,"refresh count "+Changes());
         Verify((float)Get("Zoom",view)==3 && (int)Get("current")==page && expected==(Point)Get("ScrollOffset",view),"zoom/page/scroll");
         Verify((int)Get("through")== (int)Get("pages") && !(bool)Get("scanFailed"),"scan incomplete");
+        Track();
         Call("Home");
         Verify(Get("saveTimer")==null && Get("session")==null && Get("scan")==null && Changes()==0,"uncleared state");
         await Task.Delay(130);
@@ -95,27 +127,35 @@ class Gui
     static async Task Cycles()
     {
         Verify(!File.Exists(Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),"OfficeDiff.Legacy.dll")),"test needs isolated EXE");
-        round=1;
-        await Test();
         string[] types={"xlsx","docx","pptx","vsdx","xls","doc","ppt","vsd"};
-        for(round=2;round<=24;round++)
+        for(round=1;round<=cycles;round++)
         {
-            var pair=Prepare(types[(round-1)%types.Length]);
-            Call("AcceptFiles",pair,-1);
+            if(round>1) Call("AcceptFiles",Prepare(types[(round-1)%types.Length]),-1);
             await Test();
+            if(round<=3 || round%4==0)
+            {
+                await Task.Delay(300);
+                CheckReferences();
+            }
         }
         await Task.Delay(1800);
         Verify(Get("request")==null && Get("saveTimer")==null && Get("session")==null && Get("scan")==null &&
                Get("filterJob")==null && Get("lookAhead")==null && Get("indexJob")==null,"job left behind");
-        Console.WriteLine("PASS idle after 24 cycles");
+        Verify(pages.Count==cycles*2 && frames.Count==cycles*4,"missing samples");
+        Verify(CheckReferences(),"references remain after returning to picker");
+        Console.WriteLine("PASS idle after "+cycles+" cycles");
     }
     [STAThread]static void Main(string[] argv)
     {
         mode=argv[0];
+        version=argv.Length>1 ? argv[1] : "4.6.8";
+        cycles=argv.Length>2 ? Int32.Parse(argv[2]) : 24;
+        if(cycles<1) throw new ArgumentOutOfRangeException("cycles");
+        Console.WriteLine("version="+version+" mode="+mode+" cycles="+cycles);
         svn=mode=="svn";
         folder=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"))).FullName;
         var pair=Prepare("xlsx");
-        var asm=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.7-Windows-x64.exe"));
+        var asm=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-"+version+"-Windows-x64.exe"));
         var timer=new Timer{Interval=25};
         timer.Tick+=async delegate{
             if(Application.OpenForms.Count==0)return;

@@ -113,7 +113,7 @@ class Gui
     }
     [STAThread]static void Main()
     {
-        var asm=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.7-Windows-x64.exe"));
+        var asm=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.8-Windows-x64.exe"));
         var timer=new Timer{Interval=25};
         timer.Tick+=async delegate{
             if(Application.OpenForms.Count==0)return;

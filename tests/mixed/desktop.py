@@ -3,7 +3,7 @@ from PIL import ImageGrab
 import ctypes as c, os, time, sys, subprocess
 from pathlib import Path
 from hashlib import sha256
-version=sys.argv[1] if len(sys.argv)>1 else '4.6.7'
+version=sys.argv[1] if len(sys.argv)>1 else '4.6.8'
 exe=Path('run')/('OfficeDiff-'+version+'-Windows-x64.exe')
 print('exe',sha256(exe.read_bytes()).hexdigest(), flush=True)
 x=c.CDLL('libX11.so.6'); xt=c.CDLL('libXtst.so.6')
@@ -145,7 +145,8 @@ def test():
     click(1292,24)
     wait('light-theme',lambda m:color(m,550,16)==(255,255,255))
     home=wait('picker-ready',lambda m:inky(m,(390,461,538,497)) and inky(m,(888,461,1056,497)) and
-        color(m,660,412)==(245,247,252) and pixels(m,(890,570,1030,600)).count(bytes((86,82,223)))>1500)
+        color(m,660,412)==(245,247,252) and pixels(m,(594,570,725,600)).count(bytes((86,82,223)))>1500)
+    wait('no-whitespace-toggle-on-picker',lambda m:not inky(m,(260,559,389,602)))
     click(1222,24)
     settings=wait('settings-command',lambda m:inky(m,(384,392,911,438)) and
         pixels(m,(670,460,1030,550)).count(bytes((86,82,223)))>1600 and inky(m,(389,284,700,316)))

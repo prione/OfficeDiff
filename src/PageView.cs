@@ -80,6 +80,7 @@ namespace OfficeDiff
             if (busy) return;
             CloseSession();
             ResetSearch();
+            spaces.Active=true;
             SetZoom(0);
             session=startup==null ? new RenderSession() : startup.Owner;
             Text=FileLabel(0)+"  →  "+FileLabel(1);

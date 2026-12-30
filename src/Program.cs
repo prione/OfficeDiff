@@ -8,7 +8,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("OfficeDiff")]
 [assembly: AssemblyProduct("OfficeDiff")]
-[assembly: AssemblyVersion("4.6.7.0")]
+[assembly: AssemblyVersion("4.6.8.0")]
 
 namespace OfficeDiff
 {
@@ -47,7 +47,14 @@ namespace OfficeDiff
         {
             InstallReader();
             if (Environment.OSVersion.Platform == PlatformID.Win32NT) SetProcessDPIAware();
-            MainWindow form;
+            using (var form=CreateWindow(args)) Application.Run(form);
+        }
+
+        // Keep startup temporaries out of the message loop's long-lived
+        // stack frame. In particular, Launch owns the initial task and session.
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static MainWindow CreateWindow(string[] args)
+        {
             // Let document parsing overlap form construction. On Mono, give
             // the UI exclusive access while the native font cache initializes.
             lock (Style.TextGate)
@@ -56,9 +63,8 @@ namespace OfficeDiff
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 using (var g = Graphics.FromHwnd(IntPtr.Zero)) Style.Scale = Math.Max(1,g.DpiX / 96f);
-                form=new MainWindow(args,launch);
+                return new MainWindow(args,launch);
             }
-            using (form) Application.Run(form);
         }
     }
 }

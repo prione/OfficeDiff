@@ -346,8 +346,15 @@ namespace OfficeDiff
 
         public void Dispose()
         {
-            if (Left != null) Left.Dispose();
-            if (Right != null) Right.Dispose();
+            // A completed Task can outlive its consumer. Drop the document
+            // graph even when the caller still holds that task's result.
+            var left=Left;
+            var right=Right;
+            Left=Right=null;
+            Before=After=null;
+            FlowEdits=null;
+            try { if (left!=null) left.Dispose(); }
+            finally { if (right!=null) right.Dispose(); }
         }
     }
 }

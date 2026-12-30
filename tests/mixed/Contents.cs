@@ -10,7 +10,7 @@ class Contents
     {
         var assembly=Assembly.LoadFrom(Path.GetFullPath(args[0]));
         var root=args[1];
-        if (assembly.GetName().Version.ToString()!="4.6.7.0" || assembly.EntryPoint.DeclaringType.Name!="Program") throw new InvalidDataException();
+        if (assembly.GetName().Version.ToString()!="4.6.8.0" || assembly.EntryPoint.DeclaringType.Name!="Program") throw new InvalidDataException();
         foreach(var r in assembly.GetReferencedAssemblies())
         {
             if(!new[]{"mscorlib","System","System.Core","System.Drawing","System.IO.Compression","System.Windows.Forms","System.Xml","System.Xml.Linq","OfficeDiff.Legacy"}.Contains(r.Name))
