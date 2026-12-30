@@ -1,0 +1,4 @@
+fd17394a6bf3e7075c732c4bd2e6e9fce42b6cc7c98cc54118fe4d586ebc9de8  OfficeDiff-4.6.9-Windows-x64-Signed-100y.exe
+612c9c6f98e52d6da5cb251be08f93835a996279027397d26b83a74d1479db44  OfficeDiff-4.6.9-Internal-100y.cer
+3fa11b14924510c1a654da4c7ed92aff8b791c8a0da80df91889d4395b87d822  OfficeDiff-4.6.9-Internal-Signed-100y.zip
+ba7034efb2260dd97a36edc21cf95d4d1f2a7e9f46e54a14d3a2503f0651906c  OfficeDiff-4.6.9-MixedTests.zip

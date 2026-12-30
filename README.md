@@ -1,6 +1,14 @@
 # OfficeDiff 4.6.9
 
-Windows 向けの差分ビューアーです。変更前と変更後を左右に並べ、文書内の変更箇所を強調します。単体 EXE のサイズは 840 KiB です。未署名です。
+Windows 向けの差分ビューアーです。変更前と変更後を左右に並べ、文書内の変更箇所を強調します。Excel、Word、PowerPoint、Visio の新旧形式に対応し、通常のファイル比較と TortoiseSVN からの起動を利用できます。
+
+## Windows x64 版の入手
+
+GitHub Releases で `OfficeDiff-4.6.9-Windows-x64-Signed-100y.exe`（約 842 KiB）を選んでください。比較に必要なファイルはこの EXE だけです。照合用の公開証明書と手順を含む ZIP は `OfficeDiff-4.6.9-Internal-Signed-100y.zip` です。
+
+配布版は SHA-256 の Authenticode 自己署名付きです。署名者名は `OfficeDiff 4.6.9 Internal`、証明書の有効期限は 2126 年 12 月 30 日（UTC）です。外部タイムスタンプはありません。自己署名のため、Windows が発行元を信頼できないと表示する場合があります。証明書の有効期限は将来の動作や信頼を保証するものではありません。公開証明書は照合用です。
+
+PowerShell の `Get-FileHash -Algorithm SHA256 .\OfficeDiff-4.6.9-Windows-x64-Signed-100y.exe` で [配布版の SHA-256](review/469/RELEASE-SHA256SUMS.txt) と照合できます。ソースからのビルド結果は未署名（840 KiB）で、署名版とはハッシュが異なります。
 
 ## 実行環境
 
@@ -121,7 +129,7 @@ Windows 向けの差分ビューアーです。変更前と変更後を左右に
 
 ## 使い方
 
-1. `OfficeDiff-4.6.9-Windows-x64.exe` を任意の場所に保存して起動します。配布ファイルはこの EXE 1 つです。比較には Office、Visio、LibreOffice、Node.js、Python のインストールは不要です。
+1. `OfficeDiff-4.6.9-Windows-x64-Signed-100y.exe` を任意の場所に保存して起動します。配布ファイルはこの EXE 1 つです。比較には Office、Visio、LibreOffice、Node.js、Python のインストールは不要です。
 2. 2 ファイルをドロップするか、Ctrl + O で選択します。新旧形式を組み合わせることもできます。「サンプルで試す」で同梱の Excel ファイルを開けます。
 3. 左右に文書を並べ、表示中の範囲で変更箇所を囲みます。文字・セル値は赤と緑、文字色は紫、Excel の罫線・背景色は青緑、図形・画像は橙、接続は青です。「空白を無視」は初期状態でオンです。Ctrl + ホイールで拡大・縮小できます。拡大時はドラッグで左右を一緒に移動できます。
 4. 上部の「差分一覧」で右側のリストを開閉します。Excel は左下のシート名、または Ctrl + PageDown / PageUp でシートを切り替えます。Ctrl + G で下部の欄に移り、Excel はセル番地、その他の形式はページ番号を入力して Enter を押します。左上の「←」を押すとファイル選択に戻ります。Esc は表示の読み込みを中止します。旧形式では処理の区切りまで時間がかかることがあります。
@@ -199,12 +207,12 @@ Excel の DrawingML 図形は同じ形式同士でも、表示範囲の長辺の
 登録例（実際の EXE のパスに合わせてください）
 
 ```text
-"C:\Tools\OfficeDiff\OfficeDiff-4.6.9-Windows-x64.exe" %base %mine %bname %yname
+"C:\Tools\OfficeDiff\OfficeDiff-4.6.9-Windows-x64-Signed-100y.exe" %base %mine %bname %yname
 ```
 
 %base と %mine は比較するファイル、%bname と %yname は左右の表示名です。TortoiseSVN 用の記号はそのまま登録します。パスを移動した場合は再登録してください。
 
-コマンドプロンプトからは `OfficeDiff-4.6.9-Windows-x64.exe "旧版.xlsx" "新版.xlsx"` のように使えます。ファイルの種類は内容から判定するため SVN の一時ファイルにも対応します。
+コマンドプロンプトからは `OfficeDiff-4.6.9-Windows-x64-Signed-100y.exe "旧版.xlsx" "新版.xlsx"` のように使えます。ファイルの種類は内容から判定するため SVN の一時ファイルにも対応します。
 
 [TortoiseSVN 公式マニュアルの外部プログラムの設定](https://tortoisesvn.net/docs/release/TortoiseSVN_ja/tsvn-dug-settings.html#tsvn-dug-settings-progs)
 
