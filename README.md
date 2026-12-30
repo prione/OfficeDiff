@@ -1,12 +1,19 @@
-# OfficeDiff 4.6.8
+# OfficeDiff 4.6.9
 
-Windows 向けの差分ビューアーです。変更前と変更後を左右に並べ、文書内の変更箇所を強調します。単体 EXE のサイズは 834.5 KiB です。未署名です。
+Windows 向けの差分ビューアーです。変更前と変更後を左右に並べ、文書内の変更箇所を強調します。単体 EXE のサイズは 840 KiB です。未署名です。
 
 ## 実行環境
 
 - Windows 10 バージョン 1903 以降または Windows 11 の x64 版を想定しています。OS 標準の .NET Framework 4.8 以降と Windows Forms を使用します。.NET Framework を省いた特殊な環境では別途用意してください。
 - 旧形式の読み取りライブラリ、サンプル、アイコン、ライセンスを EXE に組み込みました。旧形式の処理が必要になったときだけ、ライブラリをメモリに読み込みます。初回起動時のランタイムの展開、外部 DLL の配置、Electron、WebView2 は不要です。
-- 以前のバージョンから更新するときは、TortoiseSVN の登録先を新しい EXE に変更してください。旧版が展開した `%LOCALAPPDATA%\OfficeDiff\runtime\` は 4.6.8 では使いません。不要なら、すべての OfficeDiff を終了してからこのフォルダーを削除できます。
+- 以前のバージョンから更新するときは、TortoiseSVN の登録先を新しい EXE に変更してください。旧版が展開した `%LOCALAPPDATA%\OfficeDiff\runtime\` は 4.6.9 では使いません。不要なら、すべての OfficeDiff を終了してからこのフォルダーを削除できます。
+
+## 4.6.9 の変更点
+
+- 比較画面の「空白を無視」を押すと、表示中の左右の原稿を再利用して強調表示を切り替えます。スクロール位置、拡大率、検索欄の文字を引き継ぎ、表示範囲外も選択中の条件で再検索します。全件の確認中はステータスに進捗を表示します。
+- Excel ではテーブル列名や、参照の交差を表す空白を数式の一部として扱います。セルの空白と文字色を同時に変えた場合、OFF で両方の差分を確認できます。
+- Word 本文・表内のタブと手動改行を比較に含めます。差分一覧ではタブを ⇥、手動改行を ↵ と表示します。本文の空白で行内画像が自動的に移動した場合、画像自体の差分を抑えます。
+- [4.6.9 の試験結果と制約](VALIDATION.md) に再現条件、全形式の切り替え時間、保存と再比較の確認範囲をまとめました。過去の [4.6.8 の調査記録](REVIEW.md) と [操作画面](UI.md) は旧版の記録です。
 
 ## 4.6.8 の変更点
 
@@ -114,7 +121,7 @@ Windows 向けの差分ビューアーです。変更前と変更後を左右に
 
 ## 使い方
 
-1. `OfficeDiff-4.6.8-Windows-x64.exe` を任意の場所に保存して起動します。配布ファイルはこの EXE 1 つです。比較には Office、Visio、LibreOffice、Node.js、Python のインストールは不要です。
+1. `OfficeDiff-4.6.9-Windows-x64.exe` を任意の場所に保存して起動します。配布ファイルはこの EXE 1 つです。比較には Office、Visio、LibreOffice、Node.js、Python のインストールは不要です。
 2. 2 ファイルをドロップするか、Ctrl + O で選択します。新旧形式を組み合わせることもできます。「サンプルで試す」で同梱の Excel ファイルを開けます。
 3. 左右に文書を並べ、表示中の範囲で変更箇所を囲みます。文字・セル値は赤と緑、文字色は紫、Excel の罫線・背景色は青緑、図形・画像は橙、接続は青です。「空白を無視」は初期状態でオンです。Ctrl + ホイールで拡大・縮小できます。拡大時はドラッグで左右を一緒に移動できます。
 4. 上部の「差分一覧」で右側のリストを開閉します。Excel は左下のシート名、または Ctrl + PageDown / PageUp でシートを切り替えます。Ctrl + G で下部の欄に移り、Excel はセル番地、その他の形式はページ番号を入力して Enter を押します。左上の「←」を押すとファイル選択に戻ります。Esc は表示の読み込みを中止します。旧形式では処理の区切りまで時間がかかることがあります。
@@ -192,12 +199,12 @@ Excel の DrawingML 図形は同じ形式同士でも、表示範囲の長辺の
 登録例（実際の EXE のパスに合わせてください）
 
 ```text
-"C:\Tools\OfficeDiff\OfficeDiff-4.6.8-Windows-x64.exe" %base %mine %bname %yname
+"C:\Tools\OfficeDiff\OfficeDiff-4.6.9-Windows-x64.exe" %base %mine %bname %yname
 ```
 
 %base と %mine は比較するファイル、%bname と %yname は左右の表示名です。TortoiseSVN 用の記号はそのまま登録します。パスを移動した場合は再登録してください。
 
-コマンドプロンプトからは `OfficeDiff-4.6.8-Windows-x64.exe "旧版.xlsx" "新版.xlsx"` のように使えます。ファイルの種類は内容から判定するため SVN の一時ファイルにも対応します。
+コマンドプロンプトからは `OfficeDiff-4.6.9-Windows-x64.exe "旧版.xlsx" "新版.xlsx"` のように使えます。ファイルの種類は内容から判定するため SVN の一時ファイルにも対応します。
 
 [TortoiseSVN 公式マニュアルの外部プログラムの設定](https://tortoisesvn.net/docs/release/TortoiseSVN_ja/tsvn-dug-settings.html#tsvn-dug-settings-progs)
 
@@ -205,16 +212,17 @@ Excel の DrawingML 図形は同じ形式同士でも、表示範囲の長辺の
 
 ## ビルドとテスト
 
-Windows x64 のビルド環境に .NET Framework 4.8 以降と Python 3.9 以降を用意し、ソースのフォルダーで `build.cmd` を実行します。Windows 付属の C# コンパイラで `bin\OfficeDiff-4.6.8-Windows-x64.exe` を生成します。ビルド中にインターネットから取得するファイルはありません。
+Windows x64 のビルド環境に .NET Framework 4.8 以降と Python 3.9 以降を用意し、ソースのフォルダーで `build.cmd` を実行します。Windows 付属の C# コンパイラで `bin\OfficeDiff-4.6.9-Windows-x64.exe` を生成します。ビルド中にインターネットから取得するファイルはありません。
 
 - `build.cmd test` で比較処理の自動テストを実行します。`tests/legacy.zip` と `tests/art.xls.zip` は生成したサンプル文書です。後者は変換したフローチャートにテスト用の接続レコードを設定したデータを含みます。旧ファイル同士、新旧混在、同じ文書同士、空白無視、巨大な使用範囲、罫線と画像の分離、差分検索、索引作成の中止と再開、座標が同じコネクタの接続変更、内部 ID の振り直し、グループ内の文字変更も確認します。SmartArt の親の変更、キャッシュと本文が食い違うケース、図形の式と円弧、.xls の接続先だけの変更もテストします。SmartArt の各配置、保存座標の優先、追加と並べ替えの区別、XML のブロック境界、先頭に重なる図形の遅延読み込み、先読みと絞り込み、差分一覧、ジャンプ先、左右の入れ替え、EXE 内のサンプルも確認します。
+- `build.cmd test --spaces` で数式、本文、表、行内画像、明示的な移動、文字色の判定と、切り替え前後の表示・検索の一致を検証します。
 - `build.cmd test --product` で 4.6.7 の追加試験 26 項目を実行します。
 - `build.cmd test --ui` では実際に比較画面も開き、一覧の開閉、非表示のままの比較開始、7,680 件の自動検索、キャッシュから外れた範囲へのジャンプ、検索中の比較の切り替えを検査します。Office の起動先はテスト用の処理に差し替え、ファイルの置換、連続上書き、不完全な書き込みからの復旧、表示位置と拡大率の維持を検証します。
 - `build.cmd test --concurrency` でキューの長さ、左右の入れ替え、キャッシュの再利用、比較中の文書の切り替えを確認できます。
 - `build.cmd test --viewport` でスクロール、拡大縮小、シート切り替えの追加試験だけを実行できます。
-- `bin\4.6.8\Tests.exe --complex` は、繰り返しや複雑な表の追加試験を個別に実行します。
-- `bin\4.6.8\Tests.exe --pages old.doc new.doc TCG` は指定したファイルの先頭の差分を検査します。文字 T、文字色 C、図 G、空白のみ S、差分なし = を指定できます。
+- `bin\4.6.9\Tests.exe --complex` は、繰り返しや複雑な表の追加試験を個別に実行します。
+- `bin\4.6.9\Tests.exe --pages old.doc new.doc TCG` は指定したファイルの先頭の差分を検査します。文字 T、文字色 C、図 G、空白のみ S、差分なし = を指定できます。
 - `lib/OfficeDiff.Legacy.dll` は [b2xtranslator](https://github.com/Sserebryan/b2xtranslator/tree/3152985bdf587fe69aa88ffdfbd4ea5873831ccf) の BSD 3-Clause 版を使用しています。著作権表示は EXE 内の「SVN 設定」→「ライセンス」またはソース内の `lib/b2xtranslator-LICENSE.txt` で確認できます。追加の保守は © 2026 Aleksandr Simakhin。メモリ出力、スライドのレイアウトリソース、旧 Word の表末尾と入れ子の表の修正を含めて再ビルドしました。DLL 自体の再生成は Python 3.12 以降と Mono 6.12 の mcs を用意した Linux 環境で `python3 tools/prepare-legacy.py` を実行します。固定したソースのアーカイブを検証して使います。
 - 配布版は .NET Framework 4.8 の参照アセンブリでビルドし、Linux 上の Mono で比較処理とウィンドウを確認しました。Windows 実機・TortoiseSVN 経由は未検証です。
 
-新旧 8 形式の文字と図形の回帰テストは [tests/mixed](tests/mixed/README.md) を参照してください。既存の入力 76 ファイルと 104 ケース、単語修正・表の追加と削除の入力 40 ファイルと 50 ケース、繰り返しや複雑な表の入力 36 ファイルと 36 ケースの詳細な試験記録は別配布の OfficeDiff-4.6.8-MixedTests.zip に収録しています。
+新旧 8 形式の文字と図形の回帰テストは [tests/mixed](tests/mixed/README.md) を参照してください。既存の入力 76 ファイルと 104 ケース、単語修正・表の追加と削除の入力 40 ファイルと 50 ケース、繰り返しや複雑な表の入力 36 ファイルと 36 ケースの詳細な試験記録は別配布の OfficeDiff-4.6.9-MixedTests.zip に収録しています。

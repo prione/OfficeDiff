@@ -1,0 +1,62 @@
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# xlsx-refs pages=1 initial=2 client={Width=1320, Height=820}
+xlsx-refs	1	OFF	31.64	64.62	74.63	2	2	59664
+xlsx-refs	2	ON	6.18	25.82	45.38	2	2	59828
+xlsx-refs	3	OFF	0.15	14.91	28.47	2	2	60008
+xlsx-refs	4	ON	0.23	14.91	28.36	2	2	60036
+# docx-table-tab pages=1 initial=0 client={Width=1320, Height=820}
+docx-table-tab	1	OFF	0.47	9.65	92.56	1	1	73760
+docx-table-tab	2	ON	0.07	27.85	34.61	0	0	73804
+docx-table-tab	3	OFF	0.12	10.99	19.92	1	1	73804
+docx-table-tab	4	ON	4.58	78.27	95.45	0	0	73804
+# docx-table-tab-four pages=1 initial=0 client={Width=1320, Height=820}
+docx-table-tab-four	1	OFF	0.12	19.08	29.17	1	1	73748
+docx-table-tab-four	2	ON	0.08	11.77	22.67	0	0	73748
+docx-table-tab-four	3	OFF	0.14	18.65	27.7	1	1	73748
+docx-table-tab-four	4	ON	0.1	12.76	22.45	0	0	73748
+# docx-table-lf pages=1 initial=0 client={Width=1320, Height=820}
+docx-table-lf	1	OFF	0.08	10.82	16.69	1	1	73776
+docx-table-lf	2	ON	0.06	77.67	91.73	0	0	73776
+docx-table-lf	3	OFF	0.13	20.78	27.63	1	1	73776
+docx-table-lf	4	ON	0.1	6.96	30.56	0	0	73776
+# docx-table-space pages=1 initial=0 client={Width=1320, Height=820}
+docx-table-space	1	OFF	1.58	16.44	18.16	1	1	73800
+docx-table-space	2	ON	0.06	7.59	15.39	0	0	73800
+docx-table-space	3	OFF	0.11	4.85	8.41	1	1	73800
+docx-table-space	4	ON	0.08	12.32	32.94	0	0	73800
+# docx-table-text pages=1 initial=1 client={Width=1320, Height=820}
+docx-table-text	1	OFF	0.17	9.57	15.76	1	1	73876
+docx-table-text	2	ON	0.1	1.35	7	1	1	73876
+docx-table-text	3	OFF	0.11	9.67	10.41	1	1	73876
+docx-table-text	4	ON	0.09	2.18	2.7	1	1	73876
+# docx-para-tab pages=1 initial=0 client={Width=1320, Height=820}
+docx-para-tab	1	OFF	22.7	41.22	51.67	1	1	74028
+docx-para-tab	2	ON	0.07	9.36	19.91	0	0	74028
+docx-para-tab	3	OFF	0.09	93.61	123.66	1	1	74028
+docx-para-tab	4	ON	0.08	11.34	17.64	0	0	74028
+# docx-para-tab-four pages=1 initial=0 client={Width=1320, Height=820}
+docx-para-tab-four	1	OFF	0.3	18.04	22.81	1	1	74068
+docx-para-tab-four	2	ON	0.07	45.07	55.49	0	0	74068
+docx-para-tab-four	3	OFF	0.11	21.74	28.07	1	1	74068
+docx-para-tab-four	4	ON	0.08	13.09	19.16	0	0	74068
+# docx-para-lf pages=1 initial=0 client={Width=1320, Height=820}
+docx-para-lf	1	OFF	0.09	17.69	25.63	1	1	74396
+docx-para-lf	2	ON	0.08	11.56	27.27	0	0	74396
+docx-para-lf	3	OFF	0.08	3.6	23.76	1	1	74396
+docx-para-lf	4	ON	0.07	9.68	10.21	0	0	74396
+# docx-para-space pages=1 initial=0 client={Width=1320, Height=820}
+docx-para-space	1	OFF	0.1	10.45	17.44	1	1	74440
+docx-para-space	2	ON	0.12	10.6	35.32	0	0	74440
+docx-para-space	3	OFF	0.11	11.4	27.49	1	1	74440
+docx-para-space	4	ON	0.08	3.63	4.07	0	0	74448
+# docx-para-text pages=1 initial=1 client={Width=1320, Height=820}
+docx-para-text	1	OFF	4.38	5.44	5.96	1	1	74504
+docx-para-text	2	ON	0.08	5.31	15.23	1	1	74504
+docx-para-text	3	OFF	0.1	15.88	25.6	1	1	74504
+docx-para-text	4	ON	0.1	0.89	5.69	1	1	74504
+# docx-inline pages=1 initial=0 client={Width=1320, Height=820}
+docx-inline	1	OFF	0.07	24.33	25.22	1	1	80836
+docx-inline	2	ON	0.08	26.82	31.71	0	0	80836
+docx-inline	3	OFF	0.09	6.12	14.22	1	1	80836
+docx-inline	4	ON	0.08	23.7	29.78	0	0	80836
+# failures=0

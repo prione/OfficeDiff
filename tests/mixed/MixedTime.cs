@@ -50,7 +50,7 @@ class Matrix
      }
      for(int n=1;n<=pages;n++) ((IEnumerable)Call(s,"ScanEntries",n,true,none)).Cast<object>().Count();
      t.Stop();
-     if(version=="4.6.8" && changes!=6)throw new Exception("marks "+ext);
+     if(version=="4.6.9" && changes!=6)throw new Exception("marks "+ext);
      Console.WriteLine(String.Join(",",new object[]{version,round,ext,first,t.ElapsedMilliseconds,changes}));
     }
    }

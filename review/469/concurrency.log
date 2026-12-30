@@ -1,0 +1,33 @@
+OK   worker gate released
+OK   queued display keeps its original direction
+OK   completed display task releases both frames and marks on repeated disposal
+OK   next read sees new direction
+OK   one pass returns all cell descriptors, swapped=False
+OK   one pass returns all cell descriptors, swapped=True
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+OK   plain initial sheet skips raster allocation
+Queued scroll requests: 1
+OK   121 rapid scrolls leave only one queued request
+OK   last scroll wins after cancellation
+OK   swap during comparison refresh preserves position and reverses descriptors
+OK   large filter runs asynchronously
+OK   old asynchronous filter cannot publish into replacement
+OK   jump takes ownership of already displayed Excel range
+OK   strict whitespace refresh invalidates prior results
+OK   ignore whitespace restores original results
+OK   comparison toolbar still supports strict whitespace
+OK   picker hides whitespace and centers the file button
+OK   single-file selection does not show comparison options
+OK   new comparison starts with whitespace ignored after a strict comparison
+OK   filtered catalog starts empty
+OK   31 rapid toggles keep filter and last mode
+OK   selection removed after hiding whitespace
+OK   visible marks published before blocked search
+OK   rapid hidden list toggles reuse frames
+OK   latest generation alone publishes hidden scan
+OK   restored loose mode after blocked reader
+OK   page turn reuses visible Word page
+OK   close during scan and scroll then reopen 1
+OK   close during scan and scroll then reopen 2
+OK   close during scan and scroll then reopen 3
+30 passed

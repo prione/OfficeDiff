@@ -1,0 +1,42 @@
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# xlsx pages=2 initial=0 client={Width=1320, Height=820}
+xlsx	1	OFF	228.53	360.01	498.38	2	2	82664
+# changed-pixels xlsx 1 5488
+xlsx	2	ON	13.98	42.5	130.44	0	0	88860
+# changed-pixels xlsx 2 0
+# docx pages=1 initial=0 client={Width=1320, Height=820}
+docx	1	OFF	22.47	40.8	41.92	2	2	88860
+# changed-pixels docx 1 6047
+docx	2	ON	0.11	27.91	39.85	0	0	91896
+# changed-pixels docx 2 0
+# pptx pages=1 initial=0 client={Width=1320, Height=820}
+pptx	1	OFF	0.26	23.23	39.42	2	2	91964
+# changed-pixels pptx 1 26212
+pptx	2	ON	0.08	40.72	52.94	0	0	96220
+# changed-pixels pptx 2 0
+# vsdx pages=1 initial=0 client={Width=1320, Height=820}
+vsdx	1	OFF	0.14	39.33	40.37	1	1	96244
+# changed-pixels vsdx 1 1216
+vsdx	2	ON	0.1	1.58	1.94	0	0	98988
+# changed-pixels vsdx 2 0
+# xls pages=2 initial=0 client={Width=1320, Height=820}
+xls	1	OFF	6.87	18.54	114.03	2	2	102832
+# changed-pixels xls 1 5488
+xls	2	ON	0.18	121.26	242.74	0	0	107912
+# changed-pixels xls 2 0
+# doc pages=1 initial=0 client={Width=1320, Height=820}
+doc	1	OFF	0.12	66.79	78.26	2	2	108132
+# changed-pixels doc 1 6047
+doc	2	ON	0.09	16.08	52.15	0	0	109924
+# changed-pixels doc 2 0
+# ppt pages=1 initial=0 client={Width=1320, Height=820}
+ppt	1	OFF	0.08	28.57	55.69	2	2	109924
+# changed-pixels ppt 1 26212
+ppt	2	ON	0.08	11.25	17.69	0	0	114540
+# changed-pixels ppt 2 0
+# vsd pages=1 initial=0 client={Width=1320, Height=820}
+vsd	1	OFF	0.35	21.67	22.48	1	1	114540
+# changed-pixels vsd 1 1216
+vsd	2	ON	0.12	16.01	27.45	0	0	118032
+# changed-pixels vsd 2 0
+# PASS

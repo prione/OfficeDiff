@@ -54,9 +54,23 @@ namespace OfficeDiff
             book=owner;ignoreSpaces=ignore;
             primary=n;followScroll=false;Selection=null;AddressTarget=null;
         }
+        internal void SelectSpaces(bool ignore)
+        {
+            if (ignoreSpaces==ignore) return;
+            Rectangle dirty=OverlayBounds();
+            ignoreSpaces=ignore;
+            Pair=Pair.SelectMode(ignore);
+            foreach (int n in new List<int>(cache.Keys)) cache[n]=cache[n].SelectMode(ignore);
+            Selection=null;
+            var next=OverlayBounds();
+            if (!next.IsEmpty) dirty=dirty.IsEmpty ? next : Rectangle.Union(dirty,next);
+            if (!dirty.IsEmpty) Invalidate(dirty);
+        }
+
         internal void CloseViewport()
         {
             EmptyCache();
+            ReleaseBackground();
             sheet=null;book=null;AddressTarget=null;
             barAxis=0;dragging=false;Capture=false;Cursor=Cursors.Default;
         }
@@ -75,6 +89,7 @@ namespace OfficeDiff
         void UpdateViewport()
         {
             if (book==null) return;
+            backgroundReady=false;
             Invalidate();
             if (PositionChanged!=null) PositionChanged();
             if (paused || !Visible || Width<2 || Height<2) return;
@@ -117,6 +132,8 @@ namespace OfficeDiff
             {
                 pair=await book.DisplayRange(n,ignoreSpaces,divisor,source.Token);
                 if (source.IsCancellationRequested || IsDisposed) return;
+                // The user can switch modes while this range is in flight.
+                pair=pair.SelectMode(ignoreSpaces);
                 if (n==primary) { Pair.Dispose();Pair=pair; }
                 else cache.Add(n,pair);
                 pair=null;

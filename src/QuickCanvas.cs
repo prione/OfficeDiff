@@ -140,38 +140,56 @@ namespace OfficeDiff
             }
         }
 
-        RectangleF PictureBounds(RectangleF area,out RectangleF visible)
+        RectangleF PictureBounds(RectangleF area,out RectangleF visible,RectangleF? aligned)
         {
             visible=new RectangleF(area.X*scale,area.Y*scale,area.Width*scale,area.Height*scale);
             int index=frame.Pictures.Count;
             frame.Pictures.Add(visible);
+            if (aligned.HasValue)
+            {
+                var r=aligned.Value;
+                return new RectangleF(r.X*scale,r.Y*scale,r.Width*scale,r.Height*scale);
+            }
             return reference!=null && index<reference.Pictures.Count &&
                 Near(visible,reference.Pictures[index]) ? reference.Pictures[index] : visible;
         }
 
-        internal void PlacePicture(Package owner,Package.PictureSource source,RectangleF area)
+        internal void PlacePicture(Package owner,Package.PictureSource source,RectangleF area,RectangleF? aligned=null)
         {
             if (frame.PendingPictures==null)
             {
                 if (painter==null) painter=new Package.PicturePainter();
-                painter.Paint(owner,source,image=>Picture(image,area));
+                painter.Paint(owner,source,image=>Picture(image,area,aligned));
                 return;
             }
             RectangleF visible;
-            frame.PendingPictures.Add(source,PictureBounds(area,out visible));
+            frame.PendingPictures.Add(source,PictureBounds(area,out visible,aligned));
         }
 
-        public void Picture(Image image, RectangleF area)
+        public void Picture(Image image, RectangleF area,RectangleF? aligned=null)
         {
             RectangleF visible;
-            var comparison=PictureBounds(area,out visible);
+            var comparison=PictureBounds(area,out visible,aligned);
             art.DrawImage(image,comparison);
             text.DrawImage(image,visible);
         }
 
         public float Run(string value,float x,float y,float right,float size,bool bold,Color color,bool track = true,int skipStart=0,int skipEnd=0,int[] exact=null,int[] loose=null)
         {
-            if (String.IsNullOrEmpty(value) || x >= right || y >= Height) return 0;
+            if (String.IsNullOrEmpty(value) || y >= Height) return 0;
+            // Controls retain one logical glyph even when the text renderer
+            // collapses their bounds or draws no ink for them.
+            if (value=="\t" || value=="\n")
+            {
+                float advance=size*(value=="\t" ? 2.24f : .56f);
+                if (track && skipStart==0 && skipEnd==0)
+                    frame.Letters.Add(new Glyph { Code=value[0],Color=color.ToArgb() & 0xffffff,
+                        Exact=exact==null ? 0 : exact[0], Loose=loose==null ? 0 : loose[0],
+                        Area=new RectangleF(Math.Max(0,Math.Min(x,right-advance))/Width,y/Height,
+                            advance/Width,size*1.3f/Height) });
+                return advance;
+            }
+            if (x>=right) return 0;
             lock (Style.CanvasGate) return DrawRun(value,x,y,right,size,bold,color,track,skipStart,skipEnd,exact,loose);
         }
 

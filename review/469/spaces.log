@@ -1,0 +1,64 @@
+OK   semantic whitespace =SUM(Sales[Unit Price])
+OK   semantic whitespace =SUM(Tax Rate)
+OK   semantic whitespace =SUM(A1:B4 B3:C5)
+OK   semantic whitespace =SUM(Sales[[#Data],[Unit Price]])
+OK   semantic whitespace =SUM(A1:B4 '見積 1'!A1)
+OK   semantic whitespace ='O''Brien 1'!B3
+OK   semantic whitespace ="A"" B"
+OK   semantic whitespace =SUM([Plan A.xlsx]Costs!B2)
+OK   semantic whitespace =SUM(受注 一覧)
+OK   semantic whitespace =SUM(OFFSET(A1,0,0) B2)
+OK   semantic whitespace =SUM(売上[単価　税込])
+OK   semantic whitespace =SUM(T['#Ref Name])
+OK   semantic whitespace =SUM(T[Part'] Code])
+OK   formula operator padding
+OK   intersection canonical separator
+OK   reflow before seal reversed=False ignore=True count=0
+OK   reflow before seal reversed=False ignore=False count=1
+OK   reflow before seal reversed=True ignore=True count=0
+OK   reflow before seal reversed=True ignore=False count=1
+OK   replaced seal and reflow reversed=False ignore=True count=1
+OK   replaced seal and reflow reversed=False ignore=False count=2
+OK   replaced seal and reflow reversed=True ignore=True count=1
+OK   replaced seal and reflow reversed=True ignore=False count=2
+OK   resized inline seal reversed=False ignore=True count=2
+OK   resized inline seal reversed=False ignore=False count=3
+OK   resized inline seal reversed=True ignore=True count=2
+OK   resized inline seal reversed=True ignore=False count=3
+OK   explicit anchor move survives spacing reversed=False ignore=True count=2
+OK   explicit anchor move survives spacing reversed=False ignore=False count=3
+OK   explicit anchor move survives spacing reversed=True ignore=True count=2
+OK   explicit anchor move survives spacing reversed=True ignore=False count=3
+OK   invoice text plus ink reversed=False ignore=True count=1
+OK   invoice text plus ink reversed=False ignore=False count=2
+OK   invoice text plus ink reversed=True ignore=True count=1
+OK   invoice text plus ink reversed=True ignore=False count=2
+OK   structured reference with stale cached value reversed=False ignore=True count=1
+OK   structured reference with stale cached value reversed=False ignore=False count=1
+OK   structured reference with stale cached value reversed=True ignore=True count=1
+OK   structured reference with stale cached value reversed=True ignore=False count=1
+OK   request tab table=False reversed=False ignore=True count=0
+OK   request tab table=False reversed=False ignore=False count=1
+OK   request tab table=False reversed=True ignore=True count=0
+OK   request tab table=False reversed=True ignore=False count=1
+OK   request tab table=True reversed=False ignore=True count=0
+OK   request tab table=True reversed=False ignore=False count=1
+OK   request tab table=True reversed=True ignore=True count=0
+OK   request tab table=True reversed=True ignore=False count=1
+OK   request br table=False reversed=False ignore=True count=0
+OK   request br table=False reversed=False ignore=False count=1
+OK   request br table=False reversed=True ignore=True count=0
+OK   request br table=False reversed=True ignore=False count=1
+OK   request br table=True reversed=False ignore=True count=0
+OK   request br table=True reversed=False ignore=False count=1
+OK   request br table=True reversed=True ignore=True count=0
+OK   request br table=True reversed=True ignore=False count=1
+OK   request cr table=False reversed=False ignore=True count=0
+OK   request cr table=False reversed=False ignore=False count=1
+OK   request cr table=False reversed=True ignore=True count=0
+OK   request cr table=False reversed=True ignore=False count=1
+OK   request cr table=True reversed=False ignore=True count=0
+OK   request cr table=True reversed=False ignore=False count=1
+OK   request cr table=True reversed=True ignore=True count=0
+OK   request cr table=True reversed=True ignore=False count=1
+63 passed

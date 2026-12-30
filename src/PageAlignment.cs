@@ -128,6 +128,30 @@ namespace OfficeDiff
             return n==0 ? 0 : (i+j)*100/n;
         }
 
+        // Align only auto-positioned pictures at the same logical text
+        // offset. The presentation surface keeps its actual coordinates.
+        static void AlignInlinePictures(WordCursor a,WordCursor b,XElement left,XElement right)
+        {
+            if (a.Inline.Count==0 || a.Inline.Count!=b.Inline.Count ||
+                !XNode.DeepEquals(Child(left,"pPr"),Child(right,"pPr"))) return;
+            int x=0,y=0;
+            bool shifted=false;
+            for (int i=0;i<a.Inline.Count;i++)
+            {
+                var u=a.Inline[i];var v=b.Inline[i];
+                if (u.Page!=v.Page || u.Rect.Size!=v.Rect.Size) return;
+                var before=String.Concat(a.Text.Skip(x).Take(u.Prefix-x).Select(t=>t.Text));
+                var after=String.Concat(b.Text.Skip(y).Take(v.Prefix-y).Select(t=>t.Text));
+                if (before!=after)
+                {
+                    if (Diff.WithoutSpaces(before)!=Diff.WithoutSpaces(after)) return;
+                    shifted=true;
+                }
+                if (shifted) v.CompareAt=u.Rect;
+                x=u.Prefix;y=v.Prefix;
+            }
+        }
+
         internal void PairWord(Package other,CancellationToken token)
         {
             var x=WordKeys();var y=other.WordKeys();
@@ -160,6 +184,7 @@ namespace OfficeDiff
                 {
                     if (!left.MoveNext() || !right.MoveNext()) throw new InvalidOperationException();
                     var a=left.Current;var b=right.Current;
+                    AlignInlinePictures(a,b,first[i],second[i]);
                     oldText.AddRange(a.Text);newText.AddRange(b.Text);
                     // A split or joined paragraph has a gap next to a modified
                     // block. Compare its complete text across both paragraphs.

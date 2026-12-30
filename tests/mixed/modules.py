@@ -5,7 +5,7 @@ categories=[
  ('起動とファイル選択','Program Files OfficeFormats','ProductTests, ReviewTests, desktop.py'),
  ('編集と監視','OfficeEditor EditRefresh','EditTests, ProductTests, Lifecycle'),
  ('画面とナビゲーション','MainWindow PageView Controls ChangeList Spread SheetControls ViewportInput','ViewportTests, ReviewTests, desktop.py'),
- ('表示領域','PageViewport SheetViewport SheetPainting ViewportCache SheetLayout','ViewportTests, ConcurrencyTests, Huge'),
+ ('表示領域','PageViewport SheetViewport SheetPainting ViewportCache ViewportPainting SheetLayout','ViewportTests, ConcurrencyTests, Huge'),
  ('表示とバックグラウンド処理','RenderSession DisplayRange Prefetch ComparisonScan SheetSearch','BackgroundTests, StageTests, ConcurrencyTests'),
  ('一覧と保存領域','DifferenceStore Entries','EntryTests, ReviewTests, BackgroundTests'),
  ('共通の読取と色','Package QuickPage OfficeColors','ProductTests, FaultProbe, Matrix'),

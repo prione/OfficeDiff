@@ -29,7 +29,7 @@ namespace OfficeDiff
                         {
                             var dest=new Rectangle(origin+x*TileW-ScrollOffset.X,Header+y*TileH-ScrollOffset.Y,TileW,TileH);
                             int n=sheet.Number(x*Package.Columns,y*Package.Rows);
-                            PaintRange(g,i,n,dest);
+                            PaintRange(g,i,n,dest,body);
                         }
                     if (AddressTarget.HasValue)
                     {
@@ -80,7 +80,7 @@ namespace OfficeDiff
             }
         }
 
-        void PaintRange(Graphics g,int i,int n,Rectangle dest)
+        void PaintRange(Graphics g,int i,int n,Rectangle dest,Rectangle body)
         {
             var pair=VisiblePair(n);
             var frame=pair==null ? null : i==0 ? pair.Left : pair.Right;
@@ -109,8 +109,7 @@ namespace OfficeDiff
                 frame.Pictures.Count==0 && !Array.Exists(frame.Cells,c=>c!=null && c.Picture!=null)))
                 PaintCells(g,frame.Cells,dest);
             else g.DrawImage(frame.Page,page);
-            if (Highlight && pair.Changed)
-                PaintMarks(g,page,i,pair,frame,Selection!=null && Selection.Page==n ? Selection : null);
+            RegisterOverlay(i,n,page,Rectangle.Intersect(body,dest));
             g.Restore(state);
         }
     }

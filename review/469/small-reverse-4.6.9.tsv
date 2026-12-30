@@ -1,0 +1,74 @@
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# vsd pages=1 initial=0 client={Width=1320, Height=820}
+vsd	1	OFF	36.36	47.37	63.39	1	1	69792
+vsd	2	ON	0.12	10	13.08	0	0	69932
+vsd	3	OFF	0.23	8.3	9.65	1	1	69948
+vsd	4	ON	0.09	4.66	5.3	0	0	69960
+vsd	5	OFF	0.12	3.59	9.67	1	1	69972
+vsd	6	ON	0.11	8.06	8.61	0	0	69988
+vsd	7	OFF	0.16	2.21	2.76	1	1	70000
+vsd	8	ON	0.15	5.9	6.54	0	0	70012
+# ppt pages=1 initial=0 client={Width=1320, Height=820}
+ppt	1	OFF	7.58	10.67	16.82	2	2	84776
+ppt	2	ON	0.09	6.71	11.87	0	0	84776
+ppt	3	OFF	0.12	5.77	9.06	2	2	84776
+ppt	4	ON	0.09	2.66	6.67	0	0	84776
+ppt	5	OFF	0.12	5.33	6.4	2	2	84776
+ppt	6	ON	0.1	4.73	8.44	0	0	84776
+ppt	7	OFF	1.74	7.32	10.88	2	2	84776
+ppt	8	ON	0.09	8.2	9.8	0	0	84776
+# doc pages=1 initial=0 client={Width=1320, Height=820}
+doc	1	OFF	13.52	25.37	27.81	2	2	89788
+doc	2	ON	0.11	5.37	6.3	0	0	89788
+doc	3	OFF	0.11	5.37	9.54	2	2	89788
+doc	4	ON	0.09	5.34	8.52	0	0	89788
+doc	5	OFF	0.13	2.27	3.89	2	2	89788
+doc	6	ON	0.09	5.05	7.01	0	0	89788
+doc	7	OFF	2.14	5.76	12.28	2	2	89788
+doc	8	ON	0.13	2.55	3.55	0	0	89788
+# xls pages=2 initial=0 client={Width=1320, Height=820}
+xls	1	OFF	12.66	17.12	60.71	2	2	94756
+xls	2	ON	0.83	7.93	42.99	0	0	94756
+xls	3	OFF	0.44	6.95	49.91	2	2	94756
+xls	4	ON	0.14	4.21	50.84	0	0	94756
+xls	5	OFF	0.18	2.65	50.58	2	2	94756
+xls	6	ON	0.14	4.21	57.73	0	0	94756
+xls	7	OFF	0.16	5.17	49.97	2	2	94756
+xls	8	ON	0.13	4.48	42.72	0	0	94756
+# vsdx pages=1 initial=0 client={Width=1320, Height=820}
+vsdx	1	OFF	0.11	1.91	2.49	1	1	94344
+vsdx	2	ON	0.09	6.14	9.89	0	0	94344
+vsdx	3	OFF	0.18	2.44	5.68	1	1	94344
+vsdx	4	ON	0.09	3.62	6.4	0	0	94344
+vsdx	5	OFF	0.12	8.69	9.61	1	1	94344
+vsdx	6	ON	0.31	4.42	7.72	0	0	94344
+vsdx	7	OFF	0.15	4.5	8.63	1	1	94344
+vsdx	8	ON	0.4	4.43	8.74	0	0	94344
+# pptx pages=1 initial=0 client={Width=1320, Height=820}
+pptx	1	OFF	0.15	2.05	5.3	2	2	94344
+pptx	2	ON	0.11	2.28	4.09	0	0	94344
+pptx	3	OFF	0.13	5.85	12.65	2	2	94344
+pptx	4	ON	0.3	11.35	16.09	0	0	94344
+pptx	5	OFF	0.51	6.73	12.46	2	2	94344
+pptx	6	ON	0.11	2.13	4.91	0	0	94344
+pptx	7	OFF	0.12	7.91	10.73	2	2	94344
+pptx	8	ON	0.15	4.96	7.79	0	0	94344
+# docx pages=1 initial=0 client={Width=1320, Height=820}
+docx	1	OFF	0.11	4.35	9.09	2	2	94564
+docx	2	ON	0.13	5.07	6.24	0	0	94564
+docx	3	OFF	0.11	4.83	8.01	2	2	94564
+docx	4	ON	0.12	4.36	8.17	0	0	94564
+docx	5	OFF	0.18	5.38	6.63	2	2	94564
+docx	6	ON	0.09	3.67	5.88	0	0	94564
+docx	7	OFF	0.14	2.54	5.04	2	2	94564
+docx	8	ON	0.09	6.32	9.87	0	0	94564
+# xlsx pages=2 initial=0 client={Width=1320, Height=820}
+xlsx	1	OFF	0.15	5.08	48.02	2	2	95096
+xlsx	2	ON	1.45	8.07	48.35	0	0	95096
+xlsx	3	OFF	0.21	5.37	59.69	2	2	95096
+xlsx	4	ON	0.2	4.39	48.75	0	0	95096
+xlsx	5	OFF	0.19	1.85	43.94	2	2	95096
+xlsx	6	ON	0.12	6.63	46.25	0	0	95096
+xlsx	7	OFF	0.15	4.45	49.12	2	2	95096
+xlsx	8	ON	0.37	6.02	43.37	0	0	95096
+# PASS

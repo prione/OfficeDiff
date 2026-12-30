@@ -3,7 +3,7 @@ from PIL import ImageGrab
 import ctypes as c, os, time, sys, subprocess
 from pathlib import Path
 from hashlib import sha256
-version=sys.argv[1] if len(sys.argv)>1 else '4.6.8'
+version=sys.argv[1] if len(sys.argv)>1 else '4.6.9'
 exe=Path('run')/('OfficeDiff-'+version+'-Windows-x64.exe')
 print('exe',sha256(exe.read_bytes()).hexdigest(), flush=True)
 x=c.CDLL('libX11.so.6'); xt=c.CDLL('libXtst.so.6')

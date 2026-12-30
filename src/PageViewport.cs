@@ -122,8 +122,7 @@ namespace OfficeDiff
                         page.Offset(left-ScrollOffset.X,-ScrollOffset.Y);
                         g.FillRectangle(shadow,page.X+1,page.Y+D(3),page.Width,page.Height);
                         g.DrawImage(frame.Page,page);
-                        if (Highlight && pair.Changed)
-                            PaintMarks(g,page,i,pair,frame,Selection!=null && Selection.Page==n ? Selection : null);
+                        RegisterOverlay(i,n,page,clip);
                     }
                     g.Restore(state);
                 }

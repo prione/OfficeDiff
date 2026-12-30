@@ -247,6 +247,8 @@ namespace OfficeDiff
                 if (Array.IndexOf(args,"--review")>=0) { TestReview();return; }
                 if (Array.IndexOf(args,"--edit")>=0) { TestEdit();return; }
                 if (Array.IndexOf(args,"--product")>=0) { TestProduct();Console.WriteLine(passed+" passed");return; }
+                TestSpaceModes();
+                if (Array.IndexOf(args,"--spaces")>=0) { Console.WriteLine(passed+" passed");return; }
                 TestComplex();
                 if (Array.IndexOf(args,"--complex")>=0) return;
                 TestTables();

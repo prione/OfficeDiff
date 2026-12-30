@@ -1,0 +1,12 @@
+PASS 63 shipping source files assigned once in 14 groups
+PASS Office process launch OfficeEditor
+PASS Registry access OfficeEditor
+PASS Temporary file name SheetRows
+PASS File system watcher EditRefresh
+PASS Render worker RenderSession
+PASS Editor program list OfficeFormats
+PASS Shared overlay indexing PageDiff
+PASS References only used by tests
+PASS No network clients
+PASS No registry writes
+PASS No writes to original documents

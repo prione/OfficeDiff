@@ -107,18 +107,18 @@ namespace OfficeDiff
                 CultureInfo.InvariantCulture,out rgb) ? Color.FromArgb(rgb | unchecked((int)0xff000000)) : fallback;
         }
 
-        void QuickImage(QuickCanvas canvas,string part,XElement node,RectangleF rect)
+        void QuickImage(QuickCanvas canvas,string part,XElement node,RectangleF rect,RectangleF? aligned=null)
         {
             string id = Attr(Find(node,"blip"),"embed") ?? Attr(Find(node,"imageData") ?? Find(node,"imagedata"),"id");
             if (id == null || rect.Width <= 0 || rect.Height <= 0) return;
-            ImageAt(canvas,Resolve(part,id),rect);
+            ImageAt(canvas,Resolve(part,id),rect,aligned);
         }
 
-        void ImageAt(QuickCanvas canvas,string target, RectangleF rect)
+        void ImageAt(QuickCanvas canvas,string target, RectangleF rect,RectangleF? aligned=null)
         {
             stop.ThrowIfCancellationRequested();
             if (--pictureBudget < 0) throw new InvalidDataException("画像の多いページです。");
-            canvas.PlacePicture(this,Source(target,null,true),rect);
+            canvas.PlacePicture(this,Source(target,null,true),rect,aligned);
         }
 
         void DrawBitmap(QuickCanvas canvas,byte[] bytes,RectangleF rect)

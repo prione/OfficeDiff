@@ -1,0 +1,20 @@
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# dense pages=15625 initial=2 client={Width=1320, Height=820}
+dense	1	OFF	6.12	18.42	368.17	3	3	81652
+dense	2	ON	0.12	5.07	51.84	2	2	81672
+dense	3	OFF	0.26	1.19	52.51	3	3	81708
+dense	4	ON	0.13	2.29	53.5	2	2	81708
+dense	5	OFF	2.47	7.82	60.69	3	3	81740
+dense	6	ON	1.45	28.69	82.87	2	2	81740
+dense	7	OFF	0.24	8.96	50.91	3	3	81772
+dense	8	ON	0.13	7.01	56.74	2	2	81772
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	0.19	15.24	57.75	3	3	85788
+base	2	ON	0.14	10.96	56.65	2	2	85788
+base	3	OFF	1.41	10.83	62.19	3	3	85788
+base	4	ON	0.13	11	53.87	2	2	85788
+base	5	OFF	0.8	6.57	70.44	3	3	85788
+base	6	ON	0.13	9.17	50.34	2	2	85788
+base	7	OFF	0.75	10.68	165.82	3	3	85788
+base	8	ON	0.14	12.69	61.03	2	2	85808
+# PASS

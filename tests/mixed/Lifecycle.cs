@@ -80,6 +80,12 @@ class Gui
     {
         await Wait(Stopwatch.StartNew(),true);
         Verify(Changes()==0 && Get("saveTimer")==null,"initial state");
+        Verify((bool)Get("Active",Get("spaces")),"new comparison resets to default");
+        if (round<=8 || round>16) {
+            ((Button)Get("spaces")).PerformClick();
+            await Wait(Stopwatch.StartNew(),true);
+        }
+        bool savedMode=(bool)Get("Active",Get("spaces"));
         Track();
         var controls=(Control[])Get("edit");
         Verify(controls[0].Enabled==(!svn || round>1) && controls[1].Enabled, "local / SVN access");
@@ -105,7 +111,15 @@ class Gui
         Verify(calls==1 && Changes()==1,"refresh count "+Changes());
         Verify((float)Get("Zoom",view)==3 && (int)Get("current")==page && expected==(Point)Get("ScrollOffset",view),"zoom/page/scroll");
         Verify((int)Get("through")== (int)Get("pages") && !(bool)Get("scanFailed"),"scan incomplete");
+        Verify((bool)Get("Active",Get("spaces"))==savedMode,"mode survives save");
         Track();
+        var frame=Get("Left",Get("Pair",view));
+        for (int k=0;k<9;k++) ((Button)Get("spaces")).PerformClick();
+        await Wait(Stopwatch.StartNew(),true);
+        Verify((bool)Get("Active",Get("spaces"))!=savedMode && Changes()==1 &&
+            Object.ReferenceEquals(frame,Get("Left",Get("Pair",view))) &&
+            expected==(Point)Get("ScrollOffset",view),"latest mode after save");
+        frame=null;
         Call("Home");
         Verify(Get("saveTimer")==null && Get("session")==null && Get("scan")==null && Changes()==0,"uncleared state");
         await Task.Delay(130);
@@ -148,7 +162,7 @@ class Gui
     [STAThread]static void Main(string[] argv)
     {
         mode=argv[0];
-        version=argv.Length>1 ? argv[1] : "4.6.8";
+        version=argv.Length>1 ? argv[1] : "4.6.9";
         cycles=argv.Length>2 ? Int32.Parse(argv[2]) : 24;
         if(cycles<1) throw new ArgumentOutOfRangeException("cycles");
         Console.WriteLine("version="+version+" mode="+mode+" cycles="+cycles);

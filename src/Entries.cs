@@ -66,6 +66,8 @@ namespace OfficeDiff
                 {
                     char c=text[i];
                     if (Char.IsSurrogatePair(text,i)) safe.Append(c).Append(text[++i]);
+                    else if (c=='\t') safe.Append("⇥");
+                    else if (c=='\n' || c=='\r') safe.Append("↵");
                     else if (!Char.IsSurrogate(c) && !Char.IsControl(c)) safe.Append(c);
                     else safe.Append(' ');
                 }

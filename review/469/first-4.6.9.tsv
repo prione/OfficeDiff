@@ -1,0 +1,48 @@
+# fresh process 1
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	13.74	21.3	68.54	3	3	65640
+base	2	ON	0.15	1.14	50.94	2	2	65764
+# PASS
+# fresh process 2
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	14.98	42.52	98.32	3	3	66852
+base	2	ON	0.12	12.67	295.96	2	2	66992
+# PASS
+# fresh process 3
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	14.5	23.5	64.6	3	3	66204
+base	2	ON	0.2	3.55	55.52	2	2	66336
+# PASS
+# fresh process 4
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	7.98	15.89	54.31	3	3	66212
+base	2	ON	0.17	3.08	65.65	2	2	66344
+# PASS
+# fresh process 5
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	11.53	37.81	65.58	3	3	65908
+base	2	ON	0.14	1.36	52.12	2	2	66036
+# PASS
+# fresh process 6
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	13.85	46.1	77.77	3	3	65868
+base	2	ON	0.12	5.98	61.72	2	2	66096
+# PASS
+# fresh process 7
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	11.47	34.22	65.28	3	3	64988
+base	2	ON	0.29	12.62	66.5	2	2	65196
+# PASS
+# fresh process 8
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# base pages=100 initial=2 client={Width=1320, Height=820}
+base	1	OFF	15.19	34.13	68.45	3	3	66156
+base	2	ON	0.22	2.22	52.25	2	2	66336
+# PASS

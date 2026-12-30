@@ -1,0 +1,27 @@
+version=4.6.9 mode=local cycles=16
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,local,1,.xlsx,68768,10,6
+opens=2 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,2,.docx,82356,10,6
+opens=4 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,3,.pptx,86868,10,6
+opens=6 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,4,.vsdx,93708,10,6
+opens=8 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,5,.xls,101368,11,6
+PASS,local,6,.doc,105140,11,6
+PASS,local,7,.ppt,114040,11,6
+PASS,local,8,.vsd,115320,11,6
+opens=16 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,9,.xlsx,104632,11,6
+PASS,local,10,.docx,104752,11,6
+PASS,local,11,.pptx,105404,11,6
+PASS,local,12,.vsdx,109248,12,6
+opens=24 sessions=[] pairs=[] frames=[] documents=[]
+PASS,local,13,.xls,110656,12,6
+PASS,local,14,.doc,110896,12,6
+PASS,local,15,.ppt,116328,12,6
+PASS,local,16,.vsd,121176,12,6
+opens=32 sessions=[] pairs=[] frames=[] documents=[]
+opens=32 sessions=[] pairs=[] frames=[] documents=[]
+PASS idle after 16 cycles

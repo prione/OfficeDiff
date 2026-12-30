@@ -139,6 +139,7 @@ namespace OfficeDiff
             AcceptFiles(new[]{excel[1]},1);await ViewReady();
             test(spaces.Visible && spaces.Active && list.Rows.Total==3,
                 "new comparison starts with whitespace ignored after a strict comparison");
+            await RapidModes(test);
             AcceptFiles(word,-1);await ViewReady();
             spread.ScrollToPosition(new Point(0,spread.PageStep-spread.Height/2-30),true);
             await ViewReady();

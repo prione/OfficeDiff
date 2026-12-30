@@ -77,13 +77,27 @@ namespace OfficeDiff
                     {
                         var prop=Child(r,"rPr");
                         float pt=word ? Number(Child(prop,"sz"),"val",20)/2 : Number(prop,"sz",1200)/100;
-                        var run=new FlowRun { Text=String.Concat(r.Elements().Where(e=>e.Name.LocalName=="t").Select(e=>e.Value)),
+                        var run=new FlowRun { Text=String.Concat(r.Elements().Select(e=>
+                            e.Name.LocalName=="t" ? e.Value : e.Name.LocalName=="tab" ? "\t" :
+                            e.Name.LocalName=="br" || e.Name.LocalName=="cr" ? "\n" : "")),
                             Size=Math.Min(18,Math.Max(4,pt)),Bold=word ? Bold(prop) : On(prop,"b"),
                             Ink=word ? WordInk(Child(prop,"color"),Color.Black) : SlideInk(prop,defaults) };
                         if (run.Text.Length>0)
                         {
                             node.Runs.Add(run);
-                            if (top<rect.Bottom) pos+=canvas.Run(run.Text,pos,top,rect.Right-2,run.Size,run.Bold,run.Ink,true,Int32.MaxValue);
+                            int first=0;
+                            for (int k=0;k<=run.Text.Length && top<rect.Bottom;k++)
+                            {
+                                if (k<run.Text.Length && run.Text[k]!='\t' && run.Text[k]!='\n') continue;
+                                if (k>first) pos+=canvas.Run(run.Text.Substring(first,k-first),pos,top,rect.Right-2,
+                                    run.Size,run.Bold,run.Ink,true,Int32.MaxValue);
+                                if (k<run.Text.Length)
+                                {
+                                    if (run.Text[k]=='\n') { top+=14;pos=x+3; }
+                                    else pos+=run.Size*2.24f;
+                                }
+                                first=k+1;
+                            }
                         }
                         if (word && (Find(r,"drawing")!=null || Find(r,"pict")!=null)) QuickImage(canvas,WordBody,r,rect);
                     }

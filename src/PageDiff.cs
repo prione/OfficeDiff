@@ -168,7 +168,45 @@ namespace OfficeDiff
             After.PlainCount=After.Groups.Select(g=>g.Count).ToArray();
         }
 
-        public void Compare(bool ignore)
+        // Only ranges delivered to a viewport need two sets of marks.
+        // The inactive set never owns page frames, image buffers or a session.
+        PagePair alternate;
+        bool ignoresSpaces;
+
+        internal PagePair PrepareModes(bool ignore,bool provisional)
+        {
+            ignoresSpaces=ignore;
+            var next=new PagePair { Left=Left,Right=Right,ignoresSpaces=!ignore };
+            if (provisional || Left==null || Right==null)
+            {
+                next.Before=Before;next.After=After;
+            }
+            else next.Compare(!ignore,this);
+            next.Left=next.Right=null;
+            alternate=next;
+            return this;
+        }
+
+        internal PagePair SelectMode(bool ignore)
+        {
+            if (ignore==ignoresSpaces) return this;
+            var next=alternate;
+            next.Left=Left;next.Right=Right;
+            Left=Right=null;
+            next.alternate=this;
+            alternate=null;
+            return next;
+        }
+
+        static void CopyPixels(Marks source,Marks target)
+        {
+            // Flow graphics follow the plain pixel marks and are regenerated
+            // with the other structural edits so their indices remain valid.
+            int count=source.PlainCount==null ? source.Graphics.Count : source.PlainCount[3];
+            for (int i=0;i<count;i++) target.Graphics.Add(source.Graphics[i]);
+        }
+
+        public void Compare(bool ignore,PagePair rendered=null)
         {
             FlowEdits=null;
             Before = new Marks();
@@ -182,6 +220,19 @@ namespace OfficeDiff
             CompareText(Collect(Left,Before,ignore),Collect(Right,After,ignore));
             if (Left.Cells != null && Right.Cells != null)
                 CompareCells(Left.Cells,Right.Cells,ignore,Before,After);
+            if (rendered==null) CompareImages();
+            else
+            {
+                CopyPixels(rendered.Before,Before);
+                CopyPixels(rendered.After,After);
+            }
+            if (Left.Cells!=null && Right.Cells!=null) Package.CompareStructure(Left.Tile,Right.Tile,this);
+            if (Left.Tile!=null && Right.Tile!=null)
+                Package.CompareFlow(Left.Tile,Right.Tile,ignore,this);
+        }
+
+        void CompareImages()
+        {
             bool pixels=Left.LayerSize!=Right.LayerSize || !Left.Vectors.SequenceEqual(Right.Vectors);
             if (!pixels && (Left.Pictures.Count!=0 || Right.Pictures.Count!=0))
                 pixels=Left.PendingPictures==null || Right.PendingPictures==null ||
@@ -192,9 +243,6 @@ namespace OfficeDiff
                 Right.PaintPending();
                 CompareGraphics(Left.GraphicsLayer,Right.GraphicsLayer);
             }
-            if (Left.Cells!=null && Right.Cells!=null) Package.CompareStructure(Left.Tile,Right.Tile,this);
-            if (Left.Tile!=null && Right.Tile!=null)
-                Package.CompareFlow(Left.Tile,Right.Tile,ignore,this);
         }
 
         // Used by both the interactive view and the paint-free search.
@@ -210,7 +258,9 @@ namespace OfficeDiff
                 string oldValue=x==null ? "" : x.Key(ignore);
                 string newValue=y==null ? "" : y.Key(ignore);
                 bool text=oldValue!=newValue || (x!=null && x.Formula!=null)!=(y!=null && y.Formula!=null);
-                bool color=!text && oldValue.Length>0 && x.Color.ToArgb()!=y.Color.ToArgb();
+                // A spacing edit must not mask a simultaneous ink change in strict mode.
+                bool color=oldValue.Length>0 && newValue.Length>0 && x.Color.ToArgb()!=y.Color.ToArgb() &&
+                    (!text || (!ignore && x.Key(true)==y.Key(true)));
                 bool format=!(x==null ? CellLook.Default : x.Look).SameSurface(y==null ? CellLook.Default : y.Look);
                 if (!text && !color && !format) continue;
                 if (before==null) return true;
@@ -351,7 +401,7 @@ namespace OfficeDiff
             var left=Left;
             var right=Right;
             Left=Right=null;
-            Before=After=null;
+            Before=After=null;alternate=null;
             FlowEdits=null;
             try { if (left!=null) left.Dispose(); }
             finally { if (right!=null) right.Dispose(); }

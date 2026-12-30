@@ -23,6 +23,8 @@ namespace OfficeDiff
             public bool Behind;
             public XElement Row;
             public RectangleF Rect;
+            public RectangleF? CompareAt;
+            public int Page,Prefix;
         }
 
         // A hyperlink or tracked insertion wraps runs. A nested textbox
@@ -41,7 +43,7 @@ namespace OfficeDiff
             return b != null && val != "0" && val != "false" && val != "off";
         }
 
-        void WordPicture(QuickCanvas canvas,Tile art,XElement drawing,RectangleF box)
+        void WordPicture(QuickCanvas canvas,Tile art,XElement drawing,RectangleF box,RectangleF? compareAt)
         {
             var wsp=Find(drawing,"wsp");
             if (wsp!=null && Child(wsp,"spPr")!=null)
@@ -53,7 +55,7 @@ namespace OfficeDiff
             }
             var ids=Find(drawing,"relIds");
             var custom=Find(drawing,"custGeom");
-            if (ids==null && (custom==null || Find(drawing,"pic")!=null)) { QuickImage(canvas,WordBody,drawing,box); return; }
+            if (ids==null && (custom==null || Find(drawing,"pic")!=null)) { QuickImage(canvas,WordBody,drawing,box,compareAt); return; }
             var extent=Find(drawing,"extent");
             float w=Emu(extent,"cx"),h=Emu(extent,"cy");
             if (w<=0 || h<=0) return;
@@ -97,6 +99,7 @@ namespace OfficeDiff
             public float Top,Y;
             public Action Finish;
             public readonly List<Line> Text=new List<Line>();
+            public readonly List<Line> Inline=new List<Line>();
         }
 
         IEnumerable<WordCursor> WordSteps(Package other,int count)
@@ -123,7 +126,7 @@ namespace OfficeDiff
                             stop.ThrowIfCancellationRequested();
                             if (line.Shape!=null) DrawPageArt(canvas,art,WordBody,line.Shape,Transform2D.ScaleAt(0,0));
                             else if (line.Row != null) TableRow(canvas,art,line.Row,line.Rect);
-                            else if (line.Picture != null) WordPicture(canvas,art,line.Picture,line.Rect);
+                            else if (line.Picture != null) WordPicture(canvas,art,line.Picture,line.Rect,line.CompareAt);
                             else if (line.Text!=null) canvas.Run(line.Text,line.X,line.Y,right,line.Size,line.Bold,line.Color,
                                 standalone || line.Fallback || line.Exact!=null || line.Loose!=null,
                                 line.SkipStart,line.SkipEnd,line.Exact,line.Loose);
@@ -143,7 +146,7 @@ namespace OfficeDiff
             for (int block=0;block<count;block++)
             {
                 stop.ThrowIfCancellationRequested();
-                cursor.Text.Clear();
+                cursor.Text.Clear();cursor.Inline.Clear();
                 float y=cursor.Y;
                 gap=wordBlocks[block]==null;
                 var p=gap ? other.wordBlocks[block] : wordBlocks[block];
@@ -177,7 +180,11 @@ namespace OfficeDiff
                         if (tag == "br" || tag == "cr")
                         {
                             if (Attr(part,"type") == "page") { finish(); y = top; ended = true; }
-                            else y += Math.Max(14,lineHeight);
+                            else
+                            {
+                                add(new Line { X=x,Y=y,Size=pt,Text="\n",Color=ink });
+                                y += Math.Max(14,lineHeight);
+                            }
                             x = left; lineHeight = 0;
                         }
                         else if (tag == "drawing" || tag == "pict")
@@ -203,12 +210,16 @@ namespace OfficeDiff
                             iw *= factor; ih *= factor;
                             if (x+iw > right) { x = left; y += lineHeight; lineHeight = 0; }
                             if (y+ih > bottom && lines.Count != 0) { finish(); y = top; x = left; }
-                            add(new Line { Picture = part, Rect = new RectangleF(x,y,iw,ih) });
+                            var inline=new Line { Picture=part,Rect=new RectangleF(x,y,iw,ih),
+                                Page=views.Count,Prefix=cursor.Text.Count };
+                            if (!gap && Find(part,"inline")!=null && Find(part,"pic")!=null)
+                                cursor.Inline.Add(inline);
+                            add(inline);
                             x += iw; lineHeight = Math.Max(lineHeight,ih); ended = false;
                         }
                         else if (tag == "t" || tag == "tab")
                         {
-                            string text = tag == "tab" ? "    " : part.Value;
+                            string text = tag == "tab" ? "\t" : part.Value;
                             int pos = 0;
                             while (pos < text.Length)
                             {
@@ -218,7 +229,7 @@ namespace OfficeDiff
                                 int start = pos;
                                 while (pos < text.Length && pos-start < 512)
                                 {
-                                    float step = pt*(text[pos] < 128 ? 0.56f : 1);
+                                    float step = pt*(text[pos]=='\t' ? 2.24f : text[pos] < 128 ? 0.56f : 1);
                                     if (pos > start && x+step > right) break;
                                     pos++;
                                     x += step;

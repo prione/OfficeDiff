@@ -1,0 +1,23 @@
+case	step	ignore	return_ms	view_ms	all_ms	diffs	expected	peakKiB
+# dense pages=1 initial=0 client={Width=1320, Height=820}
+# before click index=False scan=True enabled=True busy=False
+# A1 changed=True index still running=False
+dense	1	OFF	77.92	157.3	4962.32	3	3	80224
+# before click index=False scan=False enabled=True busy=False
+# A1 changed=False index still running=False
+dense	2	ON	5.53	16.32	487.85	2	2	81004
+# dense pages=1 initial=0 client={Width=1320, Height=820}
+# before click index=True scan=True enabled=True busy=False
+# A1 changed=True index still running=True
+dense	1	OFF	0.28	140.73	4788.59	3	3	93064
+# before click index=False scan=False enabled=True busy=False
+# A1 changed=False index still running=False
+dense	2	ON	0.11	3.49	735.28	2	2	93788
+# dense pages=1 initial=0 client={Width=1320, Height=820}
+# before click index=True scan=True enabled=True busy=False
+# A1 changed=True index still running=True
+dense	1	OFF	0.14	14.53	4577.28	3	3	102828
+# before click index=False scan=False enabled=True busy=False
+# A1 changed=False index still running=False
+dense	2	ON	0.15	14.29	421.63	2	2	102828
+# PASS

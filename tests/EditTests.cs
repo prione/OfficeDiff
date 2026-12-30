@@ -67,12 +67,14 @@ namespace OfficeDiff
             spread.Refresh();
             var expected=spread.ScrollOffset;
             int before=current;
+            ChangeSpaces();await ViewReady();
+            check(!spaces.Active && spread.ScrollOffset==expected && search.Text=="N71","strict mode retains pre-edit zoom position and filter");
             var first=session;
             edit[0].PerformClick();
             check(calls.SequenceEqual(new[]{paths[1]}) && watched.Count==1,"edit only the selected working copy");
             File.Replace(changes[0],paths[1],null);
             await WaitUntil(()=>session!=first && !busy && scan==null);
-            check(current==before+2 && sheets.Text=="作業" && spread.Zoom==3 && zoomIndex==SheetPercents.Length-1 &&
+            check(!spaces.Active && current==before+2 && sheets.Text=="作業" && spread.Zoom==3 && zoomIndex==SheetPercents.Length-1 &&
                 spread.ScrollOffset==expected,"atomic save retains Excel region, zoom and both pan offsets");
             check(swapped && search.Text=="N71" && list.Rows.Count==1 && list.Rows[0].Detail=="202 → 200","updated data, orientation and filter");
             closePanel.PerformClick();

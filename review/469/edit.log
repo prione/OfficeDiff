@@ -1,0 +1,18 @@
+OK   xls Office editor association
+OK   doc Office editor association
+OK   ppt Office editor association
+OK   vsd Office editor association
+OK   block non-documents and samples
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+OK   comparison alone launches nothing, SVN base protected
+OK   SVN protection follows swapped file
+OK   strict mode retains pre-edit zoom position and filter
+OK   edit only the selected working copy
+OK   atomic save retains Excel region, zoom and both pan offsets
+OK   updated data, orientation and filter
+OK   partial write leaves old view intact
+OK   rapid overwrite uses latest save with rail hidden, no relaunch
+OK   stop all watches on home
+OK   ordinary local files editable on both sides
+OK   both local paths passed to editor
+OK   embedded samples cannot be edited

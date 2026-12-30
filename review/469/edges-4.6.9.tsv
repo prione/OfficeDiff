@@ -1,0 +1,26 @@
+case	mode	expected	actual	result
+docx-inline	ON	0	0	OK
+docx-inline	OFF	1	1	OK
+docx-para-text	ON	1	1	OK
+docx-para-text	OFF	1	1	OK
+docx-para-space	ON	0	0	OK
+docx-para-space	OFF	1	1	OK
+docx-para-lf	ON	0	0	OK
+docx-para-lf	OFF	1	1	OK
+docx-para-tab-four	ON	0	0	OK
+docx-para-tab-four	OFF	1	1	OK
+docx-para-tab	ON	0	0	OK
+docx-para-tab	OFF	1	1	OK
+docx-table-text	ON	1	1	OK
+docx-table-text	OFF	1	1	OK
+docx-table-space	ON	0	0	OK
+docx-table-space	OFF	1	1	OK
+docx-table-lf	ON	0	0	OK
+docx-table-lf	OFF	1	1	OK
+docx-table-tab-four	ON	0	0	OK
+docx-table-tab-four	OFF	1	1	OK
+docx-table-tab	ON	0	0	OK
+docx-table-tab	OFF	1	1	OK
+xlsx-refs	ON	2	2	OK
+xlsx-refs	OFF	2	2	OK
+# failures=0

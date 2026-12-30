@@ -216,9 +216,25 @@ namespace OfficeDiff
         }
         void ChangeSpaces()
         {
-            if (busy) return;
-            spaces.Active=!spaces.Active;spaces.Invalidate();
-            if (Viewing) Navigate(current,reset:true);
+            if (busy || !Viewing || closed) return;
+            var watch=Stopwatch.StartNew();
+            bool indexing=indexJob!=null;
+            // A switch changes overlays only. Preserve the scroll anchor,
+            // in-flight index and all raster surfaces owned by the viewport.
+            spaces.Active=!spaces.Active;
+            spaces.Invalidate();
+            spread.SelectSpaces(spaces.Active);
+            if (!indexing) StopScan();
+            ClearResults();
+            if (!placeholder) list.Rows.Filter(search.Text.Trim());
+            list.Selection=null;
+            if (!indexing || !session.PreviewArt)
+                currentRows=Record(current,session.Entries(current,spread.Pair));
+            status=indexing ? "先頭を表示中　残りの範囲と図形を確認しています…" :
+                spread.IsSheet ? GridHint : spread.Pair.Changed ? "この表示範囲に差分があります" : "この表示範囲に差分はありません";
+            elapsed=watch.ElapsedMilliseconds.ToString("N0")+" ms";
+            RefreshRows(true);
+            if (!indexing) StartScan();
         }
         void Reveal(Difference item)
         {

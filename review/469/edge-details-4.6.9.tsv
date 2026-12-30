@@ -1,0 +1,17 @@
+docx-inline	OFF	1	0	ページ 1	空欄 →     	0.1573562	0.09090909	0.01552393	0.021	-1	0
+docx-para-text	ON	1	0	ページ 1	B → C	0.1573562	0.09090909	0.01164295	0.021	0	0
+docx-para-text	OFF	1	0	ページ 1	B →  C	0.1573562	0.09090909	0.01164295	0.021	0	0
+docx-para-space	OFF	1	0	ページ 1	空欄 →  	0.1573562	0.09090909	0.003880983	0.021	-1	0
+docx-para-lf	OFF	1	0	ページ 1	空欄 → ↵	0.1571242	0.09090909	0.01006536	0.01805555	-1	0
+docx-para-tab-four	OFF	1	0	ページ 1	     → ⇥	0.1573562	0.09090909	0.01552393	0.021	0	0
+docx-para-tab	OFF	1	0	ページ 1	空欄 → ⇥	0.1571242	0.09090909	0.04026144	0.01805555	-1	0
+docx-table-text	ON	1	0	ページ 1	表のセル　AB → A C	0.1470588	0.09090909	0.7058824	0.0290404	0	0
+docx-table-text	OFF	1	0	ページ 1	表のセル　AB → A C	0.1470588	0.09090909	0.7058824	0.0290404	0	0
+docx-table-space	OFF	1	0	ページ 1	表のセル　AB → A B	0.1470588	0.09090909	0.7058824	0.0290404	0	0
+docx-table-lf	OFF	1	0	ページ 1	表のセル　AB → A↵B	0.1470588	0.09090909	0.7058824	0.0290404	0	0
+docx-table-tab-four	OFF	1	0	ページ 1	表のセル　A    B → A⇥B	0.1470588	0.09090909	0.7058824	0.0290404	0	0
+docx-table-tab	OFF	1	0	ページ 1	表のセル　AB → A⇥B	0.1470588	0.09090909	0.7058824	0.0290404	0	0
+xlsx-refs	ON	1	0	Sheet  ·  A6	=SUM(Sales[Unit Price]) → =SUM(Sales[UnitPrice])	0.04635762	0.2021773	0.0794702	0.02954899	0	0
+xlsx-refs	ON	1	0	Sheet  ·  A7	=SUM(Tax Rate) → =SUM(TaxRate)	0.04635762	0.2317263	0.0794702	0.02954899	1	1
+xlsx-refs	OFF	1	0	Sheet  ·  A6	=SUM(Sales[Unit Price]) → =SUM(Sales[UnitPrice])	0.04635762	0.2021773	0.0794702	0.02954899	0	0
+xlsx-refs	OFF	1	0	Sheet  ·  A7	=SUM(Tax Rate) → =SUM(TaxRate)	0.04635762	0.2317263	0.0794702	0.02954899	1	1

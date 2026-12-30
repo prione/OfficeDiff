@@ -59,10 +59,9 @@ namespace OfficeDiff
         protected override void OnPaint(PaintEventArgs e)
         {
             var g=e.Graphics;
-            Style.Quality(g);g.Clear(Style.Well);
-            if (Pair==null || book==null) return;
-            if (IsSheet) PaintSheet(g);
-            else PaintPages(g);
+            Style.Quality(g);
+            if (Pair==null || book==null) { g.Clear(Style.Well);return; }
+            PaintBackgroundAndMarks(g);
             PaintBars(g);
         }
         static void PaintMarks(Graphics g,Rectangle page,int i,PagePair pair,PageFrame frame,Difference selected)

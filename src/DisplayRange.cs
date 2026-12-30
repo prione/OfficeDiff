@@ -39,9 +39,16 @@ namespace OfficeDiff
         {
             token.ThrowIfCancellationRequested();
             var pair=Cached(n,ignore);
-            if (pair!=null) { nearby.Remove(n);return pair; }
-            if (allowCells) pair=ReadPlain(n,ignore,true,token);
-            return pair??ReadCore(n,ignore,token,true);
+            if (pair!=null) nearby.Remove(n);
+            else if (allowCells) pair=ReadPlain(n,ignore,true,token);
+            if (pair==null) pair=ReadCore(n,ignore,token,true);
+            if (!allowCells) return pair;
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                return pair.PrepareModes(ignore,pendingAlignment && PendingRows);
+            }
+            catch { pair.Dispose();throw; }
         }
 
         public Task<PagePair> Display(int n,bool ignore,CancellationToken token)

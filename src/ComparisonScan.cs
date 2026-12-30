@@ -140,6 +140,7 @@ namespace OfficeDiff
                 try
                 {
                     token.ThrowIfCancellationRequested();
+                    complete=complete.SelectMode(spaces.Active);
                     var rows=owner.Entries(1,complete);
                     ReleasePair();
                     spread.Pair=complete;complete=null;
@@ -172,6 +173,7 @@ namespace OfficeDiff
                     finally { if (session==owner) indexJob=null; }
                     token.ThrowIfCancellationRequested();
                     if (busy) return;
+                    ignore=spaces.Active;
                 }
                 else await Task.Delay(35,token);
                 var repaint=Stopwatch.StartNew();
