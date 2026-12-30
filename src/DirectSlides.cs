@@ -27,15 +27,13 @@ namespace OfficeDiff
                 PageIdentity((string)id.Attribute("id"),path);
                 views.Add(frame => {
                     var slide = Part(path);
+                    SelectRepresentations(slide,false);
                     using (var canvas = new QuickCanvas(frame,width,height))
                     {
                         var art=PageArt(frame,width,height);
                         var paint=new List<Action>();
                         var bg = Find(slide,"bg");
                         if (bg != null) canvas.Box(new RectangleF(0,0,width,height),DrawingInk(bg,Color.White),false);
-                        foreach (var alternative in slide.Descendants().Where(e=>e.Name.LocalName=="AlternateContent").ToArray())
-                            if (Find(Child(alternative,"Choice"),"relIds")!=null)
-                                alternative.Elements().Where(e=>e.Name.LocalName=="Fallback").Remove();
                         var groups=new HashSet<XElement>();
                         foreach (var shape in slide.Descendants().Where(e=>ArtElement(e) || e.Name.LocalName=="graphicFrame"))
                         {
@@ -80,12 +78,18 @@ namespace OfficeDiff
             }
         }
 
-        static Color DrawingInk(XElement node,Color fallback)
+        static IEnumerable<XElement> SlideRuns(XElement p)
         {
-            return Ink(Attr(Find(node,"srgbClr"),"val"),fallback);
+            return p.Elements().Where(e=>e.Name.LocalName=="r" || e.Name.LocalName=="fld");
         }
 
-        static void DrawShape(QuickCanvas canvas,XElement shape,RectangleF area,bool title)
+        Color SlideInk(XElement prop,XElement defaults)
+        {
+            var fill=Child(prop,"solidFill")??Child(defaults,"solidFill");
+            return DrawingInk(fill??prop,Color.Black);
+        }
+
+        void DrawShape(QuickCanvas canvas,XElement shape,RectangleF area,bool title)
         {
             var prop = Find(shape,"spPr");
             var fill=Child(prop,"solidFill");
@@ -94,13 +98,14 @@ namespace OfficeDiff
             foreach (var p in shape.Descendants().Where(e => e.Name.LocalName == "p"))
             {
                 float x = area.X+5, line = 0;
-                foreach (var run in p.Elements().Where(e => e.Name.LocalName == "r" || e.Name.LocalName == "fld"))
+                var defaults=Child(Child(p,"pPr"),"defRPr");
+                foreach (var run in SlideRuns(p))
                 {
                     var rp = Find(run,"rPr");
                     var text = Find(run,"t");
                     if (text == null) continue;
                     float size = Number(rp,"sz",title ? 3000 : 1800)/100;
-                    x += canvas.Run(text.Value,x,y,area.Right,size,title || Attr(rp,"b") == "1",DrawingInk(rp,Color.Black));
+                    x += canvas.Run(text.Value,x,y,area.Right,size,title || Attr(rp,"b") == "1",SlideInk(rp,defaults));
                     line = Math.Max(line,size*1.45f);
                 }
                 y += Math.Max(line,14);

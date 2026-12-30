@@ -23,17 +23,16 @@ namespace OfficeDiff
                 End.X=Math.Max(End.X,tile.Index.LastCol+(cols[side]==null ? 0 : cols[side].Extra));
                 End.Y=Math.Max(End.Y,tile.Index.LastRow+(rows[side]==null ? 0 : rows[side].Extra));
             }
-            keys[n-Start]=Key(tile.Col,tile.Row);
+            keys[n-Start]=Package.TileKey(tile.Col,tile.Row);
             End.X=Math.Max(End.X,tile.Col);
             End.Y=Math.Max(End.Y,tile.Row);
             Width=Math.Max(Width,Math.Min(16384+(cols[side]==null ? 0 : cols[side].Extra),tile.Col+Package.Columns));
             Height=Math.Max(Height,tile.Row+Package.Rows);
         }
-        static int Key(int col,int row) { return (row/Package.Rows)*2048+col/Package.Columns; }
         internal int Number(int col,int row)
         {
             if (col<0 || row<0 || col>=Width || row>=Height) return 0;
-            int i=Array.BinarySearch(keys,Key(col,row));
+            int i=Array.BinarySearch(keys,Package.TileKey(col,row));
             return i<0 ? 0 : Start+i;
         }
         internal Point Origin(int n)
@@ -51,22 +50,9 @@ namespace OfficeDiff
         internal bool Address(string text,int side,out Point cell)
         {
             cell=Point.Empty;
-            int col=0,row=0,i=0;
-            text=text.Trim().ToUpperInvariant();
-            if (i<text.Length && text[i]=='$') i++;
-            while (i<text.Length && text[i]>='A' && text[i]<='Z')
-            {
-                col=col*26+(text[i++]-'A'+1);
-                if (col>16384) return false;
-            }
-            if (i<text.Length && text[i]=='$') i++;
-            while (i<text.Length && text[i]>='0' && text[i]<='9')
-            {
-                row=row*10+(text[i++]-'0');
-                if (row>1048576) return false;
-            }
-            if (i!=text.Length || row==0 || col==0) return false;
-            cell=Position(side,col-1,row-1);
+            var address=Package.Address(text.Trim());
+            if (address.X<0) return false;
+            cell=Position(side,address.X,address.Y);
             return cell.X>=0 && cell.Y>=0 && cell.X<Width && cell.Y<Height;
         }
     }

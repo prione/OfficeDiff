@@ -52,10 +52,28 @@ namespace OfficeDiff
                 string title = Attr(page,"Name") ?? Attr(page,"NameU");
                 views.Add(frame => {
                     var items = new List<DiagramShape>();
-                    ReadShapes(Find(Part(part),"Shapes"),part,items,0,0,0);
+                    var pageData=Part(part);
+                    ReadShapes(Child(pageData,"Shapes")??Find(pageData,"Shapes"),part,items,0,0,0);
                     frame.Label = title;
                     DrawDiagram(frame,width,height,items);
+                    ReadConnections(frame.Tile.Index.Flow,Child(pageData,"Connects"));
                 });
+            }
+        }
+
+        // Visio stores glue separately from the visible path. Use the
+        // page-local IDs once all potential targets have been registered.
+        void ReadConnections(FlowSheet sheet,XElement connects)
+        {
+            if (connects==null) return;
+            foreach (var c in connects.Elements())
+            {
+                stop.ThrowIfCancellationRequested();
+                string end=Attr(c,"FromCell"),id=Attr(c,"FromSheet"),target=Attr(c,"ToSheet");
+                FlowNode node;
+                if (id==null || target==null || !sheet.Ids.TryGetValue(id,out node)) continue;
+                if (end=="BeginX") { node.Start=target;node.StartSite=Attr(c,"ToCell"); }
+                if (end=="EndX") { node.End=target;node.EndSite=Attr(c,"ToCell"); }
             }
         }
 

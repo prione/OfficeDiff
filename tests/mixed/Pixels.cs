@@ -67,7 +67,7 @@ class Matrix
    }
  }
  static void Main(string[] args){
-  var assembly=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.6-Windows-x64.exe"));
+  var assembly=Assembly.LoadFrom(Path.GetFullPath("run/OfficeDiff-4.6.7-Windows-x64.exe"));
   assembly.GetType("OfficeDiff.Program").GetMethod("InstallReader",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,null);
   api=assembly.GetType("OfficeDiff.RenderSession");
 

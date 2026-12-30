@@ -11,7 +11,7 @@ namespace OfficeDiff
     {
         // A Word text box contains a separate story. Reuse the vector renderer
         // and run comparer, without adding its paragraphs to the main story.
-        static XElement WordCaption(XElement shape,string anchor)
+        XElement WordCaption(XElement shape,string anchor)
         {
             var content=Find(shape,"txbxContent");
             if (content==null) return null;
@@ -23,17 +23,15 @@ namespace OfficeDiff
                 string alignment=Attr(Child(pp,"jc"),"val");
                 string align=alignment=="right" ? "r" : alignment=="center" ? "ctr" : "l";
                 var para=new XElement("p",new XElement("pPr",new XAttribute("algn",align)));
-                foreach (var r in p.Descendants().Where(e=>e.Name.LocalName=="r" &&
-                    !e.Ancestors().Any(a=>a.Name.LocalName=="del")))
+                foreach (var r in WordRuns(p))
                 {
                     var prop=Child(r,"rPr");
                     var defaults=Child(pp,"rPr");
                     var color=Child(prop,"color")??Child(defaults,"color");
-                    string value=Attr(color,"val");
                     var format=new XElement("rPr",
                         new XAttribute("sz",Number(Child(prop,"sz")??Child(defaults,"sz"),"val",22)*50),
                         new XAttribute("b",Bold(Child(prop,"b")==null ? defaults : prop) ? "1" : "0"));
-                    if (value!=null && value!="auto") format.Add(SolidWordColor(value));
+                    if (color!=null) format.Add(SolidWordColor(WordInk(color,Color.Black).ToArgb().ToString("X8").Substring(2)));
                     foreach (var t in r.Elements())
                     {
                         string name=t.Name.LocalName;
@@ -85,7 +83,7 @@ namespace OfficeDiff
 
         static bool Off(string value) { return value=="f" || value=="false" || value=="0" || value=="off"; }
 
-        static XElement WordVml(XElement part,float left,float top,float y)
+        XElement WordVml(XElement part,float left,float top,float y)
         {
             var shape=part.Elements().FirstOrDefault(e=>e.Name.LocalName=="rect" || e.Name.LocalName=="oval" ||
                 e.Name.LocalName=="roundrect" || e.Name.LocalName=="line" || e.Name.LocalName=="shape");
@@ -136,20 +134,6 @@ namespace OfficeDiff
             string relative=Attr(position,"relativeFrom");
             float origin=relative=="page" ? 0 : relative=="paragraph" || relative=="line" || relative=="character" ? current : margin;
             return origin+EmuValue(Child(position,"posOffset"));
-        }
-
-        static void SelectWordDrawing(XElement root)
-        {
-            // Select exactly one branch. The fallback often repeats the
-            // entire caption, and must never become another body paragraph.
-            foreach (var alt in root.Descendants().Where(e=>e.Name.LocalName=="AlternateContent").Reverse().ToList())
-            {
-                var choice=Child(alt,"Choice");
-                var fallback=Child(alt,"Fallback");
-                if (fallback!=null && Find(choice,"wsp")==null && Find(choice,"relIds")==null &&
-                    Find(choice,"pic")==null && Find(choice,"custGeom")==null) choice=fallback;
-                if (choice!=null) alt.ReplaceWith(choice.Elements().ToArray());
-            }
         }
     }
 }

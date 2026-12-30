@@ -78,7 +78,8 @@ namespace OfficeDiff
 
         bool EditablePath(string file)
         {
-            if (!IsDiskFile(file) || OfficeEditor.ProgramFor(file)==null) return false;
+            var format=OfficeFormat.ForPath(file);
+            if (format==null || session==null || format.Kind!=session.Kind) return false;
             var path=Path.GetFullPath(file);
             if ((baseRevision!=null && String.Equals(path,Path.GetFullPath(baseRevision),StringComparison.OrdinalIgnoreCase)) ||
                 path.Replace('\\','/').IndexOf("/.svn/",StringComparison.OrdinalIgnoreCase)>=0) return false;

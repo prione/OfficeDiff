@@ -123,7 +123,7 @@ namespace OfficeDiff
             if (args.Length>0) files[0]=args[0];
             if (args.Length>=2) files[1]=args[1];
             for (int i=0;i<2;i++)
-                if (args.Length>i+2) titles[i]=args[i+2];
+                if (args.Length>i+2 && !String.IsNullOrWhiteSpace(args[i+2])) titles[i]=args[i+2];
             // The standard TortoiseSVN command supplies the revision and working-copy labels.
             // A revision label is arbitrary text, including a leading "--".
             if (args.Length>=3) baseRevision=files[0];

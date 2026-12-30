@@ -25,6 +25,15 @@ namespace OfficeDiff
             public RectangleF Rect;
         }
 
+        // A hyperlink or tracked insertion wraps runs. A nested textbox
+        // belongs to its own paragraph and must not be emitted twice.
+        static IEnumerable<XElement> WordRuns(XElement paragraph)
+        {
+            return paragraph.Descendants().Where(r=>r.Name.LocalName=="r" &&
+                r.Ancestors().First(a=>a.Name.LocalName=="p")==paragraph &&
+                !r.Ancestors().Any(a=>a.Name.LocalName=="del" || a.Name.LocalName=="Fallback"));
+        }
+
         static bool Bold(XElement prop)
         {
             var b = Find(prop,"b");
@@ -156,14 +165,12 @@ namespace OfficeDiff
                 y += Number(spacing,"before")/20;
                 if (Find(pp,"pageBreakBefore") != null && lines.Count > 0) { finish(); y = top; }
                 bool ended = false;
-                foreach (var run in p.Descendants().Where(z => z.Name.LocalName == "r" &&
-                    z.Ancestors().First(a => a.Name.LocalName == "p") == p &&
-                    !z.Ancestors().Any(a => a.Name.LocalName == "del" || a.Name.LocalName == "Fallback")))
+                foreach (var run in WordRuns(p))
                 {
                     var props = Child(run,"rPr");
                     float pt = Math.Max(4,Math.Min(144,Number(Find(props,"sz"),"val",heading ? 36 : 22)/2));
                     bool bold = heading || Bold(props);
-                    var ink = Ink(Attr(Find(props,"color"),"val"),Color.Black);
+                    var ink = WordInk(Child(props,"color"),Color.Black);
                     foreach (var part in run.Elements())
                     {
                         string tag = part.Name.LocalName;

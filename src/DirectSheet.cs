@@ -37,18 +37,7 @@ namespace OfficeDiff
             public SheetRows Store;
         }
         Dictionary<string,IndexedSheet> indexedSheets;
-        static int TileKey(int col,int row) { return (row/Rows)*2048+col/Columns; }
-
-        static Point Address(string reference)
-        {
-            int x = 0, y = 0;
-            foreach (char c in reference ?? "")
-            {
-                if (c >= 'A' && c <= 'Z') x = 26*x+c-'A'+1;
-                if (c >= '0' && c <= '9') y = y*10+c-'0';
-            }
-            return new Point(x-1,y-1);
-        }
+        internal static int TileKey(int col,int row) { return (row/Rows)*2048+col/Columns; }
 
         static XElement[] Children(XElement root,string key)
         {
@@ -341,6 +330,7 @@ namespace OfficeDiff
         {
             hasStrings=zip.GetEntry("xl/sharedStrings.xml")!=null;
             var format=zip.GetEntry("xl/styles.xml")==null ? null : Part("xl/styles.xml");
+            customColors=Children(format,"indexedColors");
             var fonts=Children(format,"fonts");
             var fills=Children(format,"fills");
             var borders=Children(format,"borders");
@@ -351,8 +341,8 @@ namespace OfficeDiff
                 var font=fonts.ElementAtOrDefault((int)Number(styles[i],"fontId"));
                 var fill=fills.ElementAtOrDefault((int)Number(styles[i],"fillId"));
                 var border=borders.ElementAtOrDefault((int)Number(styles[i],"borderId"));
-                var look=looks[i]=new CellLook { Ink=Ink(Attr(Find(font,"color"),"rgb"),Color.Black),
-                    Fill=Ink(Attr(Find(fill,"fgColor"),"rgb"),Color.White),Bold=Bold(font),
+                var look=looks[i]=new CellLook { Ink=SheetInk(Find(font,"color"),Color.Black),
+                    Fill=SheetInk(Find(fill,"fgColor"),Color.White),Bold=Bold(font),
                     Size=Math.Min(11,Number(Find(font,"sz"),"val",10)) };
                 int edge=0;
                 foreach (var side in new[]{"left","top","right","bottom"})
@@ -361,7 +351,7 @@ namespace OfficeDiff
                     string style=Attr(line,"style");
                     if (!String.IsNullOrEmpty(style) && style!="none")
                     {
-                        var color=Ink(Attr(Find(line,"color"),"rgb"),Color.Black);
+                        var color=SheetInk(Find(line,"color"),Color.Black);
                         look.Edges[edge]=color;
                         look.Widths[edge]=style=="thick" || style=="double" ? 3 : style.StartsWith("medium") ? 2 : 1;
                         look.BorderKey+=edge+style+color.ToArgb()+"|";

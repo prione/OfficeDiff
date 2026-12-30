@@ -9,68 +9,6 @@ namespace OfficeDiff
 {
     internal sealed partial class Package
     {
-        Dictionary<string,Color> palette;
-        XElement formatScheme;
-
-        void LoadFlowTheme()
-        {
-            if (palette!=null) return;
-            palette=new Dictionary<string,Color> {
-                {"dk1",Color.Black},{"lt1",Color.White},{"dk2",Color.FromArgb(31,73,125)},
-                {"lt2",Color.FromArgb(238,236,225)},{"accent1",Color.FromArgb(68,114,196)},
-                {"accent2",Color.FromArgb(237,125,49)},{"accent3",Color.FromArgb(165,165,165)},
-                {"accent4",Color.FromArgb(255,192,0)},{"accent5",Color.FromArgb(91,155,213)},
-                {"accent6",Color.FromArgb(112,173,71)}
-            };
-            string folder=Kind=="PowerPoint" ? "ppt" : Kind=="Word" ? "word" : "xl";
-            string main=folder=="xl" ? "xl/workbook.xml" : folder=="ppt" ? "ppt/presentation.xml" : WordBody;
-            var path=Links(main).Values.FirstOrDefault(p=>p.StartsWith(folder+"/theme/"))??folder+"/theme/theme1.xml";
-            if (zip.GetEntry(path)==null) return;
-            var root=Part(path);
-            formatScheme=Find(root,"fmtScheme");
-            foreach (var item in Children(root,"clrScheme"))
-                palette[item.Name.LocalName]=Paint(item,Color.Black);
-        }
-
-        static int ByteValue(double v) { return (int)Math.Min(255,Math.Max(0,Math.Round(v))); }
-
-        Color Paint(XElement holder,Color fallback)
-        {
-            if (holder==null) return fallback;
-            var c=holder.Elements().FirstOrDefault(n=>n.Name.LocalName.EndsWith("Clr",StringComparison.Ordinal));
-            if (c==null) return fallback;
-            string value=Attr(c,"val")??"";
-            Color color=fallback;
-            switch (c.Name.LocalName)
-            {
-                case "srgbClr": color=Ink(value,fallback); break;
-                case "sysClr": color=Ink(Attr(c,"lastClr"),fallback); break;
-                case "prstClr":
-                    var named=Color.FromName(value);
-                    if (named.IsKnownColor) color=named;
-                    break;
-                case "schemeClr":
-                    if (value=="tx1" || value=="tx2") value="dk"+value[2];
-                    if (value=="bg1" || value=="bg2") value="lt"+value[2];
-                    if (!palette.TryGetValue(value,out color)) color=fallback;
-                    break;
-            }
-            double a=color.A,r=color.R,g=color.G,b=color.B;
-            foreach (var mod in c.Elements())
-            {
-                double v=Number(mod,"val")/100000;
-                switch (mod.Name.LocalName)
-                {
-                    case "alpha": a=255*v; break;
-                    case "alphaMod": a*=v; break;
-                    case "shade": case "lumMod": r*=v; g*=v; b*=v; break;
-                    case "tint": r=255-(255-r)*v; g=255-(255-g)*v; b=255-(255-b)*v; break;
-                    case "lumOff": r+=255*v; g+=255*v; b+=255*v; break;
-                }
-            }
-            return Color.FromArgb(ByteValue(a),ByteValue(r),ByteValue(g),ByteValue(b));
-        }
-
         static string Arrow(XElement line,string tag)
         {
             var end=Child(line,tag);
@@ -80,7 +18,7 @@ namespace OfficeDiff
 
         void ReadFlowStyle(XElement node,XElement pr,FlowNode shape)
         {
-            LoadFlowTheme();
+            LoadTheme();
             var style=Child(node,"style");
             var fillRef=Child(style,"fillRef");
             var lineRef=Child(style,"lnRef");

@@ -218,12 +218,7 @@ namespace OfficeDiff
             bool Add(int type,string topic,string oldText,string newText,bool structure=false)
             {
                 if (Pair==null) return true; // The search needs only the first changed attribute.
-                if (Pair.FlowEdits==null)
-                {
-                    Pair.FlowEdits=new List<FlowEdit>();
-                    Pair.Before.PlainCount=Pair.Before.Groups.Select(g=>g.Count).ToArray();
-                    Pair.After.PlainCount=Pair.After.Groups.Select(g=>g.Count).ToArray();
-                }
+                Pair.BeginEdits();
                 var edit=new FlowEdit { Type=type,Topic=topic,Old=oldText,New=newText,Structure=structure };
                 if (!oldArea.IsEmpty)
                 {
@@ -319,7 +314,11 @@ namespace OfficeDiff
                                 String.Join("・",right.Select(t=>t.Label)))) return true;
                     }
                 }
-                if (a.Connector && (Link(a,b,true,ref rewired) || Link(a,b,false,ref rewired))) return true;
+                // A Visio connection can be attached to an ordinary polyline.
+                // Keep its shape identity even when both endpoints detach.
+                bool linked=a.Connector || (a.Sheet.Binary==b.Sheet.Binary &&
+                    (a.Start!=null || b.Start!=null || a.End!=null || b.End!=null));
+                if (linked && (Link(a,b,true,ref rewired) || Link(a,b,false,ref rewired))) return true;
                 string x=Ignore ? Diff.WithoutSpaces(a.Text) : a.Text;
                 string y=Ignore ? Diff.WithoutSpaces(b.Text) : b.Text;
                 if (x!=y)

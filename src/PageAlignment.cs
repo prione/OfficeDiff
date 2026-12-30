@@ -59,12 +59,26 @@ namespace OfficeDiff
             return Alignment.Join(pageContent.Select(f=>f()).ToArray(),other.pageContent.Select(f=>f()).ToArray(),token);
         }
 
+        static void SelectRepresentations(XElement root,bool word)
+        {
+            // Select exactly one branch. The fallback often repeats the
+            // entire caption, and must never become another body paragraph.
+            foreach (var alt in root.Descendants().Where(e=>e.Name.LocalName=="AlternateContent").Reverse().ToList())
+            {
+                var selected=alt.Elements().FirstOrDefault(e=>e.Name.LocalName=="Choice" &&
+                    (word ? Find(e,"wsp")!=null || Find(e,"relIds")!=null || Find(e,"pic")!=null || Find(e,"custGeom")!=null
+                          : e.Descendants().Any(x=>ArtElement(x) || x.Name.LocalName=="tbl")))
+                    ?? Child(alt,"Fallback") ?? Child(alt,"Choice");
+                if (selected!=null) alt.ReplaceWith(selected.Elements().ToArray());
+            }
+        }
+
         XElement wordRoot;
         List<XElement> wordBlocks;
         void PrepareWord()
         {
             wordRoot=Part(WordBody);
-            SelectWordDrawing(wordRoot);
+            SelectRepresentations(wordRoot,true);
             wordBlocks=wordRoot.Descendants().Where(e=>(e.Name.LocalName=="p" || e.Name.LocalName=="tbl") &&
                 e.Name.Namespace==wordRoot.Name.Namespace &&
                 !e.Ancestors().Any(z=>z.Name.LocalName=="del" || z.Name.LocalName=="tbl" || z.Name.LocalName=="txbxContent")).ToList();

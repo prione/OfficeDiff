@@ -9,15 +9,8 @@ namespace OfficeDiff
     {
         public static string ProgramFor(string path)
         {
-            if (String.IsNullOrEmpty(path) || path[0]=='\0') return null;
-            switch (Path.GetExtension(path).ToLowerInvariant())
-            {
-                case ".xlsx": case ".xlsm": case ".xls": return "EXCEL.EXE";
-                case ".docx": case ".docm": case ".doc": return "WINWORD.EXE";
-                case ".pptx": case ".pptm": case ".ppt": return "POWERPNT.EXE";
-                case ".vsdx": case ".vsdm": case ".vsd": return "VISIO.EXE";
-                default: return null;
-            }
+            var format=OfficeFormat.ForPath(path);
+            return format==null ? null : format.Program;
         }
 
         // Launch only the installed desktop application, even when Windows

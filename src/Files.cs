@@ -74,7 +74,7 @@ namespace OfficeDiff
             using (var dialog=new OpenFileDialog())
             {
                 dialog.Title=side<0 ? "比較するファイルを選択" : side==0 ? "変更前のファイル" : "変更後のファイル";
-                dialog.Filter="Office / Visio|*.docx;*.xlsx;*.pptx;*.docm;*.xlsm;*.pptm;*.doc;*.xls;*.ppt;*.vsd;*.vsdx;*.vsdm|すべてのファイル|*.*";
+                dialog.Filter=OfficeFormat.Filter;
                 dialog.RestoreDirectory=true;dialog.Multiselect=side<0;
                 return dialog.ShowDialog(this)==DialogResult.OK ? dialog.FileNames : null;
             }
@@ -136,7 +136,7 @@ namespace OfficeDiff
         }
         void Settings()
         {
-            using (var dialog=new Form { Font=Style.Face(13),AutoScaleMode=AutoScaleMode.None,Text="OfficeDiff  4.6.6",
+            using (var dialog=new Form { Font=Style.Face(13),AutoScaleMode=AutoScaleMode.None,Text="OfficeDiff  "+typeof(Program).Assembly.GetName().Version.ToString(3),
                 FormBorderStyle=FormBorderStyle.FixedDialog,StartPosition=FormStartPosition.CenterParent,MaximizeBox=false,
                 MinimizeBox=false,ShowInTaskbar=false,BackColor=Style.Paper,ForeColor=Style.Ink,ClientSize=new Size(D(594),D(286)) })
             {

@@ -131,7 +131,8 @@ namespace OfficeDiff
             else boxes.Add(area);
             if (n!=boxes.Count) Tags[type].Add(n,id);
         }
-        public List<RectangleF>[] Groups { get { return new[]{Text,Colors,Formatting,Graphics,Connections}; } }
+        List<RectangleF>[] groups;
+        public List<RectangleF>[] Groups { get { return groups??(groups=new[]{Text,Colors,Formatting,Graphics,Connections}); } }
         public bool Any { get { return Text.Count + Colors.Count + Formatting.Count + Graphics.Count + Connections.Count != 0; } }
 
         public static void Append(List<RectangleF> boxes, RectangleF area)
@@ -156,6 +157,16 @@ namespace OfficeDiff
         public Marks Before, After;
         public List<FlowEdit> FlowEdits;
         public bool Changed { get { return Left == null || Right == null || Before.Any || After.Any; } }
+
+        // Both structural and drawing edits append to the same overlay.
+        // Snapshot the ordinary marks before adding the first explicit edit.
+        internal void BeginEdits()
+        {
+            if (FlowEdits!=null) return;
+            FlowEdits=new List<FlowEdit>();
+            Before.PlainCount=Before.Groups.Select(g=>g.Count).ToArray();
+            After.PlainCount=After.Groups.Select(g=>g.Count).ToArray();
+        }
 
         public void Compare(bool ignore)
         {

@@ -3,7 +3,7 @@ from PIL import ImageGrab
 import ctypes as c, os, time, sys, subprocess
 from pathlib import Path
 from hashlib import sha256
-version=sys.argv[1] if len(sys.argv)>1 else '4.6.6'
+version=sys.argv[1] if len(sys.argv)>1 else '4.6.7'
 exe=Path('run')/('OfficeDiff-'+version+'-Windows-x64.exe')
 print('exe',sha256(exe.read_bytes()).hexdigest(), flush=True)
 x=c.CDLL('libX11.so.6'); xt=c.CDLL('libXtst.so.6')
@@ -140,6 +140,19 @@ def test():
     wait('swap-back',lambda m:same(m,a,view) and same(m,a,(100,54,293,81)))
     click(24,24)
     home=wait('back-to-picker',lambda m:not ready(m) and inky(m,(390,461,538,497)))
+    click(1292,24)
+    wait('dark-theme',lambda m:color(m,550,16)==(26,32,48))
+    click(1292,24)
+    wait('light-theme',lambda m:color(m,550,16)==(255,255,255))
+    home=wait('picker-ready',lambda m:inky(m,(390,461,538,497)) and inky(m,(888,461,1056,497)) and
+        color(m,660,412)==(245,247,252) and pixels(m,(890,570,1030,600)).count(bytes((86,82,223)))>1500)
+    click(1222,24)
+    settings=wait('settings-command',lambda m:inky(m,(384,392,911,438)) and
+        pixels(m,(670,460,1030,550)).count(bytes((86,82,223)))>1600 and inky(m,(389,284,700,316)))
+    settings.save('shots/settings.png')
+    key('Escape')
+    wait('close-settings',lambda m:same(m,home,(625,365,722,499)) and
+        same(m,home,(740,475,950,540)) and changed(m,settings,(740,475,950,540)))
     click(85,24)
     wait('open-sample',lambda m:changed(m,home,(100,54,345,82)) and inky(m,(1060,147,1290,210)))
     time.sleep(.6)

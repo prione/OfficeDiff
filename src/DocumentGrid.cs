@@ -71,13 +71,15 @@ namespace OfficeDiff
                     e.Ancestors().First(q=>q.Name.LocalName=="tc")==cell))
                 {
                     if (node.Runs.Count>0) { node.Runs.Add(new FlowRun {Text="\n"});top+=14;pos=x+3; }
-                    foreach (var r in p.Elements().Where(e=>e.Name.LocalName=="r" || e.Name.LocalName=="fld"))
+                    var runs=word ? WordRuns(p) : SlideRuns(p);
+                    var defaults=word ? null : Child(Child(p,"pPr"),"defRPr");
+                    foreach (var r in runs)
                     {
                         var prop=Child(r,"rPr");
                         float pt=word ? Number(Child(prop,"sz"),"val",20)/2 : Number(prop,"sz",1200)/100;
                         var run=new FlowRun { Text=String.Concat(r.Elements().Where(e=>e.Name.LocalName=="t").Select(e=>e.Value)),
                             Size=Math.Min(18,Math.Max(4,pt)),Bold=word ? Bold(prop) : On(prop,"b"),
-                            Ink=word ? Ink(Attr(Child(prop,"color"),"val"),Color.Black) : DrawingInk(prop,Color.Black) };
+                            Ink=word ? WordInk(Child(prop,"color"),Color.Black) : SlideInk(prop,defaults) };
                         if (run.Text.Length>0)
                         {
                             node.Runs.Add(run);
@@ -140,7 +142,7 @@ namespace OfficeDiff
                 for (int i=1;i<g.Rows.Count;i++)
                 {
                     var row=g.Rows[i];
-                    if (row.Length!=g.Width) return null;
+                    if (row.Length!=g.Width || row[0]==null) return null;
                     if (i<3) colors[i%2]=row[0].Fill.ToArgb();
                     foreach (var cell in row)
                         if (cell==null || cell.FillStyle!=null || cell.Fill.ToArgb()!=colors[i%2]) return null;

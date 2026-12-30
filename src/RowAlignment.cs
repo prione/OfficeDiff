@@ -140,7 +140,7 @@ namespace OfficeDiff
                 if (!m.Groups[4].Success) return m.Value;
                 int r=Int32.Parse(m.Groups[4].Value,CultureInfo.InvariantCulture)-1;
                 int c=Address(m.Groups[2].Value.ToUpperInvariant()+"1").X;
-                if (r>=1048576 || c>=16384) return m.Value;
+                if (r>=1048576 || c<0 || c>=16384) return m.Value;
                 if (y>=0) return "["+(c-x)+","+(r-y)+"]";
                 return m.Groups[1].Value+Column((cols==null ? c : cols.Position(c))+1)+
                     m.Groups[3].Value+((rows==null ? r : rows.Position(r))+1).ToString(CultureInfo.InvariantCulture);

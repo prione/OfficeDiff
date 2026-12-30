@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 
-
 namespace OfficeDiff
 {
     sealed class Difference
@@ -29,13 +28,6 @@ namespace OfficeDiff
 
     sealed partial class RenderSession
     {
-        // IDs are local to one page and kind. They reference the exact overlay
-        // rectangles the viewer draws, even when just one side has a mark.
-        static List<RectangleF>[] Groups(Marks marks)
-        {
-            return marks.Groups;
-        }
-
         sealed class Descriptions
         {
             readonly PageFrame frame;
@@ -114,8 +106,8 @@ namespace OfficeDiff
             };
             var a=new Descriptions(pair.Left);
             var b=new Descriptions(pair.Right);
-            var left=Groups(pair.Before);
-            var right=Groups(pair.After);
+            var left=pair.Before.Groups;
+            var right=pair.After.Groups;
             if (pair.FlowEdits!=null)
                 foreach (var edit in pair.FlowEdits)
                 {

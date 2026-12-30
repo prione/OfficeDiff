@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Linq;
 using System.Xml;
 
 namespace OfficeDiff
@@ -68,12 +67,7 @@ namespace OfficeDiff
 
         static void StructuralMark(PagePair pair,int slot,string topic,string old,string next,Size span)
         {
-            if (pair.FlowEdits==null)
-            {
-                pair.FlowEdits=new List<FlowEdit>();
-                pair.Before.PlainCount=pair.Before.Groups.Select(g=>g.Count).ToArray();
-                pair.After.PlainCount=pair.After.Groups.Select(g=>g.Count).ToArray();
-            }
+            pair.BeginEdits();
             pair.FlowEdits.Add(new FlowEdit {Type=2,Structure=true,Topic=topic,Old=old,New=next,
                 Left=pair.Before.Formatting.Count,Right=pair.After.Formatting.Count});
             var r=CellRect(slot%Columns,slot/Columns);
