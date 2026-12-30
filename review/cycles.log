@@ -1,0 +1,26 @@
+Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
+PASS,svn,1,.xlsx,64700,10,6
+PASS,svn,2,.docx,78228,10,6
+PASS,svn,3,.pptx,83520,10,6
+PASS,svn,4,.vsdx,91124,11,6
+PASS,svn,5,.xls,100684,12,6
+PASS,svn,6,.doc,106500,12,6
+PASS,svn,7,.ppt,106856,12,6
+PASS,svn,8,.vsd,111100,12,6
+PASS,svn,9,.xlsx,118068,12,6
+PASS,svn,10,.docx,118112,12,6
+PASS,svn,11,.pptx,118552,12,6
+PASS,svn,12,.vsdx,122032,12,6
+PASS,svn,13,.xls,123024,12,6
+PASS,svn,14,.doc,124872,12,6
+PASS,svn,15,.ppt,122396,12,6
+PASS,svn,16,.vsd,122396,12,6
+PASS,svn,17,.xlsx,125124,12,6
+PASS,svn,18,.docx,125132,12,6
+PASS,svn,19,.pptx,125132,12,6
+PASS,svn,20,.vsdx,127928,12,6
+PASS,svn,21,.xls,128656,12,6
+PASS,svn,22,.doc,130092,12,6
+PASS,svn,23,.ppt,127452,12,6
+PASS,svn,24,.vsd,127452,12,6
+PASS idle after 24 cycles

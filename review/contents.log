@@ -1,0 +1,13 @@
+PASS reference mscorlib
+PASS reference System.Core
+PASS reference System.Xml
+PASS reference System.Drawing
+PASS reference System.Xml.Linq
+PASS reference System.IO.Compression
+PASS reference System
+PASS reference System.Windows.Forms
+PASS reference OfficeDiff.Legacy
+PASS embedded legacy.deflate 1372160
+PASS embedded legacy.txt 1601
+PASS embedded left.xlsx 7352
+PASS embedded right.xlsx 7394

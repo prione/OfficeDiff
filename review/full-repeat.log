@@ -377,8 +377,8 @@ OK   SmartArt rendering agrees with search 5
 OK   SmartArt layout changed
 OK   SmartArt search, cached=True case 6
 OK   SmartArt rendering agrees with search 6
-OK   ffc3669a-8bb8-40de-87ab-109dc54b8733.docx vs 37591266-1246-4bd5-b4cd-e097504a94a2.docx T expected T
-OK   20970420-944e-441c-a956-fe07fa30dc57.pptx vs bb5e3907-3fcd-4b4d-b1b8-c2a0f4849341.pptx T expected T
+OK   f47bd2e0-fe12-44ad-a1e0-37dc6ff7b36d.docx vs fb99bf64-568e-41ba-924a-a49deb72bd33.docx T expected T
+OK   bc786eb3-1e88-4805-9392-65d2e5070d0a.pptx vs 7a117177-47f6-4e3f-9556-f0431cbdbec8.pptx T expected T
 OK   multi-path fill, stroke, cubic and close
 OK   resolved arc, formula text box and connection point
 OK   custom formula search
@@ -539,4 +539,30 @@ OK   page turn reuses visible Word page
 OK   close during scan and scroll then reopen 1
 OK   close during scan and scroll then reopen 2
 OK   close during scan and scroll then reopen 3
-539 passed
+OK   Word table includes hyperlink text
+OK   Word table includes inserted text
+OK   Word table excludes deleted text
+OK   Word first column vertical merge plus row insertion
+OK   Excel upper and lower case references resolve to same cell
+OK   PowerPoint paragraph default ink
+OK   Excel A33 theme changed, same text
+OK   Excel A33 identical theme
+OK   Word body theme changed, same text
+OK   Word body identical theme
+OK   Word table theme changed, same text
+OK   Word table identical theme
+OK   PowerPoint placeholder theme changed, same text
+OK   PowerPoint placeholder identical theme
+OK   Excel indexed color equals explicit RGB
+OK   PowerPoint reads one compatible representation
+OK   Visio endpoint changed at same coordinates
+OK   Visio connection site changed
+OK   Visio endpoint detached
+OK   Visio unchanged connection
+OK   empty SVN labels use filenames without granting BASE edit
+OK   mislabeled file compares by content but cannot launch wrong editor
+OK   first drop into right slot
+OK   local two-step selection works in either order
+OK   revoked edit right rechecked at click
+OK   close clears session, monitors and results
+565 passed

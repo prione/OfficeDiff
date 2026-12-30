@@ -1,0 +1,5 @@
+PASS permission UnauthorizedAccessException
+PASS missing file FileNotFoundException
+PASS incomplete InvalidDataException
+PASS mixed apps InvalidOperationException
+PASS recovered after errors readable

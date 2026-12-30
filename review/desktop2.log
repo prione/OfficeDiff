@@ -1,4 +1,4 @@
-exe ce9f1191a843cef8742f85961a0093707f2f14d23ee362e1c121db27740bebc1
+exe c2307f9eabecf552ea3558f3f4b1b9fa5a13f150df3995653559d90ac1469b66
 Gtk not found (missing LD_LIBRARY_PATH to libgtk-x11-2.0.so.0?), using built-in colorscheme
 frame (147, 83, 1467, 903)
 PASS open-two-files
@@ -24,5 +24,10 @@ PASS clear-pan
 PASS swap
 PASS swap-back
 PASS back-to-picker
+PASS dark-theme
+PASS light-theme
+PASS picker-ready
+PASS settings-command
+PASS close-settings
 PASS open-sample
 PASS normal-exit

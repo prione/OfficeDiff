@@ -1,0 +1,11 @@
+opens=8 sessionRefs=0 pairRefs=0 managedKiB=4691 rssKiB=73920
+opens=16 sessionRefs=0 pairRefs=1 managedKiB=4948 rssKiB=75272
+opens=24 sessionRefs=0 pairRefs=1 managedKiB=4949 rssKiB=75500
+opens=32 sessionRefs=0 pairRefs=1 managedKiB=4949 rssKiB=75848
+opens=40 sessionRefs=0 pairRefs=1 managedKiB=4951 rssKiB=76052
+
+Unhandled Exception:
+System.Exception: Reference remains
+  at Retention.Main (System.String[] args) [0x001dc] in <954ee6d91ee643a0b4046eb0e6586b69>:0 
+[ERROR] FATAL UNHANDLED EXCEPTION: System.Exception: Reference remains
+  at Retention.Main (System.String[] args) [0x001dc] in <954ee6d91ee643a0b4046eb0e6586b69>:0 

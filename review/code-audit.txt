@@ -1,2 +1,14 @@
-OfficeDiff-4.6.5 source lines 12234 repeated 5-line windows 0
 OfficeDiff-4.6.6 source lines 11745 repeated 5-line windows 0
+OfficeDiff-4.6.7 source lines 11891 repeated 5-line windows 0
+PASS 62 shipping source files assigned once in 14 groups
+PASS Office process launch OfficeEditor
+PASS Registry access OfficeEditor
+PASS Temporary file name SheetRows
+PASS File system watcher EditRefresh
+PASS Render worker RenderSession
+PASS Editor program list OfficeFormats
+PASS Shared overlay indexing PageDiff
+PASS References only used by tests 
+PASS No network clients 
+PASS No registry writes 
+PASS No writes to original documents 

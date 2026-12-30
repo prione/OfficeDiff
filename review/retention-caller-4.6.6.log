@@ -1,0 +1,10 @@
+run/OfficeDiff-4.6.6-Windows-x64.exe
+opens=8 sessionRefs=0 pairRefs=0 managedKiB=4709 rssKiB=70492
+opens=16 sessionRefs=0 pairRefs=0 managedKiB=4712 rssKiB=73808
+opens=24 sessionRefs=0 pairRefs=0 managedKiB=4784 rssKiB=74396
+opens=32 sessionRefs=0 pairRefs=0 managedKiB=4713 rssKiB=74500
+opens=40 sessionRefs=0 pairRefs=0 managedKiB=4714 rssKiB=74796
+PASS release of 40 sessions and first-page pairs
+After return sessionRefs=0 pairRefs=0 opens=
+After collection sessionRefs=0 pairRefs=0 opens=
+PASS release after returning from initial diagnostic
